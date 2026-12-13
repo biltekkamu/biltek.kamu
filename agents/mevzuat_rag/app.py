@@ -22,6 +22,7 @@ from fastapi.responses import StreamingResponse
 BASE_DIR = Path(__file__).resolve().parent
 from config import API_HOST, API_PORT, CHROMA_COLLECTION, EMBEDDING_MODEL, LLM_MODEL
 from rag_service import (
+    EvrenServiceError,
     collection,
     generate_answer,
     generate_answer_stream,
@@ -176,18 +177,30 @@ def query_rag(item: QueryRequest, request: Request):
 
         return QueryResponse(request_id=request_id, **result)
 
+    except EvrenServiceError as error:
+        headers = (
+            {"Retry-After": str(error.retry_after)}
+            if error.retry_after is not None
+            else None
+        )
+        logger.warning("Mevzuat hizmeti isteği tamamlanamadı | code=%s", error.code)
+        raise HTTPException(
+            status_code=error.status_code,
+            detail=error.public_message,
+            headers=headers,
+        ) from None
     except HTTPException:
         raise
-    except Exception as error:
-        logger.exception("Soru işlenemedi | request_id=%s", request_id)
+    except Exception:
+        logger.error("Soru işlenemedi | request_id=%s", request_id)
         raise HTTPException(
             status_code=500,
             detail={
                 "message": "Soru işlenirken hata oluştu.",
                 "request_id": request_id,
-                "error": str(error),
+                "error": "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin.",
             },
-        ) from error
+        ) from None
 
 
 @app.post("/query/stream")
@@ -200,18 +213,62 @@ def query_stream(item: QueryRequest, request: Request):
     if not check_rate_limit(client_ip):
         raise HTTPException(429, "Çok fazla istek.")
 
-    question  = normalize_question(item.question)
-    top_k     = item.top_k or 5
-    documents = retrieve_documents(question, top_k)
+    try:
+        question  = normalize_question(item.question)
+        top_k     = item.top_k or 5
+        documents = retrieve_documents(question, top_k)
 
-    if not documents:
-        def empty():
-            yield "Bu bilgi mevcut belgelerde bulunamadı."
-        return StreamingResponse(empty(), media_type="text/plain")
+        if not documents:
+            def empty():
+                yield "Bu bilgi mevcut belgelerde bulunamadı."
+            return StreamingResponse(empty(), media_type="text/plain")
+
+        tokens = iter(generate_answer_stream(question, documents, item.history))
+        # Start generation before HTTP headers: an initial timeout/429/503 must
+        # remain an HTTP error rather than an apparently successful text stream.
+        sentinel = object()
+        first_token = next(tokens, sentinel)
+    except EvrenServiceError as error:
+        headers = (
+            {"Retry-After": str(error.retry_after)}
+            if error.retry_after is not None
+            else None
+        )
+        logger.warning("Mevzuat akışı başlatılamadı | code=%s", error.code)
+        raise HTTPException(
+            status_code=error.status_code,
+            detail=error.public_message,
+            headers=headers,
+        ) from None
+    except HTTPException:
+        raise
+    except Exception:
+        logger.error("Mevzuat akışı başlatılamadı.")
+        raise HTTPException(
+            status_code=500,
+            detail="Yanıt akışı başlatılamadı. Lütfen yeniden deneyin.",
+        ) from None
 
     def token_stream():
-        for token in generate_answer_stream(question, documents, item.history):
-            yield token
+        try:
+            if first_token is not sentinel:
+                yield first_token
+            yield from tokens
+        except EvrenServiceError as error:
+            # Headers/body have started, so HTTP status can no longer change.
+            # Abort the transport without inventing tokens or an SSE protocol.
+            logger.warning("Mevzuat akışı tamamlanamadı | code=%s", error.code)
+            raise RuntimeError("Mevzuat yanıt akışı tamamlanamadı.") from None
+        except Exception:
+            logger.error("Mevzuat yanıt akışı tamamlanamadı.")
+            raise RuntimeError("Mevzuat yanıt akışı tamamlanamadı.") from None
+        finally:
+            close = getattr(tokens, "close", None)
+            if close:
+                try:
+                    close()
+                except Exception:
+                    logger.warning("Mevzuat akış kaynağı kapatılamadı.")
 
     return StreamingResponse(token_stream(), media_type="text/plain; charset=utf-8")
 

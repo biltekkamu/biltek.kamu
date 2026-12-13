@@ -23,15 +23,13 @@ cd C:\Users\mousa\Desktop\github_work\biltek.kamu
 
 .\.venv\Scripts\Activate.ps1
 
-uvicorn backend.app:app --host 0.0.0.0 --port 8000
-```
+python -m uvicorn backend.app:app --reload --log-level debug
 
 Frontend için yeni terminal:
 
 ```powershell
 cd C:\Users\mousa\Desktop\github_work\biltek.kamu\frontend
-
-python -m http.server 5500
+python -m http.server 5500 --directory frontend
 ```
 
 Arayüz:

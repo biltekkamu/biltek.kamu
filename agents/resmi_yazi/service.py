@@ -19,7 +19,7 @@ if os.getenv("EVREN_API_KEY") in (None, "", "API_KEY"):
     load_dotenv(ROOT_DIR / ".env", override=True)
 
 # إعداد البيانات الخاصة بالـ API كقيم افتراضية
-DEFAULT_EVREN_API_KEY = os.getenv("EVREN_API_KEY", "sk-evren-team03-6409be56daaf89d55f82a4a9f12b10f1")
+DEFAULT_EVREN_API_KEY = os.getenv("EVREN_API_KEY", "")
 DEFAULT_EVREN_BASE_URL = os.getenv("EVREN_BASE_URL", "https://evren-llmapi.ssyz.org.tr/v1")
 DEFAULT_EVREN_MODEL = os.getenv("EVREN_MODEL", "qwen3.8-flash-next")
 

@@ -1,0 +1,50 @@
+﻿.venv/Scripts/python.exe : document_analysis_unavailable error_type=TimeoutError elapsed_seconds=0.05 ocr_chars=112720 
+prompt_chars=391
+At line:2 char:71
++ ... ONUTF8='1'; .venv/Scripts/python.exe -m unittest discover -s tests/un ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (document_analys...rompt_chars=391:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+.langchain-openai injected a custom httpx transport to apply `http_socket_options`, which disables httpx's proxy 
+auto-detection (HTTP_PROXY, HTTPS_PROXY, ALL_PROXY, http_proxy, https_proxy, all_proxy set in environment). Set 
+`LANGCHAIN_OPENAI_TCP_KEEPALIVE=0` or pass `http_socket_options=()` to restore default proxy behavior, or supply 
+`openai_proxy` / your own `http_client` / `http_async_client` to take full control.
+..document_analysis_unavailable error_type=DocumentOutputLimit elapsed_seconds=0.00 ocr_chars=59 prompt_chars=400
+.semantic_validation_unavailable error_type=TimeoutError
+.....................................evren_attempt id=b33eec4758aa operation=completion attempt=1 elapsed_ms=219 
+result=timeout timeout_phase=deadline upstream_status=None
+.evren_attempt id=1555ced1c659 operation=completion attempt=1 elapsed_ms=0 result=unavailable timeout_phase=none 
+upstream_status=503
+..evren_attempt id=7ffef66da99a operation=completion attempt=1 elapsed_ms=0 result=unavailable timeout_phase=none 
+upstream_status=None
+...evren_attempt id=9a3652425744 operation=completion attempt=1 elapsed_ms=203 result=timeout timeout_phase=deadline 
+upstream_status=None
+evren_retry_skipped id=9a3652425744 reason=attempt_deadline
+.evren_attempt id=ababca4572f3 operation=completion attempt=1 elapsed_ms=16 result=rejected timeout_phase=none 
+upstream_status=400
+.evren_attempt id=076ceaba1cc6 operation=completion attempt=1 elapsed_ms=16 result=rate_limit timeout_phase=none 
+upstream_status=429
+..evren_attempt id=42b0114f1992 operation=completion attempt=1 elapsed_ms=16 result=unavailable timeout_phase=none 
+upstream_status=503
+evren_attempt id=42b0114f1992 operation=completion attempt=2 elapsed_ms=16 result=unavailable timeout_phase=none 
+upstream_status=503
+...evren_attempt id=52b59c7c34bb operation=completion attempt=1 elapsed_ms=0 result=timeout timeout_phase=read 
+upstream_status=None
+.evren_deadline id=4a89b8f29715 pipeline_id=none operation=completion result=timeout timeout_phase=total
+.evren_attempt id=6317825866e1 operation=completion attempt=1 elapsed_ms=15 result=unavailable timeout_phase=none 
+upstream_status=502
+.evren_attempt id=4578062bdfb9 operation=completion attempt=1 elapsed_ms=0 result=unavailable timeout_phase=none 
+upstream_status=500
+evren_attempt id=4578062bdfb9 operation=completion attempt=2 elapsed_ms=0 result=unavailable timeout_phase=none 
+upstream_status=500
+evren_attempt id=289083ab9013 operation=completion attempt=1 elapsed_ms=0 result=unavailable timeout_phase=none 
+upstream_status=502
+evren_attempt id=289083ab9013 operation=completion attempt=2 elapsed_ms=16 result=unavailable timeout_phase=none 
+upstream_status=502
+evren_attempt id=6f3cbe007dff operation=completion attempt=1 elapsed_ms=0 result=unavailable timeout_phase=none 
+upstream_status=503
+evren_attempt id=6f3cbe007dff operation=completion attempt=2 elapsed_ms=15 result=unavailable timeout_phase=none 
+upstream_status=503
+.....evren_stream_error id=6699e624c1ea result=timeout timeout_phase=deadline
+...............

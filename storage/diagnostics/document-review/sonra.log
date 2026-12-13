@@ -1,0 +1,72 @@
+﻿.venv/Scripts/python.exe : 
+At line:2 char:22
++ ... ONUTF8='1'; .venv/Scripts/python.exe -u storage/diagnostics/document- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 1909.08it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2258.63it/s]
+Creating model: ('PP-LCNet_x1_0_doc_ori', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.
+INFO: Could not find files for the given pattern(s).
+C:\Users\redak\Desktop\github_work\github_work\biltek.kamu\.venv\Lib\site-packages\paddle\utils\cpp_extension\extension
+_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You 
+can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+Creating model: ('UVDoc', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\UVDoc`.
+Creating model: ('PP-LCNet_x1_0_textline_ori', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.
+Creating model: ('PP-OCRv6_medium_det', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-OCRv6_medium_det`.
+Creating model: ('PP-OCRv6_medium_rec', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-OCRv6_medium_rec`.
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2123.31it/s]
+START talimat.pdf
+2026-12-13 21:04:42,512 biltek-pipeline [BILTEK KAMU] PIPELINE START | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373
+2026-12-13 21:04:42,544 biltek-pipeline pipeline_route request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question budget_seconds=None
+2026-12-13 21:04:42,545 biltek-pipeline [STEP] Upload Staging START | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question
+2026-12-13 21:04:42,546 biltek-pipeline [STEP] Upload Staging SUCCESS | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question elapsed_ms=1 reason=none
+2026-12-13 21:04:42,547 evren-runtime pipeline_start pipeline_id=1e1c2803c373
+2026-12-13 21:04:42,547 biltek-pipeline pipeline_route request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question budget_seconds=None
+2026-12-13 21:04:42,548 biltek-pipeline [STEP] OCR / PDF Text Extraction START | 
+request_id=695342d485ba4a9abecdcfd1aeaf9ece pipeline_id=1e1c2803c373 mode=expert route=document_question
+2026-12-13 21:04:42,843 biltek-pipeline [STEP] OCR / PDF Text Extraction SUCCESS | 
+request_id=695342d485ba4a9abecdcfd1aeaf9ece pipeline_id=1e1c2803c373 mode=expert route=document_question 
+elapsed_ms=296 reason=none
+2026-12-13 21:04:42,843 biltek-pipeline [STEP] Intent Detection START | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question
+2026-12-13 21:04:42,845 biltek-pipeline [STEP] Intent Detection SUCCESS | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question elapsed_ms=1 reason=none
+2026-12-13 21:04:42,845 biltek-pipeline [STEP] Document Passage Preparation START | 
+request_id=695342d485ba4a9abecdcfd1aeaf9ece pipeline_id=1e1c2803c373 mode=expert route=document_question
+2026-12-13 21:04:42,848 biltek-pipeline [STEP] Document Passage Preparation SUCCESS | 
+request_id=695342d485ba4a9abecdcfd1aeaf9ece pipeline_id=1e1c2803c373 mode=expert route=document_question elapsed_ms=3 
+reason=none
+2026-12-13 21:04:42,848 biltek-pipeline [STEP] Document Retrieval START | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question
+2026-12-13 21:04:42,849 biltek-pipeline [STEP] Document Retrieval SUCCESS | 
+request_id=695342d485ba4a9abecdcfd1aeaf9ece pipeline_id=1e1c2803c373 mode=expert route=document_question elapsed_ms=1 
+reason=none
+2026-12-13 21:04:42,849 biltek-pipeline [STEP] Classification START | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question
+2026-12-13 21:04:46,471 biltek-pipeline [STEP] Classification SUCCESS | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question elapsed_ms=3621 reason=none
+2026-12-13 21:04:46,472 biltek-pipeline [STEP] Evrak Analysis START | request_id=695342d485ba4a9abecdcfd1aeaf9ece 
+pipeline_id=1e1c2803c373 mode=expert route=document_question

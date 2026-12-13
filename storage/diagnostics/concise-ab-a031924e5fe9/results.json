@@ -1,0 +1,51 @@
+[
+  {
+    "case": "concise_2048",
+    "live": true,
+    "sources": 5,
+    "source_fingerprint": "74c1539875a12cea99a1e516c7a730883e419beb53e1316ee55b4d740268cbff",
+    "max_tokens": 2048,
+    "retrieval_seconds": 10.062,
+    "allowed_source_ids": [
+      {
+        "law_number": "5237",
+        "article": "145"
+      },
+      {
+        "law_number": "1993",
+        "article": "49"
+      },
+      {
+        "law_number": "7073",
+        "article": "38"
+      },
+      {
+        "law_number": "2911",
+        "article": "31"
+      },
+      {
+        "law_number": "2911",
+        "article": "31"
+      }
+    ],
+    "prompt_chars": 9796,
+    "upstream_http": 200,
+    "finish_reason": "stop",
+    "input_tokens": 3545,
+    "output_tokens": 947,
+    "sections_complete": true,
+    "section_count": 6,
+    "word_count": 361,
+    "cited_articles": 5,
+    "unsupported_articles": [
+      "madde 141",
+      "madde 142",
+      "madde 146",
+      "madde 147"
+    ],
+    "unsupported_law_numbers": [],
+    "ai_notice_count": 1,
+    "http_status": 502,
+    "elapsed_seconds": 62.531
+  }
+]

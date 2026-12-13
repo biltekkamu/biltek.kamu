@@ -7,8 +7,8 @@ export class Engine {
 
   constructor(container: HTMLElement) {
     this.renderer = new THREE.WebGPURenderer({ antialias: true });
-    this.renderer.setPixelRatio(window.devicePixelRatio);
-    this.renderer.setSize(container.clientWidth, container.clientHeight, false);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    this.renderer.setSize(Math.max(container.clientWidth, 1), Math.max(container.clientHeight, 1), false);
 
     // Ensure the canvas is sized by CSS so physical resizing is fluid
     this.renderer.domElement.style.width = '100%';
@@ -23,11 +23,7 @@ export class Engine {
   }
 
   public async init() {
-    try {
-      await this.renderer.init();
-    } catch (e) {
-      console.error("WebGPU initialization failed:", e);
-    }
+    await this.renderer.init();
   }
 
   public onResize(width: number, height: number) {
@@ -39,6 +35,8 @@ export class Engine {
   }
 
   public dispose() {
+    this.renderer.setAnimationLoop(null);
     this.renderer.dispose();
+    this.renderer.domElement.remove();
   }
 }

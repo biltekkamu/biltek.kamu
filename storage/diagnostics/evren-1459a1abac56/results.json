@@ -1,0 +1,65 @@
+[
+  {
+    "case": "transport",
+    "live": true,
+    "sources": 0,
+    "max_tokens": 16,
+    "prompt_chars": 19,
+    "thinking": false,
+    "status": "ok",
+    "finish_reason": "stop",
+    "input_tokens": 19,
+    "output_tokens": 4,
+    "report_sections": 0,
+    "elapsed_seconds": 8.141,
+    "network_phases": {
+      "connection.connect_tcp.complete": 0.75,
+      "connection.start_tls.complete": 0.813,
+      "http11.receive_response_headers.complete": 8.141
+    }
+  },
+  {
+    "case": "retrieval_pipeline",
+    "live": true,
+    "elapsed_seconds": 3.813,
+    "sources": 5
+  },
+  {
+    "case": "no_sources",
+    "live": true,
+    "sources": 0,
+    "max_tokens": 2048,
+    "prompt_chars": 5131,
+    "thinking": false,
+    "status": "ok",
+    "finish_reason": "stop",
+    "input_tokens": 1646,
+    "output_tokens": 811,
+    "report_sections": 6,
+    "elapsed_seconds": 48.515,
+    "network_phases": {
+      "connection.connect_tcp.complete": 0.031,
+      "connection.start_tls.complete": 0.046,
+      "http11.receive_response_headers.complete": 48.515
+    }
+  },
+  {
+    "case": "retrieved",
+    "live": true,
+    "sources": 5,
+    "max_tokens": 2048,
+    "prompt_chars": 10197,
+    "thinking": false,
+    "status": "ok",
+    "finish_reason": "stop",
+    "input_tokens": 3647,
+    "output_tokens": 1685,
+    "report_sections": 6,
+    "elapsed_seconds": 111.453,
+    "network_phases": {
+      "connection.connect_tcp.complete": 0.078,
+      "connection.start_tls.complete": 0.094,
+      "http11.receive_response_headers.complete": 111.453
+    }
+  }
+]

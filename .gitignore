@@ -13,3 +13,5 @@ agents/classification_agent/.cache/
 .env
 .venv/
 node_modules/
+frontend/office-3d/dist/
+storage/document_jobs/

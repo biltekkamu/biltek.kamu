@@ -1,0 +1,241 @@
+{
+  "status": 504,
+  "sha256": "b2d48d412ba0d3b76635fe2ba2756d2861c465f83c85f7c418c039f9a9c99d84",
+  "question": "Bu belgeyi ayrıntılı açıkla. Önemli hükümleri, koşulları, istisnaları ve sonuçlarını birbiriyle ilişkilendir.",
+  "result": {
+    "route": "document_question",
+    "success": true,
+    "document_info": {
+      "document_id": "7d18c246f55b436f9a6a0164d56e93bb",
+      "file_name": "talimat.pdf",
+      "file_type": "pdf",
+      "page_count": 5,
+      "language": "tr"
+    },
+    "ocr": {
+      "text": "ARŞİV ERİŞİM TALİMATI\nMadde 1 – Bu talimatın amacı araştırmacıların arşiv kayıtlarına erişimini düzenlemektir. Yalnızca bu\ntalimatın ekindeki envanterde bulunan kayıtlar kapsamdadır.\nMadde 2 – Araştırmacı, başvuru formunu imzalayarak arşiv birimine verir. Formda araştırmanın amacı ve\nkayıt kodu bulunur. Kod eksikse birim başvuruyu tamamlanmak üzere iade eder.\nMadde 3 – Arşiv birimi eksiksiz başvuruyu aldıktan sonra 12 iş günü içinde yazılı cevap verir. İade edilen\nbaşvuruda bu süre, eksikler giderilip form yeniden teslim edildiğinde başlar.\nMadde 4 – Erişim izni yalnızca inceleme salonunda geçerlidir. İzin, kaydın kopyalanması veya\nyayımlanması hakkını vermez.\n\nEK – KAYIT ENVANTERİ\nKayıt kodu A1 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 1\nKayıt kodu A2 | Plan koleksiyonu | Kuzey arşivi | Sıra 2\nKayıt kodu A3 | Harita koleksiyonu | Kuzey arşivi | Sıra 3\nKayıt kodu A4 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 4\nKayıt kodu A5 | Plan koleksiyonu | Kuzey arşivi | Sıra 5\nKayıt kodu A6 | Harita koleksiyonu | Kuzey arşivi | Sıra 6\nKayıt kodu A7 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 7\nKayıt kodu A8 | Plan koleksiyonu | Kuzey arşivi | Sıra 8\nKayıt kodu A9 | Harita koleksiyonu | Kuzey arşivi | Sıra 9\nKayıt kodu A10 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 10\nKayıt kodu A11 | Plan koleksiyonu | Kuzey arşivi | Sıra 11\nKayıt kodu A12 | Harita koleksiyonu | Kuzey arşivi | Sıra 12\nKayıt kodu A13 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 13\nKayıt kodu A14 | Plan koleksiyonu | Kuzey arşivi | Sıra 14\nKayıt kodu A15 | Harita koleksiyonu | Kuzey arşivi | Sıra 15\nKayıt kodu A16 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 16\nKayıt kodu A17 | Plan koleksiyonu | Kuzey arşivi | Sıra 17\nKayıt kodu A18 | Harita koleksiyonu | Kuzey arşivi | Sıra 18\nKayıt kodu A19 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 19\nKayıt kodu A20 | Plan koleksiyonu | Kuzey arşivi | Sıra 20\nKayıt kodu A21 | Harita koleksiyonu | Kuzey arşivi | Sıra 21\nKayıt kodu A22 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 22\nKayıt kodu A23 | Plan koleksiyonu | Kuzey arşivi | Sıra 23\nKayıt kodu A24 | Harita koleksiyonu | Kuzey arşivi | Sıra 24\nKayıt kodu A25 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 25\nKayıt kodu A26 | Plan koleksiyonu | Kuzey arşivi | Sıra 26\nKayıt kodu A27 | Harita koleksiyonu | Kuzey arşivi | Sıra 27\nKayıt kodu A28 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 28\nKayıt kodu A29 | Plan koleksiyonu | Kuzey arşivi | Sıra 29\nKayıt kodu A30 | Harita koleksiyonu | Kuzey arşivi | Sıra 30\nKayıt kodu A31 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 31\nKayıt kodu A32 | Plan koleksiyonu | Kuzey arşivi | Sıra 32\nKayıt kodu A33 | Harita koleksiyonu | Kuzey arşivi | Sıra 33\nKayıt kodu A34 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 34\n\nEK – KAYIT ENVANTERİ\nKayıt kodu A35 | Plan koleksiyonu | Kuzey arşivi | Sıra 35\nKayıt kodu A36 | Harita koleksiyonu | Kuzey arşivi | Sıra 36\nKayıt kodu A37 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 37\nKayıt kodu A38 | Plan koleksiyonu | Kuzey arşivi | Sıra 38\nKayıt kodu A39 | Harita koleksiyonu | Kuzey arşivi | Sıra 39\nKayıt kodu A40 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 40\nKayıt kodu A41 | Plan koleksiyonu | Kuzey arşivi | Sıra 41\nKayıt kodu A42 | Harita koleksiyonu | Kuzey arşivi | Sıra 42\nKayıt kodu A43 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 43\nKayıt kodu A44 | Plan koleksiyonu | Kuzey arşivi | Sıra 44\nKayıt kodu A45 | Harita koleksiyonu | Kuzey arşivi | Sıra 45\nKayıt kodu A46 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 46\nKayıt kodu A47 | Plan koleksiyonu | Kuzey arşivi | Sıra 47\nKayıt kodu A48 | Harita koleksiyonu | Kuzey arşivi | Sıra 48\nKayıt kodu A49 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 49\nKayıt kodu A50 | Plan koleksiyonu | Kuzey arşivi | Sıra 50\nKayıt kodu A51 | Harita koleksiyonu | Kuzey arşivi | Sıra 51\nKayıt kodu A52 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 52\nKayıt kodu A53 | Plan koleksiyonu | Kuzey arşivi | Sıra 53\nKayıt kodu A54 | Harita koleksiyonu | Kuzey arşivi | Sıra 54\nKayıt kodu A55 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 55\nKayıt kodu A56 | Plan koleksiyonu | Kuzey arşivi | Sıra 56\nKayıt kodu A57 | Harita koleksiyonu | Kuzey arşivi | Sıra 57\nKayıt kodu A58 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 58\nKayıt kodu A59 | Plan koleksiyonu | Kuzey arşivi | Sıra 59\nKayıt kodu A60 | Harita koleksiyonu | Kuzey arşivi | Sıra 60\nKayıt kodu A61 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 61\nKayıt kodu A62 | Plan koleksiyonu | Kuzey arşivi | Sıra 62\nKayıt kodu A63 | Harita koleksiyonu | Kuzey arşivi | Sıra 63\nKayıt kodu A64 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 64\nKayıt kodu A65 | Plan koleksiyonu | Kuzey arşivi | Sıra 65\nKayıt kodu A66 | Harita koleksiyonu | Kuzey arşivi | Sıra 66\nKayıt kodu A67 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 67\nKayıt kodu A68 | Plan koleksiyonu | Kuzey arşivi | Sıra 68\n\nEK – KAYIT ENVANTERİ\nKayıt kodu A69 | Harita koleksiyonu | Kuzey arşivi | Sıra 69\nKayıt kodu A70 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 70\nKayıt kodu A71 | Plan koleksiyonu | Kuzey arşivi | Sıra 71\nKayıt kodu A72 | Harita koleksiyonu | Kuzey arşivi | Sıra 72\nKayıt kodu A73 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 73\nKayıt kodu A74 | Plan koleksiyonu | Kuzey arşivi | Sıra 74\nKayıt kodu A75 | Harita koleksiyonu | Kuzey arşivi | Sıra 75\nKayıt kodu A76 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 76\nKayıt kodu A77 | Plan koleksiyonu | Kuzey arşivi | Sıra 77\nKayıt kodu A78 | Harita koleksiyonu | Kuzey arşivi | Sıra 78\nKayıt kodu A79 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 79\nKayıt kodu A80 | Plan koleksiyonu | Kuzey arşivi | Sıra 80\nKayıt kodu A81 | Harita koleksiyonu | Kuzey arşivi | Sıra 81\nKayıt kodu A82 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 82\nKayıt kodu A83 | Plan koleksiyonu | Kuzey arşivi | Sıra 83\nKayıt kodu A84 | Harita koleksiyonu | Kuzey arşivi | Sıra 84\nKayıt kodu A85 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 85\nKayıt kodu A86 | Plan koleksiyonu | Kuzey arşivi | Sıra 86\nKayıt kodu A87 | Harita koleksiyonu | Kuzey arşivi | Sıra 87\nKayıt kodu A88 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 88\nKayıt kodu A89 | Plan koleksiyonu | Kuzey arşivi | Sıra 89\nKayıt kodu A90 | Harita koleksiyonu | Kuzey arşivi | Sıra 90\nKayıt kodu A91 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 91\nKayıt kodu A92 | Plan koleksiyonu | Kuzey arşivi | Sıra 92\nKayıt kodu A93 | Harita koleksiyonu | Kuzey arşivi | Sıra 93\nKayıt kodu A94 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 94\nKayıt kodu A95 | Plan koleksiyonu | Kuzey arşivi | Sıra 95\nKayıt kodu A96 | Harita koleksiyonu | Kuzey arşivi | Sıra 96\nKayıt kodu A97 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 97\nKayıt kodu A98 | Plan koleksiyonu | Kuzey arşivi | Sıra 98\nKayıt kodu A99 | Harita koleksiyonu | Kuzey arşivi | Sıra 99\nKayıt kodu A100 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 100\nKayıt kodu A101 | Plan koleksiyonu | Kuzey arşivi | Sıra 101\nKayıt kodu A102 | Harita koleksiyonu | Kuzey arşivi | Sıra 102\n\nİSTİSNALAR VE SONUÇLAR\nMadde 5 – Koruma altındaki asıllar inceleme salonuna çıkarılmaz. Araştırmacıya sadece dijital kopya\nekrandan gösterilir. Bu istisna kopya alma izni sağlamaz.\nMadde 6 – İzinsiz çoğaltma tespit edilirse erişim izni geri alınır. Arşiv birimi gerekçeyi başvurana yazılı\nolarak bildirir.\nGeçici Madde 1 – Yürürlük tarihinden önce yapılmış başvurularda cevap süresi 20 iş günüdür. Bu\nbaşvurularda Madde 3 uyarınca belirlenen 12 iş günlük süre uygulanmaz.\nMadde 7 – Talimat duyuru tarihinde yürürlüğe girer.",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "parsed_metadata": {
+        "sayi": "mdadır.",
+        "tarih": null,
+        "konu": null,
+        "recipient": null
+      },
+      "tables": [],
+      "vision": {
+        "has_signature": false,
+        "has_stamp": false
+      }
+    },
+    "classification": {
+      "final_label": "form",
+      "bert_raw_label": "form",
+      "confidence": 0.7628,
+      "decision_reason": "Model Confident: High BERT confidence retained",
+      "matched_rules": [],
+      "top_probabilities": {
+        "form": 0.7628,
+        "rapor": 0.0639,
+        "basvuru_belgesi": 0.0609
+      },
+      "label": "form"
+    },
+    "evrak_analysis": {
+      "document_type": {
+        "label": "form",
+        "confidence": 0.7628
+      },
+      "topic": "",
+      "purpose": "",
+      "intent": "analiz_tamamlanamadi",
+      "summary": "OCR metni okundu, ancak belge analizi zaman sınırında tamamlanamadı.",
+      "entities": {
+        "sayi": "mdadır."
+      },
+      "key_information": {},
+      "important_points": [],
+      "missing_information": [],
+      "analysis_confidence": 0.0,
+      "document_findings": [],
+      "analysis_status": "timeout"
+    },
+    "rag": {
+      "query": "Bu belgeyi ayrıntılı açıkla. Önemli hükümleri, koşulları, istisnaları ve sonuçlarını birbiriyle ilişkilendir.",
+      "answer": "## KONU\nARŞİV ERİŞİM TALİMATI · Kısmi belge değerlendirmesi\n\n## YÖNETİCİ ÖZETİ\nBelgenin anlamsal incelemesi süre sınırında tamamlanamadı.\n\nBelgeye ilişkin okunabilen dayanak sayfa 1, madde 1 bölümünden alındı.\n\nBelgenin tamamı incelenmedi. Tespitler incelemeye seçilen belge bölümlerine dayanır.\n\n## HUKUKİ DAYANAKLAR\n“Madde 1 – Bu talimatın amacı araştırmacıların arşiv kayıtlarına erişimini düzenlemektir. Yalnızca bu talimatın ekindeki envanterde bulunan kayıtlar kapsamdadır.” (Sayfa 1, Madde 1)",
+      "sources": [],
+      "confidence": null
+    },
+    "routing": null,
+    "official_writing": null,
+    "validation": {
+      "status": "not_applicable",
+      "issues": [],
+      "confidence": null
+    },
+    "document_sources": [
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 1",
+        "content": "ARŞİV ERİŞİM TALİMATI",
+        "page": 1,
+        "document_article": null,
+        "source_id": "P1"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 1, Madde 1",
+        "content": "Madde 1 – Bu talimatın amacı araştırmacıların arşiv kayıtlarına erişimini düzenlemektir. Yalnızca bu\ntalimatın ekindeki envanterde bulunan kayıtlar kapsamdadır.",
+        "page": 1,
+        "document_article": "Madde 1",
+        "source_id": "P2"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 1, Madde 2",
+        "content": "Madde 2 – Araştırmacı, başvuru formunu imzalayarak arşiv birimine verir. Formda araştırmanın amacı ve\nkayıt kodu bulunur. Kod eksikse birim başvuruyu tamamlanmak üzere iade eder.",
+        "page": 1,
+        "document_article": "Madde 2",
+        "source_id": "P3"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 1, Madde 3",
+        "content": "Madde 3 – Arşiv birimi eksiksiz başvuruyu aldıktan sonra 12 iş günü içinde yazılı cevap verir. İade edilen\nbaşvuruda bu süre, eksikler giderilip form yeniden teslim edildiğinde başlar.",
+        "page": 1,
+        "document_article": "Madde 3",
+        "source_id": "P4"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 1, Madde 4",
+        "content": "Madde 4 – Erişim izni yalnızca inceleme salonunda geçerlidir. İzin, kaydın kopyalanması veya\nyayımlanması hakkını vermez.",
+        "page": 1,
+        "document_article": "Madde 4",
+        "source_id": "P5"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 2, Madde 4",
+        "content": "EK – KAYIT ENVANTERİ\nKayıt kodu A1 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 1\nKayıt kodu A2 | Plan koleksiyonu | Kuzey arşivi | Sıra 2\nKayıt kodu A3 | Harita koleksiyonu | Kuzey arşivi | Sıra 3\nKayıt kodu A4 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 4\nKayıt kodu A5 | Plan koleksiyonu | Kuzey arşivi | Sıra 5\nKayıt kodu A6 | Harita koleksiyonu | Kuzey arşivi | Sıra 6\nKayıt kodu A7 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 7\nKayıt kodu A8 | Plan koleksiyonu | Kuzey arşivi | Sıra 8\nKayıt kodu A9 | Harita koleksiyonu | Kuzey arşivi | Sıra 9\nKayıt kodu A10 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 10\nKayıt kodu A11 | Plan koleksiyonu | Kuzey arşivi | Sıra 11\nKayıt kodu A12 | Harita koleksiyonu | Kuzey arşivi | Sıra 12\nKayıt kodu A13 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 13\nKayıt kodu A14 | Plan koleksiyonu | Kuzey arşivi | Sıra 14\nKayıt kodu A15 | Harita koleksiyonu | Kuzey arşivi | Sıra 15\nKayıt kodu A16 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 16\nKayıt kodu A17 | Plan koleksiyonu | Kuzey arşivi | Sıra 17",
+        "page": 2,
+        "document_article": "Madde 4",
+        "source_id": "P6"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 2, Madde 4",
+        "content": "Kayıt kodu A18 | Harita koleksiyonu | Kuzey arşivi | Sıra 18\nKayıt kodu A19 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 19\nKayıt kodu A20 | Plan koleksiyonu | Kuzey arşivi | Sıra 20\nKayıt kodu A21 | Harita koleksiyonu | Kuzey arşivi | Sıra 21\nKayıt kodu A22 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 22\nKayıt kodu A23 | Plan koleksiyonu | Kuzey arşivi | Sıra 23\nKayıt kodu A24 | Harita koleksiyonu | Kuzey arşivi | Sıra 24\nKayıt kodu A25 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 25\nKayıt kodu A26 | Plan koleksiyonu | Kuzey arşivi | Sıra 26\nKayıt kodu A27 | Harita koleksiyonu | Kuzey arşivi | Sıra 27\nKayıt kodu A28 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 28\nKayıt kodu A29 | Plan koleksiyonu | Kuzey arşivi | Sıra 29\nKayıt kodu A30 | Harita koleksiyonu | Kuzey arşivi | Sıra 30\nKayıt kodu A31 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 31\nKayıt kodu A32 | Plan koleksiyonu | Kuzey arşivi | Sıra 32\nKayıt kodu A33 | Harita koleksiyonu | Kuzey arşivi | Sıra 33\nKayıt kodu A34 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 34",
+        "page": 2,
+        "document_article": "Madde 4",
+        "source_id": "P7"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 3, Madde 4",
+        "content": "EK – KAYIT ENVANTERİ\nKayıt kodu A35 | Plan koleksiyonu | Kuzey arşivi | Sıra 35\nKayıt kodu A36 | Harita koleksiyonu | Kuzey arşivi | Sıra 36\nKayıt kodu A37 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 37\nKayıt kodu A38 | Plan koleksiyonu | Kuzey arşivi | Sıra 38\nKayıt kodu A39 | Harita koleksiyonu | Kuzey arşivi | Sıra 39\nKayıt kodu A40 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 40\nKayıt kodu A41 | Plan koleksiyonu | Kuzey arşivi | Sıra 41\nKayıt kodu A42 | Harita koleksiyonu | Kuzey arşivi | Sıra 42\nKayıt kodu A43 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 43\nKayıt kodu A44 | Plan koleksiyonu | Kuzey arşivi | Sıra 44\nKayıt kodu A45 | Harita koleksiyonu | Kuzey arşivi | Sıra 45\nKayıt kodu A46 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 46\nKayıt kodu A47 | Plan koleksiyonu | Kuzey arşivi | Sıra 47\nKayıt kodu A48 | Harita koleksiyonu | Kuzey arşivi | Sıra 48\nKayıt kodu A49 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 49\nKayıt kodu A50 | Plan koleksiyonu | Kuzey arşivi | Sıra 50",
+        "page": 3,
+        "document_article": "Madde 4",
+        "source_id": "P8"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 3, Madde 4",
+        "content": "Kayıt kodu A51 | Harita koleksiyonu | Kuzey arşivi | Sıra 51\nKayıt kodu A52 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 52\nKayıt kodu A53 | Plan koleksiyonu | Kuzey arşivi | Sıra 53\nKayıt kodu A54 | Harita koleksiyonu | Kuzey arşivi | Sıra 54\nKayıt kodu A55 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 55\nKayıt kodu A56 | Plan koleksiyonu | Kuzey arşivi | Sıra 56\nKayıt kodu A57 | Harita koleksiyonu | Kuzey arşivi | Sıra 57\nKayıt kodu A58 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 58\nKayıt kodu A59 | Plan koleksiyonu | Kuzey arşivi | Sıra 59\nKayıt kodu A60 | Harita koleksiyonu | Kuzey arşivi | Sıra 60\nKayıt kodu A61 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 61\nKayıt kodu A62 | Plan koleksiyonu | Kuzey arşivi | Sıra 62\nKayıt kodu A63 | Harita koleksiyonu | Kuzey arşivi | Sıra 63\nKayıt kodu A64 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 64\nKayıt kodu A65 | Plan koleksiyonu | Kuzey arşivi | Sıra 65\nKayıt kodu A66 | Harita koleksiyonu | Kuzey arşivi | Sıra 66\nKayıt kodu A67 | Fotoğraf koleksiyonu | Kuzey arşivi | Sıra 67",
+        "page": 3,
+        "document_article": "Madde 4",
+        "source_id": "P9"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 3, Madde 4",
+        "content": "Kayıt kodu A68 | Plan koleksiyonu | Kuzey arşivi | Sıra 68",
+        "page": 3,
+        "document_article": "Madde 4",
+        "source_id": "P10"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 4, Madde 4",
+        "content": "Kayıt kodu A102 | Harita koleksiyonu | Kuzey arşivi | Sıra 102",
+        "page": 4,
+        "document_article": "Madde 4",
+        "source_id": "P11"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 5, Madde 4",
+        "content": "İSTİSNALAR VE SONUÇLAR",
+        "page": 5,
+        "document_article": "Madde 4",
+        "source_id": "P12"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 5, Madde 5",
+        "content": "Madde 5 – Koruma altındaki asıllar inceleme salonuna çıkarılmaz. Araştırmacıya sadece dijital kopya\nekrandan gösterilir. Bu istisna kopya alma izni sağlamaz.",
+        "page": 5,
+        "document_article": "Madde 5",
+        "source_id": "P13"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 5, Madde 6",
+        "content": "Madde 6 – İzinsiz çoğaltma tespit edilirse erişim izni geri alınır. Arşiv birimi gerekçeyi başvurana yazılı\nolarak bildirir.",
+        "page": 5,
+        "document_article": "Madde 6",
+        "source_id": "P14"
+      },
+      {
+        "source_type": "document",
+        "title": "ARŞİV ERİŞİM TALİMATI",
+        "article": "Sayfa 5, Madde 7",
+        "content": "Madde 7 – Talimat duyuru tarihinde yürürlüğe girer.",
+        "page": 5,
+        "document_article": "Madde 7",
+        "source_id": "P15"
+      }
+    ],
+    "document_review": {
+      "intent": "summary",
+      "ocr_reuse": "new",
+      "analysis_status": "timeout",
+      "legal_status": "not_needed",
+      "semantic_status": "not_needed",
+      "coverage": "partial",
+      "outcome": "partial",
+      "error_status": 504,
+      "error_message": "Belge analizi zaman sınırında tamamlanamadı."
+    },
+    "timing": {
+      "ocr": 0.283,
+      "classification": 2.496,
+      "evrak_analysis": 180.024,
+      "rag": 0.0,
+      "routing": 0.0,
+      "validation": 0.0,
+      "total": 182.815
+    },
+    "request_id": "035cffc65c1946c9a1585037c3bb4e9f",
+    "detail": "Belge analizi zaman sınırında tamamlanamadı."
+  }
+}

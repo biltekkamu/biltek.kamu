@@ -1,0 +1,46 @@
+{
+  "source_sha256": "22323653fe3948f983de9a0eb5624d61447e394e855f00e383931feba0b0d580",
+  "reference_text": "KURUL KARARI Konu: Kütüphane çalışma düzeni Kurul, sınav haftasında okuma salonunun cumartesi günü açık tutulmasına karar vermiştir. Ödünç verme birimi bu uygulamanın dışındadır. Müdürlük yeni saatleri panoda ilan eder.",
+  "inputs": [
+    {
+      "filename": "karar-raster.png",
+      "sha256": "e2aae8f9b3da6d5237b3eb5e097015cb96d2a320f657de08afab0c31f956675a",
+      "page_count": 1,
+      "sources": 1,
+      "complete": true,
+      "ocr_text": "Konu: Kütüphane çalışma düzeni\nKurul, sinav haftasinda okuma salonunun cumartesi günü açık tutulmasına karar vermiştir. Ödünç verme\nbirimi bu uygulamanın dışındadır. Müdürlük yeni saatleri panoda ilan eder.",
+      "normalized_similarity": 0.96,
+      "elapsed_seconds": 67.95
+    },
+    {
+      "filename": "karar-raster.jpg",
+      "sha256": "7242b031800d7a63b9dd8fcafb81a7138e41eaab8ea44357b997e33d05ff8ef2",
+      "page_count": 1,
+      "sources": 1,
+      "complete": true,
+      "ocr_text": "Konu: Kütüphane çalişma düzeni\nKurul, sinav haftasinda okuma salonunun cumartesi günü açık tutulmasına karar vermiştir. Ödünç verme\nbirimi bu uygulamanın dışındadır. Müdürlük yeni saatleri panoda ilan eder.",
+      "normalized_similarity": 0.9553,
+      "elapsed_seconds": 63.78
+    },
+    {
+      "filename": "karar-raster.jpeg",
+      "sha256": "7242b031800d7a63b9dd8fcafb81a7138e41eaab8ea44357b997e33d05ff8ef2",
+      "page_count": 1,
+      "sources": 1,
+      "complete": true,
+      "ocr_text": "Konu: Kütüphane çalişma düzeni\nKurul, sinav haftasinda okuma salonunun cumartesi günü açık tutulmasına karar vermiştir. Ödünç verme\nbirimi bu uygulamanın dışındadır. Müdürlük yeni saatleri panoda ilan eder.",
+      "normalized_similarity": 0.9553,
+      "elapsed_seconds": 65.23
+    },
+    {
+      "filename": "karar-raster.pdf",
+      "sha256": "5587a665360a2a5fd7841d1427de8d9e0cc76b3664db65b3ddec5860348570bd",
+      "page_count": 1,
+      "sources": 1,
+      "complete": true,
+      "ocr_text": "Konu: Kütüphane çalişma düzeni\nKurul, sinav haftasinda okuma salonunun cumartesi günü açık tutulmasına karar vermiştir. Ödünç verme\nbirimi bu uygulamanın dışındadır. Müdürlük yeni saatleri panoda ilan eder.",
+      "normalized_similarity": 0.9553,
+      "elapsed_seconds": 42.92
+    }
+  ]
+}

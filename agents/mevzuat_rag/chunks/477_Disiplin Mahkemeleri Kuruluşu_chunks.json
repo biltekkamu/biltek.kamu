@@ -1,54 +1,854 @@
 [
   {
-    "source": "477_Disiplin Mahkemeleri Kuruluşu.txt",
-    "law_name": "Disiplin Mahkemeleri Kuruluşu",
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
     "law_number": "477",
     "madde": "GENEL",
-    "article_type": "Preamble",
     "chunk_id": 0,
-    "part": 1,
-    "total_parts": 1,
-    "start_char": 0,
-    "end_char": 317,
-    "text": "MEMLEKETLERİNDE TÜRK TEBAASINDAN KAVANİN VE\nTEDABİRİ İSTİSNAİYEİ HARBİYEYİ REFETMİŞ OLAN\nDEVLETLERİN TÜRKİYE'DEKİ TEBAASINA MEVZU\nTEDABİRİN DE REFİNE DAİR KANUN\n\nKanun Numarası\n\n: 477 Kabul Tarihi\n\n: 12/4/1924 Yayımlandığı Resmî Gazete\n: Tarih: 26/4/1924 Sayı : 69\nYayımlandığı Düstur\n\n: Tertip: 3 Cilt : 5 Sayfa: 415"
+    "text": "DİSİPLİN MAHKEMELERİ KURULUŞU, YARGILAMA\nUSULÜ VE DİSİPLİN SUÇ VE CEZALARI\nHAKKINDA KANUN[1]\nKanun Numarası : 477\nKabul Tarihi : 16/6/1964\nYayımlandığı Resmî Gazete: Tarih: 26/6/1964 Sayı: 11738\nYayımlandığı Düstur : Tertip: 5 Cilt: 3 Sayfa: 2691\nBİRİNCİ KISIM\nDisiplin Mahkemeleri Kuruluş ve Yargılama Usulü",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
   },
   {
-    "source": "477_Disiplin Mahkemeleri Kuruluşu.txt",
-    "law_name": "Disiplin Mahkemeleri Kuruluşu",
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
     "law_number": "477",
-    "madde": "1",
-    "article_type": "Madde",
+    "madde": "Madde 1",
     "chunk_id": 1,
-    "part": 1,
-    "total_parts": 1,
-    "start_char": 319,
-    "end_char": 611,
-    "text": "Madde 1 – Memleketlerinde Türkiye tebaası hakkında mevzu istisnai harb kavanin ve\ntedabirini refettiği tahakkuk eden veya edecek olan devletler tebaasının hali harb dolayısiyle\nTürkiye'de tabi tutulmuş oldukları istisnai harb kavanin ve tedabirinin bilmukabele refine\nCumhurbaşkanı mezundur.1"
+    "text": "Kuruluş:[2]\nMadde 1 – (Değişik: 12/6/2003-4895/1 md.)\nDisiplin mahkemesi savaş zamanında; tugay ve daha büyük (Deniz ve Hava Kuvvetleri ile Jandarma Genel ve Sahil Güvenlik Komutanlığında eşidi) kıt’a, karargâh ve askerî kurumlar ile Millî Savunma Bakanlığı Müsteşarlığı teşkilâtında kurulur. Sahil Güvenlik Komutanının, Jandarma Genel Komutanının, kuvvet komutanlarının ve Millî Savunma Bakanlığı Müsteşarının göstereceği lüzum üzerine veya doğrudan doğruya Genelkurmay Başkanlığınca, diğer komutanlıklar, karargâhlar veya askerî kurum amirlikleri teşkilâtında da Disiplin mahkemesi kurulabilir.\nAynı garnizonda; birden fazla disiplin mahkemesi kurulması gereken kıt’a komutanlığı, karargâh ve askerî kurum amirlikleri bulunursa, Genelkurmay Başkanlığınca yeteri kadar disiplin mahkemesi kurulması ile yetinilebilir.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
   },
   {
-    "source": "477_Disiplin Mahkemeleri Kuruluşu.txt",
-    "law_name": "Disiplin Mahkemeleri Kuruluşu",
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
     "law_number": "477",
-    "madde": "2",
-    "article_type": "Madde",
+    "madde": "Madde 2",
     "chunk_id": 2,
-    "part": 1,
-    "total_parts": 1,
-    "start_char": 613,
-    "end_char": 675,
-    "text": "Madde 2 – İşbu kanun tarihi neşrinden itibaren meriyülicradır."
+    "text": "Disiplin mahkemesinin başkan ve üyeleri:\nMadde 2 – Disiplin mahkemesi, biri başkan ikisi üye olmak üzere üç subaydan kurulur. Astsubay, erbaş ve erlerin yargılanmalarında, üyelerden biri astsubaylardan seçilir.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
   },
   {
-    "source": "477_Disiplin Mahkemeleri Kuruluşu.txt",
-    "law_name": "Disiplin Mahkemeleri Kuruluşu",
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
     "law_number": "477",
-    "madde": "3",
-    "article_type": "Madde",
+    "madde": "Madde 3",
     "chunk_id": 3,
-    "part": 1,
-    "total_parts": 1,
-    "start_char": 677,
-    "end_char": 1353,
-    "text": "Madde 3 – İşbu kanunun icrayı ahkamına Heyeti Vekile memurdur.\n\n1 2/7/2018 tarihli ve 698 sayılı KHK’nin 1 inci maddesiyle, bu maddede yer alan “Heyeti Vekile” ibaresi\n“Cumhurbaşkanı” şeklinde değiştirilmiştir.\n\n477 SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA\nANAYASA MAHKEMESİ İPTAL KARARLARININ\nYÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTERİR LİSTE\n\nDeğiştiren Kanunun/KHK’nin\nVeya İptal Eden Anayasa Mahkemesi\nKararının Numarası 477 Sayılı Kanunun Değişen Veya\nİptal Edilen Maddeleri\nYürürlüğe Giriş Tarihi\nKHK/698 1\n24/6/2018 tarihinde birlikte\nyapılan Türkiye Büyük Millet\nMeclisi ve Cumhurbaşkanlığı\nseçimleri sonucunda\nCumhurbaşkanının andiçerek göreve\nbaşladığı tarihte"
+    "text": "Başkan üye ve yedeklerin seçimi:\nMadde 3 – Başkan ve üyeler ile yedekleri, nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri tarafından her yılın Aralık ayında bu mahkemenin yetkisine giren birliklerdeki subay ve astsubaylar arasından kıtaya veya askeri kuruma katılış sırasına göre ve değistirilmemek üzere bir yıl için seçilirler. Bu sıra ancak zorunlu hizmet sebepleriyle değiştirilebilir.\nBaşkan ve üyeleri ile yedeklerin görevlerini yapmalarına sürekli engeller çıktığında yerlerine başkaları seçilebilir.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 4",
+    "chunk_id": 4,
+    "text": "Başkan ve üyelerin nitelikleri:\nMadde 4 – Başkan ve üyelerin en az bir yıl kıta veya askeri kurumlarda hizmet görmüş olmaları, taksirli suçlar dışında bir cürüm ile hükümlü bulunmamaları sanığın astı olmamaları ve başkanın en az yüzbaşı rütbesinde bulunması şarttır.\nBaşkan ve üyeler yargılama süresi içinde sanığın ve birbirlerinin en yakın amiri olamazlar.\nKanunda yazılı nitelikte başkan ve üye bulunamaması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 5",
+    "chunk_id": 5,
+    "text": "Madde 5 – Nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri, bu mahkemenin yetkisine giren birliklerde kanunda yazılı nitelikte başkan ve üye yoksa veya mevcut olanların gürevlerini yapmalarına kanuni engeller bulunursa uygun nitelikte başkan ve üyelerin seçimi için en yakın kıta komutanı veya askeri kurum amirine başvurur.\nDisiplin subayı ve niteliği:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 6",
+    "chunk_id": 6,
+    "text": "Madde 6 – (Değişik birinci fıkra: 12/6/2003-4895/2 md.) Teşkilâtında disiplin mahkemesi kurulan komutanlıklar veya askerî kurum amirlikleri ile Millî Savunma Bakanlığı Müsteşarlığında; yardımcılığı kaldırılan askerî hâkim sınıfına mensup subaylar arasından atanmış bir disiplin subayı bulunur. Askerî hâkim sınıfına mensup disiplin subayları, komutanlık ve askerî kurum amirliklerinin aynı zamanda hukuk müşaviridirler.\nRefaketinde adli müşavir bulunan kıta komutanlığı ve askeri kurum amirliği nezdinde kurulan disiplin mahkemelerinde, disiplin subaylığı görevi bu adli müşavir veya yardımcıları tarafından yapılır.\n(Değişik ilk cümle: 12/6/2003-4895/2 md.) Askerî hâkim sınıfına mensup subaylar arasından atanmış olan disiplin subayının veya bu görevi yapan adlî müşavir veya yardımcısının bulunmaması yahut görevini yapmasını engelleyici sebeplerin var olması hâlinde disiplin subaylığı görevini diğer bir sınıf subayı yapabilir. Bu hallerde disiplin subayı, nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri ile Milli Savunma Bakanlığı Müsteşarı tarafından kıtada an az bir yıl hizmet görmüş olan ve taksirli suçlar dışında bir cürüm ile hükümlü bulunmıyan teğmen ile binbaşı rütbesindeki subaylar arasından seçilir.\n(Değişik dördüncü fıkra: 12/6/2003-4895/2 md.) Disiplin subaylıklarında ve disiplin mahkemelerinde tutanak kâtipliği yapmak üzere yeteri kadar asker kişi kullanılır. Kolordu ve daha büyük (Deniz ve Hava Kuvvetleri ile Jandarma Genel ve Sahil Güvenlik Komutanlığında eşidi) kıt’a, karargâh ve askerî kurumlar ile Millî",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 6",
+    "chunk_id": 7,
+    "text": "Savunma Bakanlığı Müsteşarlığı teşkilâtında kurulan disiplin subaylıklarında birer yazı işleri müdürü görev yapar.\nGörev ve Yetki\nGörev:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 7",
+    "chunk_id": 8,
+    "text": "Madde 7 – Disiplin mahkemeleri asker kişilerin bu kanunda yazılı disiplin suçlarına ait davalara bakar. Şu kadar ki, bu kanunda yazılı disiplin suçlarından dolayı disiplin amiri, özel kanunlarda kendisine tanınan yetki içinde, oda veya göz hapsi verebileceği gibi disiplin mahkemesine de yollıyabilir.\nKuruluş yönünden yetki:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 8",
+    "chunk_id": 9,
+    "text": "Madde 8 – Disiplin mahkemelerinin yetkisi, nezdinde kuruldukları komutanlığın, askeri kurum amirliğinin veya Milli Savunma Bakanlığı Müsteşarlığının kadro ve kuruluşu ile sınırlıdır.\nDisiplin mahkemelerinin bu yetkileri Sahil Güvenlik Komutanının, Jandarma Genel Komutanının, Kuvvet Komutanlarının veya Milli Savunma Bakanlığı Müsteşarının göstereceği lüzüm üzerine veya doğrudan doğruya Genelkurmay Başkanlığınca genişletilebilir veya daraltılabilir.[3]\nRütbe yönünden yetki:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 9",
+    "chunk_id": 10,
+    "text": "Madde 9 – (Değişik birinci fıkra: 12/6/2003-4895/3 md.) Tugay veya eşidi komutanlıkları veya askerî kurum amirlikleri teşkilâtındaki disiplin mahkemeleri erden yüzbaşıya kadar (yüzbaşı dahil) askerler ile diğer asker kişileri,[4]\nTümen ve eşidi komutanlıkları veya askeri kurum amirlikleri nezdindeki disiplin mahkemeleri erden yarbaya kadar (yarbay dahil) askerler ile diğer asker kişileri,\nKolordu ve eşidi komutanlıkları veya askeri kurum amirlikleri ile ordu komutanlıkları, Sahil Güvenlik Komutanlığı, Jandarma Genel Komutanlığı ve Kuvvet Komutanlıkları, Milli Savunma Bakanlığı Müsteşarlığı nezdindeki disiplin mahkemeleri erden albaya kadar (albay dahil) askerler ile diğer asker kişileri,[5]\nGenelkurmay Başkanlığı nezdindeki disiplin mahkemesi erden general ve amirale kadar (general ve amiraller dahil) askerler ile diğer asker kişileri yargılamaya yetkilidir.\nNezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amirinin rütbe bakımından aynı mahkemenin yetkisine dahil bulunması halinde bu komutan veya askeri kurum amiri bir üst komutanlık veya askeri kurum amiri nezdinde kurulan disiplin mahkemesinde yargılanır.\nAyrı disiplin mahkemelerine tabi kişilerin birlikte işledikleri suçlarda yetki:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 10",
+    "chunk_id": 11,
+    "text": "Madde 10 – Bir disiplin suçu başka başka disiplin mahkemelerine tabi asker kişiler tarafından birlikte işlenirse en yüksek rütbelisinin tabi olduğu disiplin mahkemesi hepsi hakkında davaya bakmaya yetkilidir.\nBir disiplin suçu başka başka disiplin mahkemesine tabi eşit rütbeli asker kişiler veya rütbesiz asker kişiler tarafından birlikte işlenmiş olursa garnizon komutanı hepsi hakkında soruşturma yapacak nezdinde disiplin mahkemesi bulunan kıta komutanı veya askeri kurum amirini tayin eder. Birlikte suç işleyen asker kişiler ayrı ayrı garnizonlardaki kıta komutanlığına veya askeri kurum amirliğine tabi iseler bu halde yetkili merci, adli yönden bağlı oldukları müşterek üst komutan veya askeri kurum amiri tarafından tayin edilir.\nBu konulardaki yetki uyuşmazlıkları Genelkurmay Başkanlığı tarafından kesin olarak çözümlenir.\nYargılamayı gerektiren ilginin kesilmesi ve rütbe yükselmesi halinde yetki:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 11",
+    "chunk_id": 12,
+    "text": "Madde 11 – Disiplin mahkemelerinin görev ve yetkileri bu mahkemelerde yargılanmayı gerektiren ilginin kesilmesi ile kalkmaz. Ancak sanık rütbe yükselmesi dolayısiyle tabi bulunduğu disiplin mahkemesinin yetkisi dışına çıkmış olursa yargılama yetkisi adli yönden üst komutan veya askeri kurum amiri nezdindeki disiplin mahkemesine geçer.\nHüküm veya yetki uyuşmazlıkları:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 12",
+    "chunk_id": 13,
+    "text": "Madde 12 – Disiplin mahkemeleri arasında çıkacak hüküm veya yetki uyuşmazlıklarını adli yönden müşterek üst komutanlık veya askeri kurum amirligi nezdindeki disiplin mahkemesi çözümler.\nMüşterek üst komutanlık veya askeri kurum amirliği bulunmadığı takdirde bu konulardaki uyuşmazlıklar Genelkurmay Başkanlığı nezdindeki disiplin mahkemesi tarafından çözümlenir.\nİstirdat ve tazminata hüküm yetkisi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 13",
+    "chunk_id": 14,
+    "text": "Madde 13 – (Değişik birinci fıkra: 12/6/2003-4895/4 md.) Bu Kanunun 52 nci maddesinde yazılı disiplin suçlarından doğan ve ikiyüzellimilyon lirayı geçmeyen istirdat ve maddî tazminat davalarına da disiplin mahkemelerinde bakılır.\nNezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amirleri Hazineye ait zararları tesbit ve iddianameye yazarak kovuşturmakla görevlidirler.\nDisiplin mahkemelerinde davanın görülmesine imkan kalmıyan hallerde kamu alacakları özel kanununa göre kovuşturulur.\nSoruşturma\nDisiplin suçlarının ihbar ve soruşturması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 14",
+    "chunk_id": 15,
+    "text": "Madde 14 – Maiyetinden birinin bir disiplin suçu işlediğini öğrenen her amir yetkisi dahilindeki oda veya göz hapsi cezalariyle cezalandırılmasını uygun görmediği takdirde suçluluk sebeplerini ve suç delillerini kapsıyan bir vaka raporu düzenleyip bunu silsile yolu ile nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amirine en geç üç gün içinde gönderir.\nNezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri herhangi bir suretle bir disiplin suçunun işlendiğini öğrendiğinde doğrudan doğruya disiplin cezası vermeye yetkili olur ve buna dayanarak oda veya göz hapsi cezasiyle cezalandırılmasını uygun görmez ise dava açılmasının gerekip gerekmediğine karar vermek üzere derhal disiplin hazırlık soruşturması yapılmasını emreder.\nAksi halde birinci fıkraya göre işlem yapılmak üzere keyfiyeti disiplin cezası vermeye yetkili en yakın disiplin amirine bildirir ve varsa evrakı gönderir.\nDisiplin hazırlık soruşturması disiplin subayı tarafından en kısa zamanda yapılır. İhbarı yapan amir tarafından yapılan soruşturma yeter görülürse bu, disiplin hazırlık soruşturması yerine geçer.\n(Ek: 27/4/1989 - 3554/2 md.) Seferberlik ve savaş halinde yapılacak hazırlık soruşturması, sanığın askerliğinin bitimine veya seferberliğin sona ermesine veya barışa kadar tatil edilebilir.\nDisiplin soruşturması sonunda yapılacak işlem:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 15",
+    "chunk_id": 16,
+    "text": "Madde 15 – Disiplin hazırlık soruşturması sonunda nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri tarafından aşağıdaki işlem yapılır:\nA) Eylem adliye mahkemelerinin veya askeri mahkemelerin görevine giren bir suç ise, evrak görevli mercie gönderilir.\nB) Eylem bu kanunda yazılı bir disiplin suçu olmayıp, disiplin tecavüzü ise özel kanun hükümleri uygulanır.\nC) Dava açılmasını gerektirir yeter sebepler bulunmazsa kovuşturmaya yer olmadığına karar verilir. Bu karar evvelce sorguya çekilmiş sanığa da tebliğ edilir.\nD) Dava açılmasını gerektirir yeter sebepler varsa bir iddianame ile disiplin mahkemesinde dava açılır.\n(Ek fıkra: 12/6/2003-4895/5 md.) Subay ve astsubay dışındaki asker kişiler hakkında açılan disiplin hazırlık soruşturması sonunda, birinci fıkrada belirtilen işlemler ile ilgili olarak, askerî hâkim sınıfına mensup disiplin subaylarına yazılı yetki verilebilir.\nİddianameye nelerin yazılacağı:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 16",
+    "chunk_id": 17,
+    "text": "Madde 16 – İddianameye sanığın kimliği, disiplin Suçu teşkil eden eylemin neden ibaret bulunduğu ve delilleri, uygulanması istenilen kanun maddesi, varsa Hazine zararı ve duruşmanın yer ve zamanı yazılır.\nİddianame asker kişi olan sanığa en yakın amiri aracılığı ile tebliğ olunur. Bu hususta düzenlenecek belgede tebliğ ile sanığın imzaları ve tebliğ tarihi gösterilir. Diğer kişiler hakkında Tebligat Kanunu hükümleri uygulanır.\nTebliğ tarihi üzerinden iki gün geçmedikçe duruşma yapılamaz. Sanığın uygun görmesi ile bu süreden vazgeçilebilir.\nDisiplin mahkemesinin toplanması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 17",
+    "chunk_id": 18,
+    "text": "Madde 17 – Disiplin mahkemesi, iddianamenin sanığa tebliğinden sonra, nezdinde kurulduğu komutanın veya askeri kurum amirinin emriyle toplanır.\n(Ek fıkra: 12/6/2003-4895/6 md.) Subay ve astsubaylar dışındaki asker kişilerin davalarında, disiplin mahkemesini toplama yetkisi, askerî hâkim sınıfından olan disiplin subaylarına yazılı olarak verilebilir.\nSanık ve tanıkların çağrılması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 18",
+    "chunk_id": 19,
+    "text": "Madde 18 – Asker kişi olan sanık ve tanıklar emirle, diğerleri davetiye ile çağrılır. Bu davetiyeye, gelmezlerse zorla getirilecekleri de yazılır.\nDuruşma\nDuruşma usulü:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 19",
+    "chunk_id": 20,
+    "text": "Madde 19 – Duruşma hükme katılacakların huzuru ile ara vermeksizin yapılır. Disiplin subayı ile tutanak katibinin bulunmaları şarttır. Zorunlu sebeplerle duruşma tehir ve talik edilebilir.\nSanık duruşmanın devamı süresince hazır bulundurulur. Duruşmaya özürsüz gelmiyen veya gelip de savuşan veya duruşmada bulunmak istemeyen sanığın yokluğunda duruşmaya devam edilip hüküm verilebilir.\nDuruşma yönetimi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 20",
+    "chunk_id": 21,
+    "text": "Madde 20 – Duruşmanın yönetim ve disiplini başkana aittir. Duruşmanın disiplinini bozan her kişiyi başkan mahkeme salonundan çıkartır.\nDuruşmanın açıklığı:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 21",
+    "chunk_id": 22,
+    "text": "Madde 21 – Disiplin mahkemelerinde duruşma açık olur. Genel ahlakın veya kamu güvenliğinin korunması amaciyle duruşmanın tamamının veya bir kısmının kapalı yapılmasına mahkemece karar verilebilir. Kapalı yapılan yargılamanın yayımlanması yasaktır. Buna uymıyanlar hakkında Basın Kanunu hükümleri uygulanır.\nSanığın astı olanlar duruşmada bulunamazlar.\nDuruşmaya nasıl başlanacağı:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 22",
+    "chunk_id": 23,
+    "text": "Madde 22 – Duruşmaya sanık, tanık ve bilirkişilerin yoklaması ile başlanır. Daha sonra sanığa başkan ve üyelerin davaya bakmalarına engel halleri hakkında, bir istemi bulunup bulunmadığı sorulur. Başkan tanıkları duruşma salonundan dışarıya çıkarır. Sanığın kimliği tesbit edildikten sonra iddianame disiplin subayı tarafından okunur.\nBaşkan ve üyelerin davaya bakamaması ve reddi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 23",
+    "chunk_id": 24,
+    "text": "Madde 23 – I - Disiplin mahkemelerinin başkan ve üyeleri aşağıdaki hallerde bu görevi yapamazlar veya aynı sebeplerle reddedilebilirler:\nA) Suçtan kendisi zarar görmüş ise,\nB) Sanık ve mağdur ile aralarında evlilik veya veraset ilişkisi bulunmuş veya bulunuyorsa,\nC) Sanık veya suçtan zarar görenle aralarında kan veya sıhri usul ve füru hısımlığı yahut evlat edinme ilişiği veya üçüncü dereceye kadar (bu derece dahil) kan veya evlilik kalmasa bile ikinci dereceye kadar (bu derece dahil) sıhri civar hısımlığı varsa,\nD) Aynı davada nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri sıfatı ile işlem veya disiplin subaylığı yahut sanık müdafiliği görevlerini yapmış ise,\nE) Aynı davada tanık veya bilirkişi olarak dinlenmiş ise,\nF) Tarafsızlığını şüpheye düşürecek haller mevcutsa;\nII - (Değişik: 22/2/2006 - 5461/3 md.) Hükme katılan disiplin mahkemesi başkan ve üyesi, aleyhine kanun yoluna gidilen disiplin mahkemesi hükmünün, üst disiplin mahkemesindeki incelenmesine katılamaz.\nSanığın sorgusu ve delillerin toplanması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 24",
+    "chunk_id": 25,
+    "text": "Madde 24 – İddianamenin okunmasından sonra sanık olay hakkında sorguya çekilir, varsa tanıklar dinlenir ve diğer deliller toplanır.\nDisiplin mahkemesi istem üzerine veya kendiliğinden tanık dinlenmesine veya başka delillerin toplanmasına karar verebilir.\nDelillerin toplanmasından sonra disiplin subayından esas hakkındaki istemi sorulur. Sanık savunmasını yapar. Son söz sanığındır.\nMüdafi tutulması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 25",
+    "chunk_id": 26,
+    "text": "Madde 25 – Sanık soruşturmanın her safhasında bir müdafi tutabileceği gibi müdafii yoksa disiplin mahkemesince de müdafi tutulabilir.\nSanık kendisine bir müdafi tutacağını beyan ve bundan dolayı mehil verilmesini talep ettiği takdirde mahkemece münasip bir mehil verilir.\nDelillerin değerlendirilmesi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 26",
+    "chunk_id": 27,
+    "text": "Madde 26 – Disiplin mahkemesi toplanan delilleri duruşmada edineceği kanaata göre değerlendirir.\nDuruşmanın bitmesi ve hüküm:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 27",
+    "chunk_id": 28,
+    "text": "Madde 27 – Duruşma hükmün tefhimi ile biter:\n(Ek: 27/4/1989 - 3554/3md.) Seferberlik ve savaş halinde komutan veya askeri kurum amirinin istemi üzerine disiplin mahkemesince, sanığın askerliğinin bitimine veya seferberliğin sona ermesine veya barışa kadar duruşmanın tatiline karar verilir.\nHüküm, sanığın beraetine veya hükümlülüğüne veya davanın düşmesine yahut disiplin mahkemesinin görevsizliğine veya yetkisizliğine dair olur.\nHükümlülük halinde, disiplin mahkemesince cezanın derhal yerine getirilmesine karar verilebilir.\nOyların toplanması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 28",
+    "chunk_id": 29,
+    "text": "Madde 28 – Disiplin mahkemelerinde hüküm ve kararlar oy birliği veya oyçokluğu ile verilir. Oylar dağılırsa sanığın en çok aleyhinde olan oy, çokluk elde edilinceye kadar kendisine daha yakın olan oya tabi olur.\nOy, küçük rütbeden başlayıp rütbe ve kıdem sırası ile verilir.\nHükmün gerekçesi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 29",
+    "chunk_id": 30,
+    "text": "Madde 29 – I - Sanık mahkûm olursa hükmün gerekçesinde:\nA) Mahkemece disiplin suçunun kanuni unsurları olarak sabit ve muhakkak sayılan vakıalar.\nB) Duruşma sırasında kanunda yazılı olup cezanın kaldırılmasını veya azaltılmasını yahut çoğaltılmasını gerektiren hallerin varlığı ileri sürülmüş ise bunların sabit sayılıp sayılmadığı.\nC) Uygulanan ceza maddesi ve ceza miktarının tayinine mahkemeyi sevk eden haller.\nGösterilir.\nII - Sanık beraet ederse hükmün gerekçesinde, sanığın isnat olunan eylemi işlediğinin sabit olmamasından mı yoksa işlenen eylemin bu kanuna göre suç sayılmamasından mı beraete hükmedildiği gösterilir.\nİtiraza hakkı olanlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 30",
+    "chunk_id": 31,
+    "text": "Madde 30 – Nezdinde disiplin mahkemesi kurulan komutan veya askeri kurum amiri veya sanık itiraz hakkına sahiptirler.\n(Ek fıkra: 22/2/2006 - 5461/4 md.) Subay ve astsubay dışındaki asker kişiler hakkında disiplin mahkemeleri tarafından verilen hükümler ile ilgili olarak, teşkilâtında disiplin mahkemesi kurulan komutan veya askerî kurum amiri tarafından askerî hâkim sınıfına mensup disiplin subaylarına itiraz hakkını kullanabilmeleri için yazılı yetki verilebilir.\nİtiraz süresi ve inceleme mercii:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 31",
+    "chunk_id": 32,
+    "text": "Madde 31 – Disiplin mahkemelerinden verilen hükümlere karşı tefhim veya tebliğinden itibaren üç gün içinde bir üst disiplin mahkemesinde itiraz edilebilir.\nMilli Savunma Bakanlığı Müsteşarlığı ile Genelkurmay Başkanlığı nezdinde kurulan disiplin mahkemelerinin hükümlerine karşı yapılan itirazı, itiraz edilen hükme katılmıyan ve onlardan daha kıdemli olan başkan ve üyelerden kurulu yeni bir kurul inceler. Buna rağmen uygun nitelikte başkan ve üye bulunmazsa, en yüksek komuta makamından itibaren sıra ile aşağı derecelerdeki komuta mevkilerinde bulunan subaylar başkan ve üye olarak görevlendirilirler.\nİtirazın nereye yapılacağı, şekli ve sebepleri:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 32",
+    "chunk_id": 33,
+    "text": "Madde 32 – İtiraz, hükmü veren disiplin mahkemesinin nezdinde kurulduğu komutana veya askeri kurum amirine yapılır.\nİtiraz sebepleri yazılı olarak verilebileceği gibi sanığın en yakın amirine yapılacak beyan üzerine düzenlenecek bir tutanak şeklinde de olabilir.\nİtiraz, kural olarak hükmün kanuna aykırılığı sebebine dayanır.\nHukuki bir kuralın uygulanmaması yahut yanlış uygulanması kanuna aykırılıktır.\nAşağıdaki hallerde kanuna mutlak aykırılık var sayılır:\nA) Disiplin mahkemesinin kanun dairesinde kurulmamış olması,\nB) Başkan ve üyelik niteliklerini haiz olmıyan bir başkan veya üyenin hükme katılması,\nC) Makbul bir şüpheden dolayı hakkında ret istemi olup da bu istem kabul edildiği halde başkan veya üyenin hükme katılması, veyahut bu istemin kanuna aykırı olarak reddolunması suretiyle başkan ve üyenin hükme katılmış olması,\nD) Disiplin mahkemesinin kanuna aykırı olarak davaya bakmıya kendisini görevli veya rütbe yönünden yetkili görmesi,\nE) Disiplin subayının veya kanunen bulunması gerekli diğer bir kişinin yokluğunda duruşma yapılması,\nF) Sözlü duruşma sonucu olarak verilen hükümde duruşmanın açıklığı kuralına uyulmamış olması,\nG) Hükmün gerekçesiz bulunması,\nH) Hüküm için önemli olan noktalarda mahkeme kararı ile savunma hakkının kısıtlanmış olması,\nİtiraz halinde yerine getirmenin geri bırakılması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 33",
+    "chunk_id": 34,
+    "text": "Madde 33 – İtiraz, aleyhine itiraz olunan hükmün yerine getirilmesini geri bıraktırır. Ancak disiplin mahkemesince cezanın derhal yerine getirilmesine karar verilmişse bu hüküm uygulanmaz.\nİtirazın incelenmesi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 34",
+    "chunk_id": 35,
+    "text": "Madde 34 – İtiraz üzerine üst disiplin mahkemesi disiplin subayı en geç üç gün içinde gerekli incelemeyi yapar ve mütalaası ile birlikte dosyayı mahkemeye verir. Mahkeme en geç üç gün içinde dosyayı inceliyerek kararını verir.\nÜst disiplin mahkemesi gerekli gördüğü soruşturmanın yapılmasını isteyebilir veya soruşturmayı kendisi yapabilir. Bu halde soruşturma için geçecek süre üç günlük süreye dahil değildir.\nİtirazı inceleme merciinin kararları:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 35",
+    "chunk_id": 36,
+    "text": "Madde 35 – Üst disiplin mahkemesi itirazı yerinde görürse davanın esasına hükmeder. Aksi halde itirazı reddeder. İtiraz üzerine verilen kararlar kesindir.\nGözetim ve teftiş:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 36",
+    "chunk_id": 37,
+    "text": "Madde 36 – Disiplin mahkemeleri ile disiplin subaylıklarının ve disiplin ceza ve tutuk evlerinin idari işlerinin gözetimi, silsile yolu ile komutanlıklarca veya askeri kurum amirliklerince teftişi, Milli Savunma Bakanlığı Askeri Adalet müfettişlerince genel hükümlere göre yapılır.\nBu gözetim ve teftiş görevine dayanılarak yargı işlerine karışılamaz.\nHükümlerin Kesinleşmesi ve Yerine Getirilmesi\nHükmün kesinleşmesi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 37",
+    "chunk_id": 38,
+    "text": "Madde 37- (Değişik: 12/6/2003-4895/7 md.)\nDisiplin mahkemelerince verilen hükümlerden süresi içinde itiraz olunmayan veya itiraz olunup da üst disiplin mahkemesince hakkındaki itiraz sonuçlanan hükümler kesinleşir. Bu hükümlerin yerine getirilmesi lüzumu, disiplin mahkemesi başkanı tarafından hüküm altına alınır ve imza edilir.\nCezaların yerine getirilmesi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 38",
+    "chunk_id": 39,
+    "text": "Madde 38 – Disiplin mahkemelerince verilen ve kesinleşen oda veya göz hapsi cezaları:\nA) (Değişik: 12/6/2003-4895/8 md.) Subaylar, astsubaylar, sivil personel, uzman jandarma ve uzman erbaşlar hakkında:\nI. Göz hapsi cezalarında:\na) Resmî daire, kışla, eğitim alanları ile sair yerlerdeki hizmetlerine devam ederler.\nb) Hizmetin bitiminden sonra hiçbir yere gidemezler. Kışlada veya resmî odalarda kalırlar.\nc) Hizmete ilişkin olanlar dışında hiçbir ziyaret kabul edemezler.\nII. Oda hapsi cezalarında:\na) Mümkün olduğu takdirde, cezayı tek başlarına belirli bir hapis odasında geçirirler.\nb) Emir veremezler.\nc) Genel hizmet yapamazlar.\nB) Askeri öğrenciler hakkında:\na) Oda hapsi cezasını belirli hapis odalarında topluca geçirirler.\nb) Hapis odalarının kapısında bir nöbetçi bulundurulur.\nC) Erbaş ve erler hakkında:\na) Oda hapsi cezasını belirli hapis odalarında topluca geçirirler.\nb) Hapis odalarının kapısında bir nöbetçi bulundurulur.\nc) Erbaşlar genel hizmet yapamazlar. Erler ağır askeri hizmetlerde kullanılabilirler.\nD) (Mülga: 12/6/2003-4895/8 md.)\n(Ek: 27/4/1989 - 3554/4 md.) Seferberlik ve savaş halinde teşkilatında disiplin mahkemesi kurulan komutan veya askeri kurum amiri, disiplin mahkemesince verilen cezanın yerine getirilmesini, hükümlünün askerliğinin bitimine veya seferberliğin sona ermesine veya barışa kadar geri bırakabilir.\nMali hükümlerin yerine getirilmesi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 39",
+    "chunk_id": 40,
+    "text": "Madde 39 – (Değişik: 27/4/1989 - 3554/5 md.)\nDisiplin mahkemelerinin istirdat ve tazminata dair verdikleri hükümler maliye dairelerine bildirilerek bu dairelerce 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun hükümlerine göre yerine getirilir.\nYazılı emir:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 40",
+    "chunk_id": 41,
+    "text": "Madde 40 – Disiplin mahkemeleri tarafından verilip kesinleşmiş bulunan hükümlerde kanuna aykırılık bulunduğunu öğrenen Genelkurmay Başkanı, Askeri Yargıtaya başvurması için Askeri Yargıtay Başsavcısına yazılı emir verilmesi hususunda Milli Savunma Bakanından istemde bulunur.\nBu istem üzerine veya ayrıca Milli Savunma Bakanı disiplin mahkemelerince verilip kesinleşmiş bulunan hükümlerde kanuna aykırılık bulunduğunu öğrenirse, Askeri Yargıtaya başvurması için Askeri Yargıtay Başsavcısına yazılı emir verebilir.[6]\nBu hususta yazılı emir ile ilgili Askeri Mahkemeler Kuruluşu ve Yargılama Usulü Kanunundaki hükümler uygulanır. (İptal ikinci, üçüncü ve dördüncü cümle: Anayasa Mahkemesi’nin 17/5/2007 tarihli ve E.: 2004/13, K.: 2007/58 sayılı Kararı ile.)\nİKİNCİ KISIM\nDisiplin Suçları ve Cezaları\nDisiplin suç ve cezaları:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 41",
+    "chunk_id": 42,
+    "text": "Madde 41 – Disiplin suçları, bu kanunun oda hapsi veya, göz hapsi ile cezalandırdığı eylemlerdir. Bu kanuna göre verilecek oda veya göz hapsi cezaları üç günden iki aya kadardır. Erbaşlar hakkında asli ceza ile birlikte rütbenin geri alınması cezası da verilebilir.\n(Değişik ikinci fıkra: 12/6/2003-4895/9 md.) Uzman jandarmalar ve uzman erbaşlar hakkında, rütbenin geri alınması hususunda, özel kanunlarının hükümleri uygulanır.\nDisiplin mahkemesi, bu kanunu uygularken, maddede yazılı cezanın aşağı ve yukarı hadleri arasında cezayı serbestçe takdir eder.\n(Ek: 27/4/1989 - 3554/6 md.) Seferberlik ve savaş halinde verilecek cezalar üçte birden az olmamak üzere bir katına kadar arttırılır. Ancak, tertip olunan ceza Kanunda gösterilen cezanın azami haddini geçemez.\nCezaların toplanması:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 42",
+    "chunk_id": 43,
+    "text": "Madde 42 – Cezaların toplanması halinde, aynı ceşit cezalar toplanarak, başka çeşit cezalar ayrı ayrı çektirilir.\nDisiplin suçlarında zamanaşımı:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 43",
+    "chunk_id": 44,
+    "text": "Madde 43 – Disiplin suçlarına ait davalarla, suç tarihinden itibaren beş ay içinde disiplin mahkemelerince hüküm verilmemiş olursa dava zamanaşımına uğrar.\n(Ek: 27/4/1989 - 3554/7 md.) l4 ve 27 nci maddeler gereğince soruşturmanın veya duruşmanın tatiline karar verilmesi halinde, tatil süresi içinde zaman aşımı işlemez.\nOda ve göz hapsinde ceza zamanaşımı:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 44",
+    "chunk_id": 45,
+    "text": "Madde 44 – Oda ve göz hapsi cazaları kesinleştikleri tarihten itibaren bir yıl içinde zamanaşımına uğrar.\n(Ek: 27/4/1989 - 3554/8 md.) 38 inci madde gereğince cezanın yerine getirilmesinin geri bırakılması halinde, geri bırakma süresi içinde zamanaşımı işlemez.\nDisiplin mahkemelerinden verilen cezalar ve erteleme:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 45",
+    "chunk_id": 46,
+    "text": "Madde 45 – Bu kanunun 52, 53, 54, 55, 56, 58, 59, 60 ve 61 inci maddeleri gereğince verilenler dışında disiplin mahkemelerinden verilen cezalar ertelenemez.\nOda ve göz hapsinin kimlere verileceği:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 46",
+    "chunk_id": 47,
+    "text": "Madde 46 – (Değişik: 12/6/2003-4895/10 md.)\nOda hapsi bütün asker kişilere; göz hapsi ise subaylara, astsubaylara, sivil personele, uzman jandarmalara ve uzman erbaşlara verilir.\nAmir ve üste saygısızlık:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 47",
+    "chunk_id": 48,
+    "text": "Madde 47 – Hizmette veya hizmete ilişkin hallerde amire ve üste zorunlu olduğu Saygıyı göstermiyen veya uyarmayı saygı duruşu ile kabul edip dinlemiyenler, bir aya kadar oda veya göz hapsi ile cezalandırılırlar.\nİtaatsizlik edenler:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 48",
+    "chunk_id": 49,
+    "text": "Madde 48 – Kast veya ihmal ile hizmete ait emri tam yapmamak, değiştirmek veya sınırını aşmak suretiyle itaatsizlik edenlere on günden iki aya kadar oda veya göz hapsi cezası verilir.\nBilerek doğru söylemiyenler:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 49",
+    "chunk_id": 50,
+    "text": "Madde 49 – Hizmete ait işlerde amirin sorusuna karşı bilerek doğru söylemiyenler bu eylemlerinden hizmet aksamamış ise bir aya kadar oda veya göz hapsi ile cezalandırılırlar.\nKısa süreli kaçma ve izin süresini geçirme:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 50",
+    "chunk_id": 51,
+    "text": "Madde 50 – (Değişik: 12/6/2003-4895/11 md.)\nKıt’asından veya görev yerinden kaçanlardan altı gün içinde kendiliğinden gelenler on günden bir aya kadar oda hapsi cezası ile cezalandırılır. Bu eylem görevli iken işlenmiş veya silâh, mühimmat, donatım veya bir askerî taşıma aracı birlikte götürülmüş yahut mükerrer olarak işlenmiş ise yirmi günden iki aya kadar oda hapsi cezası verilir.\nİzin süresini özürsüz altı güne kadar geçirenler yedi günden bir aya kadar oda veya göz hapsi cezası ile cezalandırılır. Bu eylem mükerrer olarak işlenmiş ise yirmi günden iki aya kadar oda hapsi veya göz hapsi cezası verilir.\nKaçmaya kalkışanları haber vermiyenler:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 51",
+    "chunk_id": 52,
+    "text": "Madde 51 – Bir kaçmaya kalkışmayı doğru olarak haber alıp da kaçmanın önü alınabilecek bir zamanda bunu amirine haber vermiyenler kaçma olmuş ise yedi günden iki aya kadar oda hapsi cezası ile cezalandırılırlar.\nHizmete mahsus eşyanın harabolmasına sebebiyet verenler veya kaybedenler",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 52",
+    "chunk_id": 53,
+    "text": "Madde 52 – (Değişik: 12/6/2003-4895/12 md.)\nHizmete mahsus ve değeri ikiyüzellimilyon lirayı geçmeyen eşyayı özürsüz kaybedenler veya harap olmasına sebebiyet verenler, eşyanın değeri de göz önünde bulundurularak iki aya kadar oda veya göz hapsi cezası ile cezalandırılır.\nAstına hizmetle ilgili olmıyan emir verenlerle hediye istiyen veya borç alanlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 53",
+    "chunk_id": 54,
+    "text": "Madde 53 – Astlarına hizmetle ilgisi olmıyan emir verenler, astlarından hediye istiyenler veya borç alanlar on günden iki aya kadar oda veya göz hapsi cezası ile cezalandırılırlar.\nAstlarını gözetim görevinde ihmal ve kusuru olanlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 54",
+    "chunk_id": 55,
+    "text": "Madde 54 – Astlarını gözetim görevinde ihmal ve kusuru olanlar veya astlarının suçlarını haber vermiyenler, onbeş güne kadar oda veya göz hapsi cezası ile cezalandırılırlar,\nAstına söven, hakaret eden ve kötü davrananlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 55",
+    "chunk_id": 56,
+    "text": "Madde 55 – Astına sövenler, hakaret edenler veya askeri usul ve kurallar ve nizamlar dışında kötü davrananlar iki aya kadar oda veya göz hapsi cezası ile cezalandırılırlar.\nNöbet talimatına aykırı hareket edenler:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 56",
+    "chunk_id": 57,
+    "text": "Madde 56 – Türk Silahlı Kuvvetleri İç Hizmet Kanunu ve Yönetmeliğinde belirtilen nöbet görevlerini yaparken nöbet yerini terk edenler ve başka surette nöbet talimatına aykırı hareket edenler bu eylemlerinden dolayı hizmet aksamamış veya maddi bir zarar doğmamışsa iki aya kadar oda veya göz hapsi cezası ile cezalandırılırlar.\nHoşnutsuzluk yaratanlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 57",
+    "chunk_id": 58,
+    "text": "Madde 57 – Arkadaşları arasında söz veya fiilleri ile hoşnutsuzluk yaratanlar bir aya kadar oda veya göz hapsi ile cezalandırılırlar.\nSarhoşluk ve yasak edilen yerlere girmek:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 58",
+    "chunk_id": 59,
+    "text": "Madde 58 – Resmi üniforma ile genelevlere, kumarhanelere, meyhanelere, barlara ve girilmesi garnizon komutanlıklarınca yasaklı başka yerlere girenler veya sarhoşluğu gizlenmiyecek derecede olanlar yedi günden bir aya kadar oda veya göz hapsi cezası ile cezalandırılırlar.\nSarhoşluk eylemi görev sırasında işlenmiş ise verilecek ceza onbeş günden iki aya kadar oda veya göz hapsidir.\nKumar oynıyanlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 59",
+    "chunk_id": 60,
+    "text": "Madde 59 – Kumar oynıyanlar, bir aya kadar oda veya göz hapsi cezası ile cezalandırılırlar.\nMeslek kuruluşlarına, izin verilmeyen derneklere, spor kulüplerinin faal üyeliklerine girenler:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 60",
+    "chunk_id": 61,
+    "text": "Madde 60 – (Değişik: 23/6/1983 - 2861/3 md.)\nMeslek kuruluşlarına, Milli Savunma Bakanlığınca yayımlanan listede adı bulunmayan derneklere veya spor kulüplerinin faal üyeliklerine girenler on günden iki aya kadar oda veya göz hapsi cezası ile cezalandırılırlar.\nYasak edilen kitap ve saireyi okuyan veya bulunduranlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 61",
+    "chunk_id": 62,
+    "text": "Madde 61 – Askeri öğrenci, er ve erbaşlar tarafından okunması veya bulundurulması Genelkurmay Başkanlığınca yasak edildiği bildirilen kitapları, dergileri ve her türlü yazıları okuyan veya bulunduranlar onbeş güne kadar oda hapsi cezası ile cezalandırılırlar.\nYasak edilen cihaz ve aletleri bulunduran veya kullananlar:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 61/A",
+    "chunk_id": 63,
+    "text": "Madde 61/A– (Ek: 19/6/2010-6000/21 md.)\nKıt’a, karargah ve kurumlarda ya da görev esnasında bulundurulması veya kullanılması emirle yasak edilen; cep telefonu, bilgisayar, radyo, teyp, fotoğraf makinesi gibi görüntü, ses ve benzeri verileri ve bilgileri kaydeden, depolayan veya ileten her türlü cihaz ve aletler ile aksamlarını bulunduran veya kullananlar on günden bir aya kadar oda veya göz hapsi cezasıyla cezalandırılırlar.\nDisiplin cezalarının etkisi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 62",
+    "chunk_id": 64,
+    "text": "Madde 62 – Yedek subay, yedek astsubay, (uzatmalılar ve uzman erbaşlar hariç) erbaş ve erler hakkında disiplin mahkemeleri tarafından verilen ve yerine getirilen oda hapsi cezaları askerlik hizmeti sürelerinden indirilir ve bu kişiler o kadar süre geç terhis edilir.[7]\nMuvazzaf subay (…)[8] ve astsubaylar, sivil personel ile uzman erbaş ve sözleşmeli erbaş ve erler hakkında verilen ve yerine getirilen oda ve göz hapsi cezaları bunların yükselmelerinde nazara alınmak üzere sicillerine işlenir.[9]\nSon Hükümler\nAskerî Ceza Kanunu, Askerî Mahkemeler Kuruluşu ve Yargılama Usulü Kanunu, Türk Ceza Kanunu ile Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanunun uygulanması:[10]",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 63",
+    "chunk_id": 65,
+    "text": "Madde 63 – Bu kanunda aksine hüküm bulunmıyan hallerde Askeri Ceza Kanunu ile Askeri Mahkemeler Kuruluşu ve Yargılama Usulü Kanunu hükümleri disiplin mahkemelerinde de uygulanır.\n(Ek fıkra: 31/3/2005 – 5329/2 md.; Değişik ikinci fıkra: 26/2/2008-5739/2 md.) Bu Kanunda açıkça belirtilmediği sürece, 26/9/2004 tarihli ve 5237 sayılı Türk Ceza Kanununun Birinci Kitap Üçüncü Kısım Birinci Bölüm hükümleri ve zamanaşımı süresine ilişkin hükümleri, 4/12/2004 tarihli ve 5271 sayılı Ceza Muhakemesi Kanununun hükmün açıklanmasının geri bırakılmasına ilişkin hükümleri ile 13/12/2004 tarihli ve 5275 sayılı Ceza ve Güvenlik Tedbirlerinin İnfazı Hakkında Kanun hükümleri, disiplin suç ve cezaları hakkında uygulanmaz.\nUygulanmıyacak kanun hükümleri:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 64",
+    "chunk_id": 66,
+    "text": "Madde 64 – Askeri Ceza Kanununun bu kanunun cezalandırdığı suçlara ait hükümleri ve diğer kanunların bu kanuna aykırı hükümleri disiplin mahkemelerinin kurulup fiilen göreve başladıkları tarihte yürürlükten kalkar.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Geçici Madde 1",
+    "chunk_id": 67,
+    "text": "Geçici Madde 1 – Bu kanuna göre kurulacak disiplin mahkemeleri, kanunun yürürlüğe girdiği tarihten başlıyarak en geç üç ay içinde kurulur.\nBu mahkemelerin hangi tarihte fiilen göreve başlıyacakları Genelkurmay Başkanlığınca tesbit olunur.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Geçici Madde 2",
+    "chunk_id": 68,
+    "text": "Geçici Madde 2 – Disiplin mahkemelerinin kurulup fiilen göreve başladıkları tarihte askeri savcılıklarla askeri mahkemelerde bulunan ve henüz neticelendirilmemiş olan soruşturma ve dava dosyalarından disiplin mahkemelerinin görevi içine giren suçlara aid olanlar, görevsizlik karariyle, nezdinde disiplin mahkemesi kurulan yetkili kıta komutanı veya askeri kurum amirine gönderilir.\nDuruşma safhasında olan dosyalar için yeniden iddianame düzenlenmeden dava dosyası görevli disiplin mahkemesine verilir.\nKanunun yürürlüğe girişi:",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 65",
+    "chunk_id": 69,
+    "text": "Madde 65 – Bu kanunun kuruluşa ait hükümleri yayımı tarihinde, diğer hükümleri ise disiplin mahkemelerinin kurulup fiilen göreve başladıkları tarihte yürürlüğe girer.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
+  },
+  {
+    "source": "477_1964_Disiplin Mahkemeleri Kuruluşu.txt",
+    "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+    "law_number": "477",
+    "madde": "Madde 66",
+    "chunk_id": 70,
+    "text": "Madde 66 – Bu kanunu Milli Savunma Bakanı yürütür.",
+    "metadata": {
+      "law_name": "Disiplin Mahkemeleri Kuruluşu, Yargılama Usulü ve Disiplin Suç ve Cezaları Hakkında Kanun",
+      "source_url": "https://protokol.org.tr/mevzuat/disiplin-mahkemeleri-kurulusu-yargilama-usulu-ve-disiplin-suc-ve-cezalari-hakkinda-kanun-477"
+    }
   }
 ]

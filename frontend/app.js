@@ -13,12 +13,67 @@ async function apiFetch(path, options = {}) {
   try {
     return await fetch(`${API_BASE}${path}`, options);
   } catch (primaryError) {
+    if (options.signal?.aborted) throw primaryError;
     try {
       return await fetch(`${FALLBACK_API_BASE}${path}`, options);
     } catch {
       throw primaryError;
     }
   }
+}
+
+function knownApiErrorMessage(message) {
+  const safeMessages = [
+    "Mevzuat yanıtı zamanında alınamadı. Lütfen daha sonra yeniden deneyin.",
+    "Mevzuat hizmetinin istek sınırına ulaşıldı. Lütfen bir süre sonra yeniden deneyin.",
+    "Mevzuat hizmetine şu anda ulaşılamıyor. Lütfen daha sonra yeniden deneyin.",
+    "Mevzuat hizmeti isteği işleyemedi. Lütfen daha sonra yeniden deneyin.",
+    "Hukuki rapor tamamlanamadı. Lütfen daha sonra yeniden deneyin.",
+    "Yanıtın hukuki dayanakları kaynaklarla doğrulanamadı. Lütfen sorunuzu netleştirerek yeniden deneyin.",
+    "İşlem sırasında sunucu hatası oluştu. Lütfen yeniden deneyin.",
+    "Soru işlenirken sunucu hatası oluştu. Lütfen yeniden deneyin.",
+    "Yanıt akışı başlatılamadı. Lütfen yeniden deneyin.",
+    "Çok fazla istek gönderildi. Lütfen bir süre sonra yeniden deneyin.",
+    "Gönderilen bilgiler işlenemedi. Lütfen girişinizi kontrol edin.",
+    "Belge oturumu sona erdi. Lütfen belgeyi yeniden yükleyin.",
+    "Belgeden okunabilir metin çıkarılamadı. Lütfen okunabilir bir kopya yükleyin.",
+    "Belge sorusu en fazla 4000 karakter olabilir.",
+    "Belge analizi tamamlanamadı ve güvenilir bir kısmi değerlendirme oluşturulamadı.",
+    "Belge analizi zaman sınırında tamamlanamadı.",
+    "Belge analizi bütünüyle doğrulanamadı.",
+    "Belge ve kaynaklar modelin bağlam sınırını aşıyor.",
+    "Hukuki rapor modelin çıktı sınırında kesildi.",
+    "Anlamsal doğrulama tamamlanamadı. Doğrulanamayan mevzuat yorumları gösterilmiyor.",
+    "Hukuki inceleme zaman sınırında tamamlanamadı.",
+    "Soruyu yanıtlamak için gerekli mevzuat kaynağı bulunamadı.",
+    "Hukuki soruya yanıt veren mevzuat kaynağı bulunamadı.",
+    "Hukuki sonuçlar verilen mevzuatla doğrulanamadı.",
+    "Rapordaki hukuki dayanaklar getirilen mevzuat kaynaklarıyla doğrulanamadı.",
+    "Hukuki raporun gerekli bölümleri tamamlanamadı.",
+    "Güvenilir hukuki değerlendirme oluşturulamadı.",
+    "İstek bekleme süresini aştı.",
+    "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."
+  ];
+  return typeof message === "string" && safeMessages.includes(message) ? message : null;
+}
+
+async function apiErrorMessage(response) {
+  try {
+    const payload = await response.json();
+    const knownMessage = knownApiErrorMessage(payload?.detail);
+    if (knownMessage) return knownMessage;
+  } catch {
+    // Never display an unknown backend body, proxy page, or parse exception.
+  }
+  const fallback = {
+    429: "Çok fazla istek gönderildi. Lütfen bir süre sonra yeniden deneyin.",
+    502: "Mevzuat hizmeti isteği işleyemedi. Lütfen daha sonra yeniden deneyin.",
+    503: "Mevzuat hizmetine şu anda ulaşılamıyor. Lütfen daha sonra yeniden deneyin.",
+    504: "Mevzuat yanıtı zamanında alınamadı. Lütfen daha sonra yeniden deneyin.",
+    422: "Gönderilen bilgiler işlenemedi. Lütfen girişinizi kontrol edin.",
+    500: "İşlem sırasında sunucu hatası oluştu. Lütfen yeniden deneyin."
+  };
+  return fallback[response.status] || "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin.";
 }
 
 const els = {
@@ -71,10 +126,12 @@ const els = {
 ======================================== */
 
 let selectedFile = null;
+// Reuse credentials stay in memory and belong to one conversation.
+const documentSessions = new Map();
 
 let currentMode = "citizen";
 
-let isSending = false;
+let activeRequest = null;
 
 let conversations = JSON.parse(
   localStorage.getItem("biltek_conversations") || "[]"
@@ -252,6 +309,8 @@ function deleteConversation(
     currentConversationId === id;
 
 
+  if (activeRequest?.conversation.id === id) stopGeneration(false);
+  documentSessions.delete(id);
   conversations =
     conversations.filter(
       conversation =>
@@ -303,6 +362,9 @@ function loadConversation(id) {
     conversation.mode ||
     "citizen";
 
+  selectedFile = null;
+  els.fileInput.value = "";
+  updateAttachment();
   updateModeUI();
 
   renderConversation(
@@ -339,13 +401,13 @@ function renderConversation(
 
       } else {
 
-        renderAssistantMessage(
-          message
-        );
+        if (message.role === "status") renderRequestStatus(message);
+        else renderAssistantMessage(message);
       }
     }
   );
 
+  if (activeRequest?.conversation === conversation) renderThinking();
   scrollToBottom();
 }
 
@@ -475,7 +537,9 @@ els.newChatBtn.onclick =
 els.clearHistoryBtn.onclick =
   () => {
 
+    if (activeRequest) stopGeneration(false);
     conversations = [];
+    documentSessions.clear();
 
     currentConversationId = null;
 
@@ -515,6 +579,7 @@ els.removeFileBtn.onclick =
   () => {
 
     selectedFile = null;
+    documentSessions.delete(currentConversationId);
 
     els.fileInput.value = "";
 
@@ -524,7 +589,8 @@ els.removeFileBtn.onclick =
 
 function updateAttachment() {
 
-  if (!selectedFile) {
+  const attached = currentMode === "expert" && documentSessions.get(currentConversationId);
+  if (!selectedFile && !attached) {
 
     els.attachmentPreview
       .classList
@@ -534,12 +600,12 @@ function updateAttachment() {
   }
 
   els.fileName.textContent =
-    selectedFile.name;
+    selectedFile ? selectedFile.name : attached.name;
 
   els.fileSize.textContent =
-    `${(
+    selectedFile ? `${(
       selectedFile.size / 1024
-    ).toFixed(1)} KB`;
+    ).toFixed(1)} KB` : "Takip soruları için bağlı";
 
   els.attachmentPreview
     .classList
@@ -587,8 +653,10 @@ els.messageInput.addEventListener(
 );
 
 
-els.sendBtn.onclick =
-  sendMessage;
+els.sendBtn.onclick = () => {
+  if (activeRequest) stopGeneration();
+  else sendMessage();
+};
 
 
 /* ========================================
@@ -635,6 +703,314 @@ function renderUserMessage(
    ASSISTANT MESSAGE
 ======================================== */
 
+// Report text remains plain Markdown in history and API payloads. Only this
+// small, explicit subset is rendered; model HTML and links are always text.
+function parseLegalReport(text) {
+  const definitions = [
+    ["topic", "KONU", ["KONU"]],
+    ["summary", "YÖNETİCİ ÖZETİ", ["YÖNETİCİ ÖZETİ", "ÖZET", "BELGE DEĞERLENDİRMESİ"]],
+    ["legal_basis", "HUKUKİ DAYANAKLAR", ["HUKUKİ DAYANAKLAR", "YASAL DAYANAK", "HUKUKİ DAYANAK"]],
+    ["assessment", "DETAYLI HUKUKİ DEĞERLENDİRME", ["DETAYLI HUKUKİ DEĞERLENDİRME", "DETAYLAR", "AMAÇ"]],
+    ["risks", "RİSKLER VE EKSİKLİKLER", ["RİSKLER VE EKSİKLİKLER"]],
+    ["conclusion", "SONUÇ VE ÖNERİLEN İŞLEM", ["SONUÇ VE ÖNERİLEN İŞLEM", "SONUÇ"]]
+  ];
+  const content = new Map();
+  const preamble = [];
+  let currentKey = null;
+  let omitUnit = false;
+
+  for (const line of String(text || "").replace(/\r\n?/g, "\n").split("\n")) {
+    const trimmed = line.trim();
+    const clean = trimmed
+      .replace(/^#{1,6}\s+/, "")
+      .replace(/\*\*/g, "")
+      .replace(/^\d+[.)]\s+/, "");
+    const colon = clean.indexOf(":");
+    const originalLabel = (colon < 0 ? clean : clean.slice(0, colon)).trim().normalize("NFC");
+    const label = originalLabel.toLocaleUpperCase("tr-TR");
+    const inlineContent = colon < 0 ? "" : clean.slice(colon + 1).trim();
+    // Ordinary prose such as "Sonuç: tarih eksik" inside a risk paragraph
+    // must not silently move the rest of that paragraph to another section.
+    const isHeading = /^#{1,2}\s+/.test(trimmed) ||
+      (!inlineContent && /^\*\*.+\*\*\s*:?$/.test(trimmed)) || originalLabel === label;
+    const definition = isHeading ? definitions.find(item => item[2].includes(label)) : null;
+
+    // Legacy records may contain a department appended by extractAnswer().
+    // Neither a model suggestion nor the current routing confidence proves
+    // institutional authority, so that block is excluded from the report.
+    if (label === "İLGİLİ BİRİM") {
+      omitUnit = true;
+      continue;
+    }
+    if (definition) {
+      omitUnit = false;
+      currentKey = definition[0];
+      if (!content.has(currentKey)) content.set(currentKey, []);
+      if (inlineContent) content.get(currentKey).push(inlineContent);
+      continue;
+    }
+    if (omitUnit) {
+      // Preserve a separately headed legacy appendix after a unit block.
+      if (/^#{1,6}\s+/.test(trimmed)) omitUnit = false;
+      else continue;
+    }
+    if (label === "HUKUKİ GÖRÜŞ RAPORU" || label === "MEVZUAT ANALİZİ") continue;
+    // The report has a single, application-owned AI notice at its end.
+    if (/^(?:⚠️?\s*)?Bu rapor,? yapay zek[âa]/iu.test(clean)) continue;
+    (currentKey ? content.get(currentKey) : preamble).push(line);
+  }
+
+  return {
+    preamble: preamble.join("\n").trim(),
+    sections: definitions.filter(item => content.get(item[0])?.some(line => line.trim())).map(item => ({
+      key: item[0],
+      title: item[1],
+      content: content.get(item[0]).join("\n").trim()
+    }))
+  };
+}
+
+function appendReportInline(element, text) {
+  const source = String(text || "");
+  const bold = /\*\*([^*]+)\*\*/g;
+  let offset = 0;
+  for (const match of source.matchAll(bold)) {
+    element.appendChild(document.createTextNode(source.slice(offset, match.index)));
+    const strong = document.createElement("strong");
+    strong.textContent = match[1];
+    element.appendChild(strong);
+    offset = match.index + match[0].length;
+  }
+  element.appendChild(document.createTextNode(source.slice(offset)));
+}
+
+function appendReportBlocks(container, text) {
+  let paragraph = [];
+  let list = null;
+  let lastItem = null;
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    const element = document.createElement("p");
+    appendReportInline(element, paragraph.join(" "));
+    container.appendChild(element);
+    paragraph = [];
+  };
+
+  for (const line of String(text || "").split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      flushParagraph();
+      list = null;
+      lastItem = null;
+      continue;
+    }
+    const heading = trimmed.match(/^#{3,6}\s+(.+)$/);
+    const item = trimmed.match(/^(?:([-*•])\s+|\d+[.)]\s+)(.+)$/);
+    if (heading) {
+      flushParagraph();
+      list = null;
+      lastItem = null;
+      const element = document.createElement("h4");
+      appendReportInline(element, heading[1]);
+      container.appendChild(element);
+    } else if (item) {
+      flushParagraph();
+      const type = item[1] ? "ul" : "ol";
+      if (!list || list.tagName.toLowerCase() !== type) {
+        list = document.createElement(type);
+        container.appendChild(list);
+      }
+      lastItem = document.createElement("li");
+      appendReportInline(lastItem, item[2]);
+      list.appendChild(lastItem);
+    } else if (lastItem && /^\s+/.test(line)) {
+      lastItem.appendChild(document.createTextNode(" "));
+      appendReportInline(lastItem, trimmed);
+    } else {
+      list = null;
+      lastItem = null;
+      paragraph.push(trimmed);
+    }
+  }
+  flushParagraph();
+}
+
+function appendLegalBasisCards(container, text) {
+  const cards = [];
+  let lines = [];
+  for (const line of String(text || "").split("\n")) {
+    const startsCard = /^(?:[-*•]\s+|\d+[.)]\s+|#{3,6}\s+)/.test(line);
+    if (startsCard && lines.some(value => value.trim())) {
+      cards.push(lines.join("\n").trim());
+      lines = [];
+    }
+    lines.push(line);
+  }
+  if (lines.some(value => value.trim())) cards.push(lines.join("\n").trim());
+  for (const textBlock of cards) {
+    const card = document.createElement("article");
+    card.className = "legal-basis-card";
+    const [firstLine, ...remaining] = textBlock.split("\n");
+    const title = document.createElement("p");
+    title.className = "legal-basis-title";
+    appendReportInline(title, firstLine.replace(/^(?:[-*•]\s+|\d+[.)]\s+|#{3,6}\s+)/, ""));
+    card.appendChild(title);
+    appendReportBlocks(card, remaining.join("\n"));
+    container.appendChild(card);
+  }
+}
+
+function legalReportText(message) {
+  const answer = message.raw?.rag?.answer;
+  // Reuse the original RAG answer when reopening older document messages,
+  // rather than their duplicated frontend wrappers and unverified unit.
+  return typeof answer === "string" && answer.trim() ? answer : String(message.text || "");
+}
+
+function legalReportNotice() {
+  return "Bu rapor yapay zekâ destekli bir değerlendirmedir. Nihai işlem öncesinde kaynaklar ve somut olay yetkili uzman tarafından doğrulanmalıdır.";
+}
+
+function legalReportCopyText(message) {
+  const report = parseLegalReport(legalReportText(message));
+  return [
+    "HUKUKİ GÖRÜŞ RAPORU",
+    report.preamble,
+    ...report.sections.map(section => `${section.title}\n${section.content}`),
+    legalReportNotice()
+  ].filter(Boolean).join("\n\n");
+}
+
+async function copyLegalReport(message, button) {
+  const text = legalReportCopyText(message);
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const input = document.createElement("textarea");
+      input.value = text;
+      input.setAttribute("readonly", "");
+      input.style.position = "fixed";
+      input.style.opacity = "0";
+      document.body.appendChild(input);
+      try {
+        input.select();
+        if (!document.execCommand("copy")) throw new Error("Copy unavailable");
+      } finally {
+        input.remove();
+      }
+    }
+    button.textContent = "Kopyalandı";
+  } catch {
+    button.textContent = "Kopyalanamadı; metni seçebilirsiniz";
+  }
+}
+
+function renderAnswerContent(container, message) {
+  container.replaceChildren();
+  const isError = message.isError === true || /^İşlem sırasında bir hata oluştu\.\n/.test(message.text || "");
+  if (isError) {
+    container.classList.remove("legal-report-content");
+    const card = document.createElement("div");
+    card.className = "request-error-card";
+    card.setAttribute("role", "alert");
+    const title = document.createElement("h3");
+    title.textContent = "İşlem tamamlanamadı";
+    const body = document.createElement("p");
+    const detail = String(message.text || "").replace(/^İşlem sırasında bir hata oluştu\.\n/, "");
+    body.textContent = knownApiErrorMessage(detail) || "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin.";
+    card.appendChild(title);
+    card.appendChild(body);
+    container.appendChild(card);
+    return;
+  }
+  const expert = message.mode === "expert";
+  container.classList.toggle("legal-report-content", expert);
+  if (!expert) {
+    container.textContent = message.text || "";
+    return;
+  }
+
+  const report = parseLegalReport(legalReportText(message));
+  const article = document.createElement("article");
+  article.className = "legal-report";
+  article.setAttribute("aria-label", "Hukuki Görüş Raporu");
+  const header = document.createElement("header");
+  header.className = "legal-report-header";
+  const kicker = document.createElement("p");
+  kicker.className = "legal-report-kicker";
+  kicker.textContent = "BİLTEK KAMU · HUKUKÇU MODU";
+  const title = document.createElement("h2");
+  title.className = "legal-report-title";
+  const partial = (message.raw?.document_review || message.raw?.report_review)?.outcome === "partial";
+  title.textContent = partial ? "Kısmi Değerlendirme" : "Hukuki Görüş Raporu";
+  const meta = document.createElement("p");
+  meta.className = "legal-report-meta";
+  const sources = Array.isArray(message.sources) ? message.sources : [];
+  const documentCount = sources.filter(source => source.source_type === "document").length;
+  const legislationCount = sources.length - documentCount;
+  const counts = [
+    documentCount ? `${documentCount} belge alıntısı` : "",
+    legislationCount ? `${legislationCount} mevzuat kaynağı` : ""
+  ].filter(Boolean);
+  meta.textContent = counts.length ? [...counts, "Kaynaklar ayrıca incelenebilir"].join(" · ") : "Kaynak bilgisi sunulmadı";
+  header.appendChild(kicker);
+  header.appendChild(title);
+  header.appendChild(meta);
+  article.appendChild(header);
+
+  if (partial) {
+    const note = document.createElement("p");
+    note.className = "legal-report-source-note";
+    note.textContent = "Kısmi değerlendirme. Tamamlanamayan kontroller ve inceleme sınırları raporda belirtilmiştir.";
+    article.appendChild(note);
+  }
+  if (!counts.length && legalReportText(message).trim()) {
+    const note = document.createElement("p");
+    note.className = "legal-report-source-note";
+    note.textContent = "Görüntülenebilir mevzuat kaynağı bulunmuyor. Bu içerik kesin hukuki sonuç olarak kullanılmamalıdır.";
+    article.appendChild(note);
+  }
+  if (report.preamble) {
+    const preamble = document.createElement("div");
+    preamble.className = "legal-report-preamble";
+    appendReportBlocks(preamble, report.preamble);
+    article.appendChild(preamble);
+  }
+  if (!report.preamble && !report.sections.length) {
+    const pending = document.createElement("p");
+    pending.textContent = "Rapor hazırlanıyor…";
+    article.appendChild(pending);
+  }
+
+  const titles = {
+    topic: "Konu", summary: "Yönetici Özeti", legal_basis: "Hukuki Dayanaklar",
+    assessment: "Detaylı Hukuki Değerlendirme", risks: "Riskler ve Eksiklikler",
+    conclusion: "Sonuç ve Önerilen İşlem"
+  };
+  for (const section of report.sections) {
+    const block = document.createElement("section");
+    block.className = `legal-report-section legal-report-section--${section.key}`;
+    block.dataset.section = section.key;
+    const heading = document.createElement("h3");
+    const number = document.createElement("span");
+    number.className = "legal-report-section-number";
+    number.setAttribute("aria-hidden", "true");
+    number.textContent = String(Object.keys(titles).indexOf(section.key) + 1).padStart(2, "0");
+    heading.appendChild(number);
+    heading.appendChild(document.createTextNode(titles[section.key]));
+    block.appendChild(heading);
+    if (section.key === "legal_basis") appendLegalBasisCards(block, section.content);
+    else appendReportBlocks(block, section.content);
+    article.appendChild(block);
+  }
+  const notice = document.createElement("p");
+  notice.className = "legal-report-notice";
+  notice.textContent = legalReportNotice();
+  article.appendChild(notice);
+  container.appendChild(article);
+}
+
 function renderAssistantMessage(
   message,
   live = false
@@ -659,7 +1035,7 @@ function renderAssistantMessage(
 
   const title =
     message.mode === "expert"
-      ? "UZMAN DEĞERLENDİRMESİ"
+      ? "HUKUKÇU MODU"
       : "BİLTEK YANITI";
 
   const technicalButton =
@@ -712,10 +1088,22 @@ function renderAssistantMessage(
     </div>
   `;
 
-  row
-    .querySelector(".answer-text")
-    .textContent =
-      message.text || "";
+  renderAnswerContent(row.querySelector(".answer-text"), message);
+  if (message.isError === true || /^İşlem sırasında bir hata oluştu\.\n/.test(message.text || "")) {
+    row.classList.add("request-failed");
+    row.querySelector(".answer-actions").hidden = true;
+    row.querySelector(".answer-title").textContent = "İŞLEM HATASI";
+  }
+
+  if (message.mode === "expert") {
+    const copyButton = document.createElement("button");
+    copyButton.className = "action-btn copy-report-btn";
+    copyButton.type = "button";
+    copyButton.textContent = "Raporu Kopyala";
+    copyButton.setAttribute("aria-live", "polite");
+    copyButton.onclick = () => copyLegalReport(message, copyButton);
+    row.querySelector(".answer-actions").appendChild(copyButton);
+  }
 
 
   row
@@ -795,7 +1183,7 @@ function renderThinking() {
 
     <div class="thinking">
 
-      BİLTEK düşünüyor
+      <span id="requestProgress" role="status" aria-live="polite">İstek işleniyor</span>
 
       <span class="dots">
         <i></i>
@@ -854,111 +1242,38 @@ function scrollToBottom() {
    EXTRACT DATA FROM BACKEND
 ======================================== */
 
-function extractAnswer(data) {
+function extractAnswer(data, mode = currentMode) {
 
   if (!data) {
     return "Yanıt alınamadı.";
   }
 
-  // Question → RAG
+  // A report already contains its subject and sections. Keep that single
+  // backend answer instead of wrapping it in a second document report.
+  if (mode === "expert") {
+    if (typeof data.rag?.answer === "string" && data.rag.answer.trim()) {
+      return data.rag.answer;
+    }
+    const analysis = data.evrak_analysis || {};
+    const fieldText = value => typeof value === "string" ? value :
+      (typeof value?.value === "string" ? value.value :
+        (typeof value?.label === "string" ? value.label : ""));
+    const topic = fieldText(analysis.topic) || "İletilen soru veya belge";
+    const summary = fieldText(analysis.summary);
+    const summaryLabel = analysis.analysis_confidence === 0 ? "" : "Belge özeti: ";
+    return [
+      `## KONU\n${topic}`,
+      `## YÖNETİCİ ÖZETİ\n${summary ? `${summaryLabel}${summary}\n\n` : ""}Mevcut veriyle kaynak temelli bir hukuki görüş oluşturulamadı.`,
+    ].join("\n\n");
+  }
+
+  // An explicit question should keep its answer even when a document is attached.
   if (
-    data.route === "question" &&
+    (data.route === "question" || data.route === "document_question") &&
     data.rag?.answer
   ) {
     return data.rag.answer;
   }
-
-  // Expert mode
-  if (currentMode === "expert") {
-
-    const analysis =
-      data.evrak_analysis || {};
-
-    const rag =
-      data.rag || {};
-
-    const routing =
-      data.routing || {};
-
-    const parts = [];
-
-
-    if (analysis.summary) {
-
-      parts.push(
-        `BELGE DEĞERLENDİRMESİ\n${analysis.summary}`
-      );
-    }
-
-
-    if (analysis.topic) {
-
-      const topic =
-        typeof analysis.topic === "object"
-          ? analysis.topic.value ||
-            analysis.topic.label ||
-            JSON.stringify(analysis.topic)
-          : analysis.topic;
-
-      parts.push(
-        `KONU\n${topic}`
-      );
-    }
-
-
-    if (analysis.purpose) {
-
-      const purpose =
-        typeof analysis.purpose === "object"
-          ? analysis.purpose.value ||
-            analysis.purpose.label ||
-            JSON.stringify(analysis.purpose)
-          : analysis.purpose;
-
-      parts.push(
-        `AMAÇ\n${purpose}`
-      );
-    }
-
-
-    if (rag.answer) {
-
-      parts.push(
-        `MEVZUAT ANALİZİ\n${rag.answer}`
-      );
-    }
-
-
-    if (
-      routing.selected_department
-    ) {
-
-      let departmentText =
-        `İLGİLİ BİRİM\n${routing.selected_department}`;
-
-      if (routing.reason) {
-
-        departmentText +=
-          `\n${routing.reason}`;
-      }
-
-      parts.push(
-        departmentText
-      );
-    }
-
-
-    if (parts.length > 0) {
-
-      return parts.join(
-        "\n\n"
-      );
-    }
-
-
-    return "Analiz tamamlandı.";
-  }
-
 
   // Citizen mode
   const analysis =
@@ -994,21 +1309,10 @@ function extractAnswer(data) {
 ======================================== */
 
 function extractSources(data) {
-
-  if (!data) {
-    return [];
-  }
-
-  if (
-    Array.isArray(
-      data.rag?.sources
-    )
-  ) {
-
-    return data.rag.sources;
-  }
-
-  return [];
+  return [
+    ...(Array.isArray(data?.document_sources) ? data.document_sources : []),
+    ...(Array.isArray(data?.rag?.sources) ? data.rag.sources : [])
+  ];
 }
 
 
@@ -1042,9 +1346,63 @@ function simpleCitizenText(text) {
    SEND MESSAGE
 ======================================== */
 
+function randomRequestCredential() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), byte =>
+    byte.toString(16).padStart(2, "0")).join("");
+}
+
+function setSendButtonRunning(running) {
+  const label = running ? "İşlemi durdur" : "Gönder";
+  els.sendBtn.title = label;
+  els.sendBtn.setAttribute("aria-label", label);
+  els.sendBtn.classList.toggle("is-stopping", running);
+  els.sendBtn.textContent = running ? "" : "➜";
+}
+
+function renderRequestStatus(message) {
+  const row = document.createElement("div");
+  row.className = "request-status";
+  row.setAttribute("role", "status");
+  row.textContent = message.text;
+  els.messages.appendChild(row);
+  scrollToBottom();
+}
+
+function finishGeneration(request) {
+  if (activeRequest !== request) return;
+  activeRequest = null;
+  clearTimeout(request.timeout);
+  removeThinking();
+  setSendButtonRunning(false);
+}
+
+function stopGeneration(showNotice = true) {
+  const request = activeRequest;
+  if (!request) return;
+
+  // Invalidate before aborting so a late response cannot write to this chat
+  // or reset controls now owned by a subsequent request.
+  finishGeneration(request);
+  request.controller.abort();
+  void apiFetch(`/process/${request.id}/cancel`, {
+    method: "POST",
+    headers: { "X-Cancellation-Token": request.secret },
+    keepalive: true
+  }).catch(() => { /* A closed chat connection is also observed by the backend. */ });
+
+  if (!showNotice) return;
+  const message = {
+    id: uid(), role: "status", text: "İşlem kullanıcı tarafından durduruldu.", createdAt: Date.now()
+  };
+  request.conversation.messages.push(message);
+  request.conversation.updatedAt = Date.now();
+  if (currentConversationId === request.conversation.id) renderRequestStatus(message);
+  saveHistory();
+}
+
 async function sendMessage() {
 
-  if (isSending) {
+  if (activeRequest) {
     return;
   }
 
@@ -1064,10 +1422,8 @@ async function sendMessage() {
   }
 
 
-  isSending = true;
-
-  els.sendBtn.disabled =
-    true;
+  // Keep the response in the mode in which this request was submitted.
+  const requestMode = currentMode;
 
 
   const conversation =
@@ -1081,8 +1437,22 @@ async function sendMessage() {
     );
 
 
+  const request = {
+    id: randomRequestCredential(),
+    secret: randomRequestCredential(),
+    controller: new AbortController(),
+    conversation
+  };
+  activeRequest = request;
+  if (requestMode === "expert" && !selectedFile && !documentSessions.has(conversation.id)) {
+    request.timeout = setTimeout(() => {
+      request.controller.abort(new DOMException("Request timed out", "TimeoutError"));
+    }, 660000);
+  }
+  setSendButtonRunning(true);
+
   conversation.mode =
-    currentMode;
+    requestMode;
 
   conversation.updatedAt =
     Date.now();
@@ -1129,6 +1499,11 @@ async function sendMessage() {
 
   const fileForRequest =
     selectedFile;
+  const attachment = requestMode === "expert" ? documentSessions.get(conversation.id) : null;
+  let documentScope = attachment?.scope;
+  if (!documentScope && requestMode === "expert" && fileForRequest) {
+    documentScope = randomRequestCredential();
+  }
 
 
   selectedFile =
@@ -1153,7 +1528,7 @@ async function sendMessage() {
 
 form.append(
   "mode",
-  currentMode
+  requestMode
 );
 
 if (text) {
@@ -1163,6 +1538,10 @@ if (text) {
   );
 }
 
+    if (documentScope && (text || fileForRequest)) {
+      form.append("document_scope", documentScope);
+      if (!fileForRequest && attachment) form.append("document_token", attachment.token);
+    }
 
     if (fileForRequest) {
 
@@ -1178,39 +1557,58 @@ if (text) {
         "/process",
         {
           method: "POST",
-          body: form
+          body: form,
+          signal: request.controller.signal,
+          headers: { "X-Client-Request-ID": request.id, "X-Cancellation-Token": request.secret }
         }
       );
 
 
+    if (activeRequest !== request) return;
+
+    let partialPayload;
     if (!response.ok) {
-
-      const detail =
-        await response.text();
-
-
-      throw new Error(
-
-        detail ||
-
-        `HTTP ${response.status}`
-      );
+      if (response.status === 410) {
+        documentSessions.delete(conversation.id);
+        updateAttachment();
+      }
+      if (requestMode === "expert" &&
+          [429, 502, 503, 504].includes(response.status) && typeof response.clone === "function") {
+        const candidate = await response.clone().json().catch(() => null);
+        const review = candidate?.document_review || candidate?.report_review;
+        if (review?.outcome === "partial" &&
+            review.error_status === response.status &&
+            typeof candidate.rag?.answer === "string" && candidate.rag.answer.trim() &&
+            knownApiErrorMessage(candidate.detail)) {
+          partialPayload = candidate;
+        }
+      }
+      if (!partialPayload) throw new Error(await apiErrorMessage(response));
     }
 
 
-    const data =
-      await response.json();
+    const responseData = partialPayload || await response.json();
+    if (activeRequest !== request) return;
+    if (request.controller.signal.aborted) throw request.controller.signal.reason;
+    const { document_reuse: reuseToken, ...data } = responseData;
+    if (fileForRequest && documentSessions.get(conversation.id) === (attachment || undefined)) {
+      documentSessions.delete(conversation.id);
+      if (reuseToken && documentScope && conversations.includes(conversation)) {
+        documentSessions.set(conversation.id, { token: reuseToken, scope: documentScope, name: fileForRequest.name });
+      }
+      updateAttachment();
+    }
 
 
     removeThinking();
 
 
     let answer =
-      extractAnswer(data);
+      extractAnswer(data, requestMode);
 
 
     if (
-      currentMode ===
+      requestMode ===
       "citizen"
     ) {
 
@@ -1232,7 +1630,7 @@ if (text) {
         answer,
 
       mode:
-        currentMode,
+        requestMode,
 
       sources:
         extractSources(data),
@@ -1258,9 +1656,7 @@ if (text) {
       Date.now();
 
 
-    renderAssistantMessage(
-      assistantMessage
-    );
+    if (currentConversationId === conversation.id) renderAssistantMessage(assistantMessage);
 
 
     saveHistory();
@@ -1268,22 +1664,22 @@ if (text) {
   }
 
   catch (error) {
-
+    if (activeRequest !== request) return;
     removeThinking();
 
 
     const errorMessage = {
-
+      isError: true,
       id: uid(),
 
       role:
         "assistant",
 
       mode:
-        currentMode,
+        requestMode,
 
       text:
-        `İşlem sırasında bir hata oluştu.\n${error.message}`,
+        `İşlem sırasında bir hata oluştu.\n${error?.name === "TimeoutError" ? "İstek bekleme süresini aştı." : knownApiErrorMessage(error?.message) || "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."}`,
 
       sources: [],
 
@@ -1299,9 +1695,7 @@ if (text) {
     );
 
 
-    renderAssistantMessage(
-      errorMessage
-    );
+    if (currentConversationId === conversation.id) renderAssistantMessage(errorMessage);
 
 
     saveHistory();
@@ -1309,16 +1703,7 @@ if (text) {
   }
 
   finally {
-
-    isSending =
-      false;
-
-
-    els.sendBtn.disabled =
-      false;
-
-
-    scrollToBottom();
+    finishGeneration(request);
   }
 }
 
@@ -1344,6 +1729,7 @@ async function tryStreamingQuestion(
   conversation
 ) {
 
+  const requestMode = currentMode;
   let response;
 
 
@@ -1370,7 +1756,7 @@ async function tryStreamingQuestion(
                 text,
 
               mode:
-                currentMode
+                requestMode
             })
         }
       );
@@ -1406,7 +1792,7 @@ async function tryStreamingQuestion(
       "",
 
     mode:
-      currentMode,
+      requestMode,
 
     sources:
       [],
@@ -1580,23 +1966,10 @@ async function tryStreamingQuestion(
       completeText;
 
 
-    if (
-      currentMode ===
-      "citizen"
-    ) {
-
-      answerElement.textContent =
-        simpleCitizenText(
-          completeText
-        );
-
-    }
-
-    else {
-
-      answerElement.textContent =
-        completeText;
-    }
+    renderAnswerContent(answerElement, {
+      ...assistantMessage,
+      text: requestMode === "citizen" ? simpleCitizenText(completeText) : completeText
+    });
 
 
     scrollToBottom();
@@ -1605,7 +1978,7 @@ async function tryStreamingQuestion(
 
   assistantMessage.text =
 
-    currentMode ===
+    requestMode ===
     "citizen"
 
       ? simpleCitizenText(
@@ -1760,11 +2133,17 @@ function openSources(
       .map(
         (source, index) => {
 
+          const isDocument = source.source_type === "document";
+          const sectionStart = index === 0 ||
+            isDocument !== (sources[index - 1].source_type === "document");
+          const section = sectionStart && sources.some(item => item.source_type === "document")
+            ? `<h3>${isDocument ? "Belge Alıntıları" : "Mevzuat Kaynakları"}</h3>`
+            : "";
           const title =
             source.title ||
             source.law_title ||
             source.law_number ||
-            "Mevzuat Kaynağı";
+            (isDocument ? "Yüklenen belge" : "Mevzuat Kaynağı");
 
 
           const info = [
@@ -1794,6 +2173,7 @@ function openSources(
 
           return `
 
+            ${section}
             <div
               class="source-item"
               style="
@@ -2468,14 +2848,7 @@ function openOfficialWriting(message) {
 
 
         if (!response.ok) {
-
-          const errorText =
-            await response.text();
-
-          throw new Error(
-            errorText ||
-            `HTTP ${response.status}`
-          );
+          throw new Error(await apiErrorMessage(response));
         }
 
 
@@ -2555,7 +2928,7 @@ function openOfficialWriting(message) {
             "block";
 
           statusElement.textContent =
-            `Hata: ${error.message}`;
+            `Hata: ${knownApiErrorMessage(error?.message) || "İşlem tamamlanamadı. Lütfen daha sonra yeniden deneyin."}`;
         }
       }
     };
@@ -3601,6 +3974,13 @@ function connectAgentTelemetryEvents(
         const payload = JSON.parse(
           event.data
         );
+        if (activeRequest && payload.client_request_id === activeRequest.id) {
+          const progress = document.getElementById("requestProgress");
+          const statuses = { working: "Çalışıyor", done: "Tamamlandı", skipped: "Atlandı", error: "Hata", fallback: "Kısmi sonuç" };
+          if (progress && statuses[payload.status] && typeof payload.task === "string") {
+            progress.textContent = `${statuses[payload.status]} · ${payload.task}`;
+          }
+        }
 
         office3dFrame?.contentWindow?.postMessage(
           {

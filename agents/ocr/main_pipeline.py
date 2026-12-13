@@ -14,8 +14,11 @@ import numpy as np
 import re
 
 from pathlib import Path
+from threading import Lock
+
+from orkestrasyon.pipeline_telemetry import PipelineCancelled, check_cancellation
 from paddleocr import PaddleOCR
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Dict, Any, Optional, Tuple
 
 
@@ -24,7 +27,7 @@ from typing import List, Dict, Any, Optional, Tuple
 # =====================================================
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz
     PYMUPDF_AVAILABLE = True
 except ImportError:
     PYMUPDF_AVAILABLE = False
@@ -68,6 +71,7 @@ class VisionInfo(BaseModel):
 
 class StandardInput(BaseModel):
     clean_text: str
+    page_texts: Optional[List[str]] = Field(default=None, exclude_if=lambda value: value is None)
     metadata: MetadataInfo
     tables: List[TableItem] = []
     vision: VisionInfo
@@ -111,7 +115,13 @@ class OCRPostProcessor:
     def clean_text(
         self,
         text: str,
+        *,
+        literal: bool = False,
     ) -> str:
+
+        # Source citations must preserve words and identifiers as extracted.
+        if literal:
+            return " ".join(text.split())
 
         for bad, good in self.glitch_map.items():
             text = text.replace(
@@ -548,10 +558,6 @@ class DeterministicTableExtractor:
                 b
             )
 
-        clean_boxes.sort(
-            key=lambda b: b[0]
-        )
-
         law_starter_regex = re.compile(
             r"^(\b\d{4}\b|\bKHK[-/]\d+\b|Anayasa\s+Mahkemesinin)",
             re.IGNORECASE,
@@ -827,18 +833,17 @@ class MultiPageOCRPipeline:
             self.ocr_engine = PaddleOCR(
                 use_angle_cls=True,
                 lang=lang,
-                use_gpu=False,
-                enable_mkldnn=True,
-                show_log=False,
+                device="cpu",
+                enable_mkldnn=False,
             )
         except Exception:
             self.ocr_engine = PaddleOCR(
                 lang=lang,
-                use_gpu=False,
-                enable_mkldnn=True,
-                show_log=False,
+                device="cpu",
+                enable_mkldnn=False,
             )
 
+        self._engine_lock = Lock()
         self.post_processor = (
             OCRPostProcessor()
         )
@@ -859,18 +864,20 @@ class MultiPageOCRPipeline:
             # 1. الخيار الأول والأسرع: PyMuPDF (لا يعتمد على Poppler خارجي)
             if PYMUPDF_AVAILABLE:
                 try:
-                    doc = fitz.open(file_path)
-                    for page in doc:
-                        pix = page.get_pixmap(dpi=150)
-                        img_np = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)
-                        if pix.n == 4:
-                            img_np = cv2.cvtColor(img_np, cv2.COLOR_RGBA2BGR)
-                        elif pix.n == 3:
-                            img_np = cv2.cvtColor(img_np, cv2.COLOR_RGB2BGR)
-                        images.append(img_np)
-                    doc.close()
+                    with fitz.open(file_path) as doc:
+                        for page in doc:
+                            check_cancellation()
+                            pix = page.get_pixmap(dpi=150)
+                            img_np = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.h, pix.w, pix.n)
+                            if pix.n == 4:
+                                img_np = cv2.cvtColor(img_np, cv2.COLOR_RGBA2BGR)
+                            elif pix.n == 3:
+                                img_np = cv2.cvtColor(img_np, cv2.COLOR_RGB2BGR)
+                            images.append(img_np)
                     if images:
                         return images
+                except PipelineCancelled:
+                    raise
                 except Exception:
                     images = []
 
@@ -884,9 +891,12 @@ class MultiPageOCRPipeline:
                         poppler_path=(poppler_bin if poppler_bin else None),
                     )
                     for pil_img in pil_images:
+                        check_cancellation()
                         image_np = np.array(pil_img)
                         images.append(cv2.cvtColor(image_np, cv2.COLOR_RGB2BGR))
                     return images
+                except PipelineCancelled:
+                    raise
                 except Exception as error:
                     raise RuntimeError(
                         f"PDF dönüştürülemedi. PyMuPDF veya Poppler kurulumunu kontrol edin. Hata: {error}"
@@ -908,6 +918,8 @@ class MultiPageOCRPipeline:
     def _run_ocr_on_image(
         self,
         image_np: np.ndarray,
+        *,
+        expert_document: bool = False,
     ) -> List[
         Tuple[
             float,
@@ -918,26 +930,17 @@ class MultiPageOCRPipeline:
         ]
     ]:
 
-        if hasattr(
-            self.ocr_engine,
-            "predict",
-        ):
-
-            results = (
-                self.ocr_engine
-                .predict(
-                    image_np
-                )
-            )
-
-        else:
-
-            results = (
-                self.ocr_engine
-                .ocr(
-                    image_np
-                )
-            )
+        while not self._engine_lock.acquire(timeout=0.1):
+            check_cancellation()
+        try:
+            check_cancellation()
+            if hasattr(self.ocr_engine, "predict"):
+                results = self.ocr_engine.predict(image_np)
+            else:
+                results = self.ocr_engine.ocr(image_np)
+        finally:
+            self._engine_lock.release()
+        check_cancellation()
 
         raw_boxes = []
 
@@ -991,12 +994,7 @@ class MultiPageOCRPipeline:
                     texts
                 ):
 
-                    cleaned = (
-                        self.post_processor
-                        .clean_text(
-                            str(text)
-                        )
-                    )
+                    cleaned = self.post_processor.clean_text(str(text), literal=expert_document)
 
                     if (
                         cleaned
@@ -1028,14 +1026,7 @@ class MultiPageOCRPipeline:
 
                 for line in first_res:
 
-                    cleaned = (
-                        self.post_processor
-                        .clean_text(
-                            str(
-                                line[1][0]
-                            )
-                        )
-                    )
+                    cleaned = self.post_processor.clean_text(str(line[1][0]), literal=expert_document)
 
                     if cleaned:
 
@@ -1065,19 +1056,68 @@ class MultiPageOCRPipeline:
                             )
                         )
 
-        raw_boxes.sort(
-            key=lambda x: x[0]
-        )
-
         return raw_boxes
+
+    def _pdf_text_boxes(self, file_path, images, *, expert_document=False):
+        """Extract native lines in the same pixel coordinate space as OCR."""
+        if not PYMUPDF_AVAILABLE or Path(file_path).suffix.lower() != ".pdf":
+            return {}
+
+        pages = {}
+        try:
+            with fitz.open(file_path) as document:
+                if len(document) != len(images):
+                    return {}
+                for index, page in enumerate(document, start=1):
+                    check_cancellation()
+                    bounds = page.rect
+                    # Keep OCR for scanned pages, mixed image/text pages and rotated pages.
+                    if page.rotation or any(
+                        (fitz.Rect(info["bbox"]) & bounds).get_area() >= bounds.get_area() * 0.08
+                        for info in page.get_image_info()
+                    ):
+                        continue
+                    height, width = images[index - 1].shape[:2]
+                    scale_x, scale_y = width / bounds.width, height / bounds.height
+                    boxes = []
+                    for block in page.get_text("dict", flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"]:
+                        for line in block.get("lines", []):
+                            text = "".join(span["text"] for span in line["spans"])
+                            text = self.post_processor.clean_text(text, literal=expert_document)
+                            if text:
+                                x0, y0, x1, y1 = line["bbox"]
+                                boxes.append((y0 * scale_y, x0 * scale_x, y1 * scale_y, x1 * scale_x, text))
+                    combined = " ".join(box[4] for box in boxes)
+                    if sum(char.isalnum() for char in combined) >= 25 and "\ufffd" not in combined:
+                        pages[index] = boxes
+        except (RuntimeError, ValueError, AttributeError):
+            return {}
+        return pages
+
+    @staticmethod
+    def _reading_order(boxes):
+        """Order fragments on the same baseline from left to right."""
+        rows = []
+        for box in sorted(boxes, key=lambda item: (item[0] + item[2]) / 2):
+            if rows:
+                first = rows[-1][0]
+                center_delta = abs((box[0] + box[2] - first[0] - first[2]) / 2)
+                if center_delta <= min(box[2] - box[0], first[2] - first[0]) * 0.4:
+                    rows[-1].append(box)
+                    continue
+            rows.append([box])
+        return [sorted(row, key=lambda item: item[1]) for row in rows]
 
     def process_file(
         self,
         file_path: str,
         doc_id: str = "mock_doc_02",
         lang: str = "tr",
+        *,
+        expert_document: bool = False,
     ) -> StandardAgentOutput:
 
+        check_cancellation()
         path = Path(
             file_path
         )
@@ -1095,17 +1135,19 @@ class MultiPageOCRPipeline:
         all_document_lines = []
         all_tables = []
         clean_text_parts = []
+        native_pages = self._pdf_text_boxes(file_path, images, expert_document=expert_document)
 
         for idx, img in enumerate(
             images,
             start=1,
         ):
 
-            boxes = (
-                self._run_ocr_on_image(
-                    img
-                )
-            )
+            check_cancellation()
+            boxes = native_pages.get(idx)
+            if boxes is None:
+                boxes = self._run_ocr_on_image(img, expert_document=expert_document)
+            rows = self._reading_order(boxes)
+            boxes = [box for row in rows for box in row]
 
             img_w = float(
                 img.shape[1]
@@ -1129,14 +1171,7 @@ class MultiPageOCRPipeline:
                     detected_tables
                 )
 
-            page_clean_str = (
-                "\n".join(
-                    [
-                        b[4]
-                        for b in boxes
-                    ]
-                )
-            )
+            page_clean_str = "\n".join(" ".join(box[4] for box in row) for row in rows)
 
             all_document_lines.extend(
                 non_table_lines
@@ -1188,6 +1223,7 @@ class MultiPageOCRPipeline:
             ),
 
             input=StandardInput(
+                page_texts=clean_text_parts if expert_document else None,
                 clean_text=(
                     combined_clean_text
                 ),

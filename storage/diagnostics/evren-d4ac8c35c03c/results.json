@@ -1,0 +1,22 @@
+[
+  {
+    "case": "retrieval_pipeline",
+    "live": true,
+    "elapsed_seconds": 5.453,
+    "sources": 5
+  },
+  {
+    "case": "retrieved_stream",
+    "live": true,
+    "sources": 5,
+    "max_tokens": 2048,
+    "prompt_chars": 10197,
+    "thinking": false,
+    "status": "ok",
+    "elapsed_seconds": 98.828,
+    "first_token_seconds": 6.547,
+    "output_chars": 5012,
+    "report_sections": 6,
+    "finish_reason": "stop"
+  }
+]

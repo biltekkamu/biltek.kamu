@@ -1,0 +1,119 @@
+﻿.venv/Scripts/python.exe : 
+At line:2 char:22
++ ... ONUTF8='1'; .venv/Scripts/python.exe -u storage/diagnostics/document- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3994.76it/s]
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7106.57it/s]
+Creating model: ('PP-LCNet_x1_0_doc_ori', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-LCNet_x1_0_doc_ori`.
+INFO: Could not find files for the given pattern(s).
+C:\Users\redak\Desktop\github_work\github_work\biltek.kamu\.venv\Lib\site-packages\paddle\utils\cpp_extension\extension
+_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You 
+can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+Creating model: ('UVDoc', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\UVDoc`.
+Creating model: ('PP-LCNet_x1_0_textline_ori', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-LCNet_x1_0_textline_ori`.
+Creating model: ('PP-OCRv6_medium_det', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-OCRv6_medium_det`.
+Creating model: ('PP-OCRv6_medium_rec', None, None)
+Model files already exist. Using cached files. To redownload, please delete the directory manually: 
+`C:\Users\redak\.paddlex\official_models\PP-OCRv6_medium_rec`.
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2456.22it/s]
+START talimat.pdf
+2026-12-13 20:58:47,730 biltek-pipeline [BILTEK KAMU] PIPELINE START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad
+2026-12-13 20:58:47,736 biltek-pipeline pipeline_route request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question budget_seconds=600.0
+2026-12-13 20:58:47,737 biltek-pipeline [STEP] Upload Staging START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 20:58:47,738 biltek-pipeline [STEP] Upload Staging SUCCESS | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=1 reason=none
+2026-12-13 20:58:47,738 evren-runtime pipeline_start pipeline_id=d3067fc7e4ad
+2026-12-13 20:58:47,738 biltek-pipeline pipeline_route request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question budget_seconds=600.0
+2026-12-13 20:58:47,738 biltek-pipeline [STEP] OCR / PDF Text Extraction START | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 20:58:48,022 biltek-pipeline [STEP] OCR / PDF Text Extraction SUCCESS | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question 
+elapsed_ms=283 reason=none
+2026-12-13 20:58:48,022 biltek-pipeline [STEP] Intent Detection START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 20:58:48,023 biltek-pipeline [STEP] Intent Detection SUCCESS | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=1 reason=none
+2026-12-13 20:58:48,023 biltek-pipeline [STEP] Document Passage Preparation START | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 20:58:48,025 biltek-pipeline [STEP] Document Passage Preparation SUCCESS | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=2 
+reason=none
+2026-12-13 20:58:48,025 biltek-pipeline [STEP] Document Retrieval START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 20:58:48,030 biltek-pipeline [STEP] Document Retrieval SUCCESS | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=5 
+reason=none
+2026-12-13 20:58:48,030 biltek-pipeline [STEP] Classification START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 20:58:50,526 biltek-pipeline [STEP] Classification SUCCESS | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=2496 reason=none
+2026-12-13 20:58:50,526 biltek-pipeline [STEP] Evrak Analysis START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 21:01:50,547 evren-runtime structured_llm_call id=b3be1ddc88af pipeline_id=d3067fc7e4ad 
+operation=document_analysis elapsed_ms=180016 budget_seconds=180.0 error_type=TimeoutError 
+request_id=035cffc65c1946c9a1585037c3bb4e9f model=gemma3:4b prompt_chars=7903 max_tokens=2600 temperature=0.0 
+retries=0 input_tokens=unknown output_tokens=unknown finish_reason=unknown upstream_status=unknown
+document_analysis_unavailable error_type=TimeoutError elapsed_seconds=180.03 ocr_chars=7469 prompt_chars=6155
+2026-12-13 21:01:50,550 biltek-pipeline [STEP] Evrak Analysis TIMEOUT | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=180024 reason=document_analysis_unavailable
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] Query Transformation SKIPPED | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=0 
+reason=document_understanding
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] Mevzuat Retrieval SKIPPED | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=0 reason=document_understanding
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] RAG Answer Generation SKIPPED | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=0 
+reason=document_understanding
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] Source Validation SKIPPED | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=0 reason=document_understanding
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] Unit Routing SKIPPED | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=0 reason=insufficient_evidence
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] Semantic Validation SKIPPED | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=0 
+reason=no_legal_report
+2026-12-13 21:01:50,551 biltek-pipeline [STEP] Report Generation START | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question
+2026-12-13 21:01:50,553 biltek-pipeline [STEP] Report Generation FALLBACK | 
+request_id=035cffc65c1946c9a1585037c3bb4e9f pipeline_id=d3067fc7e4ad mode=expert route=document_question elapsed_ms=2 
+reason=verified_partial
+2026-12-13 21:01:50,554 evren-runtime pipeline_end pipeline_id=d3067fc7e4ad elapsed_ms=182813
+2026-12-13 21:01:50,558 biltek-pipeline TIMING SUMMARY | request_id=035cffc65c1946c9a1585037c3bb4e9f 
+pipeline_id=d3067fc7e4ad mode=expert route=document_question status=TIMEOUT http_status=504 total_ms=182827 
+reason=verified_partial error_type=none stages=Upload Staging:SUCCESS:1ms,OCR / PDF Text 
+Extraction:SUCCESS:283ms,Intent Detection:SUCCESS:1ms,Document Passage Preparation:SUCCESS:2ms,Document 
+Retrieval:SUCCESS:5ms,Classification:SUCCESS:2496ms,Evrak Analysis:TIMEOUT:180024ms,Query 
+Transformation:SKIPPED:0ms,Mevzuat Retrieval:SKIPPED:0ms,RAG Answer Generation:SKIPPED:0ms,Source 
+Validation:SKIPPED:0ms,Unit Routing:SKIPPED:0ms,Semantic Validation:SKIPPED:0ms,Report Generation:FALLBACK:2ms
+504 {'intent': 'summary', 'ocr_reuse': 'new', 'analysis_status': 'timeout', 'legal_status': 'not_needed', 'semantic_status': 'not_needed', 'coverage': 'partial', 'outcome': 'partial', 'error_status': 504, 'error_message': 'Belge analizi zaman sınırında tamamlanamadı.'} ## KONU
+ARŞİV ERİŞİM TALİMATI · Kısmi belge değerlendirmesi
+
+## YÖNETİCİ ÖZETİ
+Belgenin anlamsal incelemesi süre sınırında tamamlanamadı.
+
+Belgeye ilişkin okunabilen dayanak sayfa 1, madde 1 bölümünden alındı.
+
+Belgenin tamamı incelenmedi. Tespitler incelemeye seçilen belge bölümlerine dayanır.
+
+## HUKUKİ DAYANAKLAR
+“Madde 1 – Bu talimatın amacı araştırmacıların arşiv kayıtlarına erişimini düzenlemektir. Yalnızca bu talimatın ekindeki envanterde bulunan kayıtlar kapsamdadır.” (Sayfa 1, Madde 1)

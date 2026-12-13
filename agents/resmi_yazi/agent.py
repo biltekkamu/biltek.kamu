@@ -24,7 +24,7 @@ if os.getenv("EVREN_API_KEY") in (None, "", "API_KEY"):
     load_dotenv(ROOT_DIR / ".env", override=True)
 
 DEFAULT_EVREN_API_KEY = os.getenv(
-    "EVREN_API_KEY", "sk-evren-team03-6409be56daaf89d55f82a4a9f12b10f1"
+    "EVREN_API_KEY", ""
 )
 DEFAULT_EVREN_BASE_URL = os.getenv(
     "EVREN_BASE_URL", "https://evren-llmapi.ssyz.org.tr/v1"
@@ -40,6 +40,8 @@ def call_evren_api_direct(
 ) -> str:
     """استدعاء Evren API مباشرة عبر requests دون الحاجة لـ langchain-openai."""
     api_key = os.getenv("EVREN_API_KEY") or DEFAULT_EVREN_API_KEY
+    if not api_key or api_key == "API_KEY":
+        raise RuntimeError("Resmi yazı sağlayıcısının erişim anahtarı yapılandırılmamış.")
     base_url = os.getenv("EVREN_BASE_URL") or DEFAULT_EVREN_BASE_URL
     endpoint = f"{base_url.rstrip('/')}/chat/completions"
     headers = {
@@ -62,8 +64,8 @@ def call_evren_api_direct(
         res_data = response.json()
         msg = res_data["choices"][0]["message"]
         return msg.get("content") or msg.get("reasoning") or ""
-    except Exception as e:
-        raise RuntimeError(f"Evren API direct call failed: {str(e)}")
+    except Exception:
+        raise RuntimeError("Resmi yazı sağlayıcısından yanıt alınamadı.") from None
 
 
 def _coerce_response(raw: Any) -> OfficialWritingLLMResponse:

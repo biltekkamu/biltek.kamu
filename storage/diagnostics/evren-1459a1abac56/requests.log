@@ -1,0 +1,47 @@
+2026-11-22 03:29:30,325 evren-runtime evren_parameters id=7900f6a3873d operation=probe model=qwen3.8-flash-next sources=0 temperature=0.0 thinking=False connect_seconds=10.00 attempt_seconds=90.00 total_seconds=20.00 prompt_tokens=unknown
+2026-11-22 03:29:30,325 evren-runtime evren_correlation id=7900f6a3873d pipeline_id=none operation=probe
+2026-11-22 03:29:30,325 evren-runtime evren_request id=7900f6a3873d operation=probe stream=false messages=1 content_chars=19 payload_bytes=204 max_tokens=16 max_retries=0 budget_seconds=20.00
+2026-11-22 03:29:30,326 evren-runtime evren_attempt_start id=7900f6a3873d operation=probe attempt=1 timeout_seconds=20.000 remaining_seconds=20.000
+2026-11-22 03:29:38,409 evren-runtime evren_attempt id=7900f6a3873d operation=probe attempt=1 elapsed_ms=8078 result=ok
+2026-11-22 03:29:38,409 evren-runtime evren_complete id=7900f6a3873d elapsed_ms=8078 finish_reason=stop input_tokens=19 output_tokens=4
+2026-11-22 03:29:38,409 evren-runtime evren_request_end id=7900f6a3873d elapsed_ms=8078
+2026-11-22 03:29:53,147 rag-service Reranker yükleniyor (device=cpu)...
+2026-11-22 03:29:53,512 rag-service Reranker hazır.
+2026-11-22 03:29:53,513 rag-service Embedding modeli yükleniyor: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (device=cpu)
+2026-11-22 03:29:55,065 rag-service RAG CHROMA PATH = C:\Users\redak\Desktop\github_work\github_work\biltek.kamu\agents\mevzuat_rag\chroma_db
+2026-11-22 03:29:55,065 rag-service RAG COLLECTION = project_laws
+2026-11-22 03:29:55,209 rag-service RAG DOCUMENT COUNT = 23457
+2026-11-22 03:29:57,240 rag-service BM25 index hazır: 23457 döküman
+2026-11-22 03:29:57,266 rag-service BM25 döküman sayısı: 23457
+2026-11-22 03:29:57,281 evren-runtime evren_parameters id=8f29e234b5fa operation=query_transform model=qwen3.8-flash-next sources=None temperature=0.0 thinking=False connect_seconds=10.00 attempt_seconds=90.00 total_seconds=120.00 prompt_tokens=unknown
+2026-11-22 03:29:57,282 evren-runtime evren_correlation id=8f29e234b5fa pipeline_id=none operation=query_transform
+2026-11-22 03:29:57,282 evren-runtime evren_request id=8f29e234b5fa operation=query_transform stream=false messages=1 content_chars=957 payload_bytes=1294 max_tokens=150 max_retries=0 budget_seconds=120.00
+2026-11-22 03:29:57,282 evren-runtime evren_attempt_start id=8f29e234b5fa operation=query_transform attempt=1 timeout_seconds=90.000 remaining_seconds=120.000
+2026-11-22 03:29:58,772 evren-runtime evren_attempt id=8f29e234b5fa operation=query_transform attempt=1 elapsed_ms=1484 result=ok
+2026-11-22 03:29:58,772 evren-runtime evren_complete id=8f29e234b5fa elapsed_ms=1484 finish_reason=stop input_tokens=341 output_tokens=23
+2026-11-22 03:29:58,772 evren-runtime evren_request_end id=8f29e234b5fa elapsed_ms=1484
+2026-11-22 03:29:58,775 rag-service Query Transformation | input_chars=28 output_chars=59
+2026-11-22 03:29:58,775 rag-service Query Transformation: 1.50s
+2026-11-22 03:29:58,775 rag-service Search query | chars=88
+2026-11-22 03:29:58,824 rag-service Semantic Search: 0.05s
+2026-11-22 03:30:01,083 rag-service Reranker: 2.15s
+2026-11-22 03:30:01,084 rag-service TOTAL RETRIEVAL: 3.81s
+2026-11-22 03:30:01,084 rag-service TOP 1 | Kanun=5237 | Madde=145 | RRF=0.531 | Rerank=3.828 | Final=5.069
+2026-11-22 03:30:01,084 rag-service TOP 2 | Kanun=1993 | Madde=49 | RRF=0.596 | Rerank=2.764 | Final=4.548
+2026-11-22 03:30:01,084 rag-service TOP 3 | Kanun=7073 | Madde=38 | RRF=0.587 | Rerank=2.838 | Final=4.163
+2026-11-22 03:30:01,084 rag-service TOP 4 | Kanun=2911 | Madde=31 | RRF=0.546 | Rerank=2.073 | Final=3.781
+2026-11-22 03:30:01,084 rag-service TOP 5 | Kanun=2911 | Madde=31 | RRF=0.538 | Rerank=2.073 | Final=3.769
+2026-11-22 03:30:01,087 evren-runtime evren_parameters id=e625d8d86188 operation=probe model=qwen3.8-flash-next sources=0 temperature=0.0 thinking=False connect_seconds=10.00 attempt_seconds=90.00 total_seconds=120.00 prompt_tokens=unknown
+2026-11-22 03:30:01,088 evren-runtime evren_correlation id=e625d8d86188 pipeline_id=none operation=probe
+2026-11-22 03:30:01,088 evren-runtime evren_request id=e625d8d86188 operation=probe stream=false messages=2 content_chars=5131 payload_bytes=5878 max_tokens=2048 max_retries=0 budget_seconds=120.00
+2026-11-22 03:30:01,088 evren-runtime evren_attempt_start id=e625d8d86188 operation=probe attempt=1 timeout_seconds=90.000 remaining_seconds=120.000
+2026-11-22 03:30:49,590 evren-runtime evren_attempt id=e625d8d86188 operation=probe attempt=1 elapsed_ms=48500 result=ok
+2026-11-22 03:30:49,590 evren-runtime evren_complete id=e625d8d86188 elapsed_ms=48500 finish_reason=stop input_tokens=1646 output_tokens=811
+2026-11-22 03:30:49,590 evren-runtime evren_request_end id=e625d8d86188 elapsed_ms=48500
+2026-11-22 03:30:49,598 evren-runtime evren_parameters id=e2461de399ef operation=rag_answer model=qwen3.8-flash-next sources=5 temperature=0.0 thinking=False connect_seconds=10.00 attempt_seconds=120.00 total_seconds=120.00 prompt_tokens=unknown
+2026-11-22 03:30:49,598 evren-runtime evren_correlation id=e2461de399ef pipeline_id=none operation=rag_answer
+2026-11-22 03:30:49,598 evren-runtime evren_request id=e2461de399ef operation=rag_answer stream=false messages=2 content_chars=10197 payload_bytes=11500 max_tokens=2048 max_retries=0 budget_seconds=120.00
+2026-11-22 03:30:49,598 evren-runtime evren_attempt_start id=e2461de399ef operation=rag_answer attempt=1 timeout_seconds=120.000 remaining_seconds=120.000
+2026-11-22 03:32:41,049 evren-runtime evren_attempt id=e2461de399ef operation=rag_answer attempt=1 elapsed_ms=111453 result=ok
+2026-11-22 03:32:41,050 evren-runtime evren_complete id=e2461de399ef elapsed_ms=111453 finish_reason=stop input_tokens=3647 output_tokens=1685
+2026-11-22 03:32:41,050 evren-runtime evren_request_end id=e2461de399ef elapsed_ms=111453

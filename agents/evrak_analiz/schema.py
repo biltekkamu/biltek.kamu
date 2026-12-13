@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, SerializeAsAny
 from typing import List, Dict, Any, Optional, Literal
 
 # ----------------------------------------------------
@@ -19,6 +19,33 @@ class EvrakAnalysisResult(BaseModel):
     important_points: List[str] = Field(default_factory=list, description="النقاط الهامة والشروط المذكورة")
     missing_information: List[str] = Field(default_factory=list, description="المعلومات أو المرفقات الناقصة المطلوبة في هذا النوع من المعاملات")
     analysis_confidence: float = Field(ge=0.0, le=1.0, description="نسبة ثقة التحليل الدلالي العام")
+
+class SupportingSource(BaseModel):
+    source_id: str
+    evidence_quote: str
+
+
+class DocumentFinding(BaseModel):
+    supporting_sources: List[SupportingSource] = Field(default_factory=list)
+    inferred: bool = False
+    section: Literal["answer", "basis", "analysis", "risk", "conclusion"]
+    text: str = Field(description="Belgeyi anlamlandıran tek bir bağımsız Türkçe paragraf")
+    source_id: str = Field(description="Paragrafı destekleyen belge pasajının kimliği, örneğin P2")
+    evidence_quote: str = Field(description="Pasajdan aynen alınan, iddiayı destekleyen kısa ifade")
+
+class ExpertDocumentDraft(BaseModel):
+    """Request all findings explicitly, without duplicate entity lists or short-summary rules."""
+    document_findings: List[DocumentFinding]
+    topic: str
+    purpose: str
+    intent: str
+    summary: str
+    analysis_confidence: float = Field(ge=0.0, le=1.0)
+
+
+class ExpertEvrakAnalysisResult(EvrakAnalysisResult):
+    document_findings: List[DocumentFinding] = Field(default_factory=list)
+    analysis_status: Literal["completed", "timeout", "unavailable", "context_limit", "output_limit"] = "completed"
 
 # ----------------------------------------------------
 # 2. المخطط الشامل للبيانات وفق الـ Output المطلوب
@@ -68,7 +95,7 @@ class MasterDocumentPipelineOutput(BaseModel):
     success: bool = True
     document_info: DocumentInfo
     ocr: OCRBlock
-    evrak_analysis: EvrakAnalysisResult
+    evrak_analysis: SerializeAsAny[EvrakAnalysisResult]
     rag: Optional[RAGResult] = None
     routing: Optional[RoutingResult] = None
     official_writing: Optional[OfficialWritingResult] = None

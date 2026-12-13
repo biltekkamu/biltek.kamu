@@ -1,10 +1,10 @@
 import asyncio
 import json
+import logging
 import os
+import re
 import torch
-import shutil
 import tempfile
-import traceback
 from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BASE_DIR / "frontend"
+logger = logging.getLogger("biltek-api")
 
 load_dotenv(BASE_DIR / ".env")
 if os.getenv("EVREN_API_KEY") in (None, "", "API_KEY"):
@@ -53,10 +54,24 @@ from orkestrasyon.orchestrator import (
     subscribe_events,
     unsubscribe_events,
 )
+from orkestrasyon.document_reuse import DocumentQuestionError
+from orkestrasyon.pipeline_telemetry import (
+    PipelineCancelled,
+    PipelineTelemetryMiddleware,
+    cancel_active_request,
+    check_cancellation,
+    finish_processing,
+    configure_pipeline,
+    configure_terminal_logging,
+    current_pipeline_trace,
+    mark_pipeline_failed,
+    pipeline_step,
+)
 
 from agents.resmi_yazi.agent import (
     ResmiYaziAgent,
 )
+from agents.mevzuat_rag.evren_runtime import EvrenServiceError, pipeline_context
 
 
 # =====================================================
@@ -67,6 +82,8 @@ app = FastAPI(
     title="BILTEK KAMU API",
     version="1.0.0",
 )
+configure_terminal_logging()
+app.add_middleware(PipelineTelemetryMiddleware, on_event=emit_event)
 
 app.add_middleware(
     CORSMiddleware,
@@ -74,6 +91,7 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
 
 # =====================================================
@@ -410,6 +428,14 @@ def get_dashboard():
 # MAIN PROCESS
 # =====================================================
 
+@app.post("/process/{client_request_id}/cancel", status_code=202)
+async def cancel_process(client_request_id: str, request: Request):
+    secret = request.headers.get("x-cancellation-token", "").encode("latin-1")
+    if not cancel_active_request(client_request_id, secret, emit_event):
+        raise HTTPException(404)
+    return {"status": "cancellation_requested"}
+
+
 @app.post("/process")
 def process_document(
 
@@ -428,12 +454,24 @@ def process_document(
     mode: str = Form(
         default="citizen"
     ),
+    document_scope: Optional[str] = Form(default=None),
+    document_token: Optional[str] = Form(default=None),
+    client_request_id: Optional[str] = Form(default=None),
 ):
 
     temp_path = None
+    pipeline_id = "none"
+    route = "document_question" if question and question.strip() else "document"
+    if not ((file and file.filename) or (mode == "expert" and document_token)):
+        route = "question" if question and question.strip() else "invalid"
+    configure_pipeline(mode=mode, route=route)
+    trace = current_pipeline_trace()
+    if trace and not trace.client_request_id and client_request_id and re.fullmatch(r"[0-9a-f]{32}", client_request_id):
+        trace.client_request_id = client_request_id
 
 
     try:
+        check_cancellation()
 
         # ---------------------------------------------
         # TEMP FILE
@@ -453,26 +491,25 @@ def process_document(
                 delete=False,
                 suffix=suffix,
             ) as temp_file:
-
-                shutil.copyfileobj(
-                    file.file,
-                    temp_file,
-                )
-
-                temp_path = (
-                    temp_file.name
-                )
-
+                temp_path = temp_file.name
+                with pipeline_step("Upload Staging"):
+                    while data := file.file.read(1024 * 1024):
+                        check_cancellation()
+                        temp_file.write(data)
 
         # ---------------------------------------------
         # ORCHESTRATOR
         # ---------------------------------------------
 
-        result = process_input(
-            file=temp_path,
-            text=question,
-            mode=mode,
-        )
+        with pipeline_context() as pipeline_id:
+            result = process_input(
+                file=temp_path,
+                text=question,
+                mode=mode,
+                document_scope=document_scope,
+                document_token=document_token,
+                document_name=file.filename if file else None,
+            )
 
 
         clean_result = (
@@ -480,6 +517,29 @@ def process_document(
                 result
             )
         )
+        review = clean_result.get("document_review") or clean_result.get("report_review") or {}
+        http_status = 200
+        headers = None
+        if review:
+            trace = current_pipeline_trace()
+            clean_result["request_id"] = trace.request_id if trace else pipeline_id
+            headers = {"Cache-Control": "no-store"}
+            if review.get("outcome") == "partial" and review.get("error_status") in {429, 502, 503, 504}:
+                http_status = review["error_status"]
+                clean_result["detail"] = review["error_message"]
+                if review.get("retry_after") is not None:
+                    headers["Retry-After"] = str(review["retry_after"])
+        rag = clean_result.get("rag") or {}
+        rag = rag if isinstance(rag, dict) else {}
+        route = clean_result.get("route")
+        route = route if route in {"question", "document", "document_question", "invalid"} else "unknown"
+        finish_processing()
+        if review.get("outcome") != "partial" and (
+            clean_result.get("success") is False or clean_result.get("status") == "error"
+        ):
+            mark_pipeline_failed(reason="workflow_error")
+        logger.info("process_complete pipeline_id=%s route=%s answer_present=%s sources=%d",
+                    pipeline_id, route, bool(rag.get("answer")), len(rag.get("sources") or []))
         record_dashboard_event(
 
     result=clean_result,
@@ -497,18 +557,41 @@ def process_document(
 
 
         return JSONResponse(
-            content=clean_result
+            content=clean_result,
+            status_code=http_status,
+            headers=headers,
         )
 
-    except HTTPException:
-        raise
+    except PipelineCancelled:
+        return JSONResponse(content={"status": "cancelled"}, status_code=499)
 
     except Exception as error:
-        traceback.print_exc()
+        try:
+            finish_processing()
+        except PipelineCancelled:
+            return JSONResponse(content={"status": "cancelled"}, status_code=499)
+
+        if isinstance(error, EvrenServiceError):
+            mark_pipeline_failed(reason=error.code)
+            logger.warning("process_failed pipeline_id=%s code=%s", pipeline_id, error.code)
+            message = f"İşlem hata nedeniyle sonlandırıldı: {error.public_message}"
+            emit_event("mevzuat_rag", "error", message)
+            emit_event("orchestrator", "error", message)
+            headers = {"Retry-After": str(error.retry_after)} if error.retry_after is not None else None
+            raise HTTPException(error.status_code, detail=error.public_message, headers=headers) from None
+        if isinstance(error, HTTPException):
+            raise
+        if isinstance(error, DocumentQuestionError):
+            mark_pipeline_failed(reason="document_question")
+            emit_event("orchestrator", "error", error.detail)
+            raise HTTPException(error.status_code, detail=error.detail) from None
+
+        mark_pipeline_failed(reason="internal_error")
+        logger.error("process_failed pipeline_id=%s error_type=%s", pipeline_id, type(error).__name__)
         raise HTTPException(
             status_code=500,
-            detail=f"İşlem sırasında sunucu hatası oluştu: {str(error)}",
-        )
+            detail="İşlem sırasında sunucu hatası oluştu. Lütfen yeniden deneyin.",
+        ) from None
 
     finally:
 
@@ -517,14 +600,10 @@ def process_document(
         # ---------------------------------------------
 
         if temp_path:
-
-            path = Path(
-                temp_path
-            )
-
-            if path.exists():
-
-                path.unlink()
+            try:
+                Path(temp_path).unlink(missing_ok=True)
+            except OSError as error:
+                logger.warning("upload_cleanup_failed pipeline_id=%s error_type=%s", pipeline_id, type(error).__name__)
 
 
 # =====================================================

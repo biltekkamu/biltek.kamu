@@ -1,0 +1,69 @@
+[
+  {
+    "case": "before_2048",
+    "live": true,
+    "sources": 5,
+    "source_fingerprint": "907bc9224e0f42d3a7241ba4b7dc8319e4ab9d4adea901cfb83d5bc441ab0af6",
+    "max_tokens": 2048,
+    "retrieval_seconds": 8.172,
+    "prompt_chars": 10592,
+    "http_status": 504,
+    "elapsed_seconds": 120.016
+  },
+  {
+    "case": "concise_2048",
+    "live": true,
+    "sources": 5,
+    "source_fingerprint": "907bc9224e0f42d3a7241ba4b7dc8319e4ab9d4adea901cfb83d5bc441ab0af6",
+    "max_tokens": 2048,
+    "retrieval_seconds": 8.172,
+    "prompt_chars": 9978,
+    "upstream_http": 200,
+    "finish_reason": "stop",
+    "input_tokens": 3771,
+    "output_tokens": 944,
+    "http_status": 200,
+    "elapsed_seconds": 66.813,
+    "sections_complete": true,
+    "section_count": 6,
+    "word_count": 338,
+    "cited_articles": 3,
+    "unsupported_articles": [
+      "madde 28",
+      "madde 491",
+      "madde 493"
+    ],
+    "unsupported_law_numbers": [
+      "5237",
+      "647",
+      "7201"
+    ],
+    "ai_notice_count": 1
+  },
+  {
+    "case": "concise_1536",
+    "live": true,
+    "sources": 5,
+    "source_fingerprint": "907bc9224e0f42d3a7241ba4b7dc8319e4ab9d4adea901cfb83d5bc441ab0af6",
+    "max_tokens": 1536,
+    "retrieval_seconds": 8.172,
+    "prompt_chars": 9978,
+    "upstream_http": 200,
+    "finish_reason": "stop",
+    "input_tokens": 3771,
+    "output_tokens": 945,
+    "http_status": 200,
+    "elapsed_seconds": 69.797,
+    "sections_complete": true,
+    "section_count": 6,
+    "word_count": 362,
+    "cited_articles": 4,
+    "unsupported_articles": [
+      "madde 141"
+    ],
+    "unsupported_law_numbers": [
+      "647"
+    ],
+    "ai_notice_count": 1
+  }
+]

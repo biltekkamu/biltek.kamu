@@ -7,7 +7,28 @@ export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
   return {
     base: './',
-    plugins: [react(), tailwindcss()],
+    plugins: [
+      {
+        name: 'source-html-entry',
+        configureServer(server) {
+          // Keep the deployed index.html intact while development runs current source.
+          server.middlewares.use((request, _response, next) => {
+            const url = new URL(request.url || '/', 'http://localhost');
+            if (url.pathname === '/' || url.pathname === '/index.html') {
+              request.url = `/index.template.html${url.search}`;
+            }
+            next();
+          });
+        },
+      },
+      react(),
+      tailwindcss(),
+    ],
+    build: {
+      rollupOptions: {
+        input: path.resolve(__dirname, 'index.template.html'),
+      },
+    },
     define: {
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },

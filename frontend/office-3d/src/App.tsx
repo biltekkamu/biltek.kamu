@@ -21,6 +21,8 @@ const App: React.FC = () => {
   const canvasRef = useRef<HTMLDivElement>(null);
   const managerRef = useRef<SceneManager | null>(null);
   const [sceneManager, setSceneManager] = useState<SceneManager | null>(null);
+  const [sceneStatus, setSceneStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [sceneError, setSceneError] = useState('');
   const { isLogOpen, isKanbanOpen, setIsResizing, viewMode, setViewMode } = useCoreStore();
 
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -56,10 +58,24 @@ const App: React.FC = () => {
   }, [resize, stopResizing]);
 
   useEffect(() => {
+    let mounted = true;
+    const handleSceneError = (error: unknown) => {
+      if (!mounted) return;
+      console.error('Could not start the 3D office:', error);
+      setSceneError(error instanceof Error ? error.message : String(error));
+      setSceneStatus('error');
+    };
     if (canvasRef.current && !managerRef.current) {
-      const manager = new SceneManager(canvasRef.current);
-      managerRef.current = manager;
-      setSceneManager(manager);
+      try {
+        const manager = new SceneManager(canvasRef.current, handleSceneError);
+        managerRef.current = manager;
+        setSceneManager(manager);
+        manager.ready.then(() => {
+          if (mounted) setSceneStatus('ready');
+        }, () => { /* SceneManager reports initialization failures through handleSceneError. */ });
+      } catch (error) {
+        handleSceneError(error);
+      }
     }
 
     const handleWindowMessage = (e: MessageEvent) => {
@@ -74,6 +90,7 @@ const App: React.FC = () => {
     window.addEventListener('message', handleWindowMessage);
 
     return () => {
+      mounted = false;
       window.removeEventListener('message', handleWindowMessage);
       if (managerRef.current) {
         managerRef.current.dispose();
@@ -101,7 +118,7 @@ const App: React.FC = () => {
               className="flex-1 flex flex-col min-w-0 min-h-0"
               style={{ visibility: viewMode === 'design' ? 'hidden' : 'visible' }}
             >
-              <SimulationView canvasRef={canvasRef} isFullscreen={isFullscreen} setIsFullscreen={setIsFullscreen} />
+              <SimulationView canvasRef={canvasRef} isFullscreen={isFullscreen} setIsFullscreen={setIsFullscreen} sceneStatus={sceneStatus} sceneError={sceneError} />
 
               {/* Resize Bar */}
               {isKanbanOpen && !isFullscreen && (

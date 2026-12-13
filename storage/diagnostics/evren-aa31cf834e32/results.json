@@ -1,0 +1,44 @@
+[
+  {
+    "case": "transport",
+    "live": true,
+    "sources": 0,
+    "max_tokens": 16,
+    "prompt_chars": 19,
+    "thinking": false,
+    "status": "unavailable",
+    "http_status": 503,
+    "elapsed_seconds": 3.422,
+    "network_phases": {}
+  },
+  {
+    "case": "retrieval_pipeline",
+    "live": true,
+    "elapsed_seconds": 7.172,
+    "sources": 5
+  },
+  {
+    "case": "no_sources",
+    "live": true,
+    "sources": 0,
+    "max_tokens": 2048,
+    "prompt_chars": 5131,
+    "thinking": false,
+    "status": "unavailable",
+    "http_status": 503,
+    "elapsed_seconds": 2.031,
+    "network_phases": {}
+  },
+  {
+    "case": "retrieved",
+    "live": true,
+    "sources": 5,
+    "max_tokens": 2048,
+    "prompt_chars": 8954,
+    "thinking": false,
+    "status": "unavailable",
+    "http_status": 503,
+    "elapsed_seconds": 2.031,
+    "network_phases": {}
+  }
+]

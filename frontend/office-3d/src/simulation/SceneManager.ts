@@ -26,6 +26,7 @@ import { BUBBLE_Y_OFFSET } from './constants';
  * 3. Smart POI assignment ensures NPCs find desks even with diverse GLB names.
  */
 export class SceneManager {
+  private telemetryPipelines = new Map<number, string>();
   private engine: Engine;
   private stage: Stage;
   private characterManager: CharacterManager;
@@ -45,7 +46,7 @@ export class SceneManager {
   private container: HTMLElement;
   private resizeObserver: ResizeObserver;
 
-  constructor(container: HTMLElement) {
+  constructor(container: HTMLElement, private onError: (error: unknown) => void = console.error) {
     this.container = container;
     this.engine = new Engine(container);
     this.stage = new Stage(this.engine.renderer.domElement);
@@ -62,9 +63,14 @@ export class SceneManager {
     this.simulation = new AgentSimulation(activeSet);
     this.setCoreHandler((idx, text) => this.simulation!.handleUserMessage(idx, text));
     
-    this.init();
+    this.ready = this.init();
+    this.ready.catch((error) => {
+      if (!this.isDisposed) this.onError(error);
+    });
     this.startWatchingCoreStore();
   }
+
+  public readonly ready: Promise<void>;
 
   private startWatchingCoreStore() {
     this.unsubs.push(
@@ -102,7 +108,8 @@ export class SceneManager {
     if (this.isDisposed) return;
 
     await this.worldManager.load();
-    await this.characterManager.load();
+    if (this.isDisposed) return;
+    await this.characterManager.load(this.engine.renderer);
     if (this.isDisposed) return;
 
     const state = useUiStore.getState();
@@ -130,7 +137,17 @@ export class SceneManager {
       this.worldManager.getOffice() ?? undefined, (p) => this.navMesh.isPointOnNavMesh(p)
     );
 
-    this.engine.renderer.setAnimationLoop(this.animate.bind(this));
+    this.onResize();
+    this.engine.render(this.stage.scene, this.stage.camera);
+    this.engine.renderer.setAnimationLoop(() => {
+      if (this.isDisposed) return;
+      try {
+        this.animate();
+      } catch (error) {
+        this.engine.renderer.setAnimationLoop(null);
+        this.onError(error);
+      }
+    });
 
     this.unsubs.push(useUiStore.subscribe((s, prev) => {
       if (s.instanceCount !== prev.instanceCount) this.controller?.setInstanceCount(s.instanceCount);
@@ -316,7 +333,7 @@ export class SceneManager {
     else if (onArrival) onArrival();
   }
 
-  public handleTelemetryEvent(event: { agent: string; status: string; task?: string }): void {
+  public handleTelemetryEvent(event: { agent: string; status: string; task?: string; pipeline_id?: string }): void {
     if (!event || !event.agent) return;
     const agentIndex = AGENT_ID_TO_INDEX[event.agent];
     if (!agentIndex) return;
@@ -340,7 +357,26 @@ export class SceneManager {
       t => t.assignedAgentId === agentIndex && t.status !== 'done'
     );
 
+    if ((status === 'cancellation_requested' || status === 'cancelled') && event.pipeline_id) {
+      for (const [index, pipeline] of this.telemetryPipelines) {
+        if (pipeline !== event.pipeline_id) continue;
+        this.telemetryPipelines.delete(index);
+        const task = core.tasks.find(item => item.assignedAgentId === index && item.status !== 'done');
+        if (task) core.removeTask(task.id);
+        useUiStore.getState().setLiveTelemetry(index, { status, task: taskText, updatedAt: Date.now() });
+        useUiStore.getState().setAgentStatus(index, 'idle');
+        this.setNpcTalking(index, false);
+        this.setNpcWorking(index, false);
+        this.moveNpcToSpawn(index);
+      }
+      if (!this.telemetryPipelines.size && !useCoreStore.getState().tasks.some(item => item.status !== 'done')) {
+        core.setPhase('idle');
+      }
+      return;
+    }
+
     if (status === 'working' || status === 'delegating') {
+      if (event.pipeline_id) this.telemetryPipelines.set(agentIndex, event.pipeline_id);
       if (core.phase !== 'working') {
         core.setPhase('working');
       }
@@ -372,6 +408,9 @@ export class SceneManager {
         this.setNpcTalking(agentIndex, true);
       }
     } else if (status === 'done') {
+      const pipeline = this.telemetryPipelines.get(agentIndex);
+      if (pipeline && event.pipeline_id && pipeline !== event.pipeline_id) return;
+      this.telemetryPipelines.delete(agentIndex);
       if (existingTask) {
         core.setTaskOutput(existingTask.id, taskText);
         core.updateTaskStatus(existingTask.id, 'done');
@@ -459,5 +498,5 @@ export class SceneManager {
     this.stage.setChatMode(false, false);
   }
 
-  public dispose() { this.isDisposed = true; this.resizeObserver.disconnect(); this.unsubs.forEach(u => u()); this.driverManager?.dispose(); this.engine.dispose(); }
+  public dispose() { this.isDisposed = true; this.resizeObserver.disconnect(); this.unsubs.forEach(u => u()); this.driverManager?.dispose(); this.simulation?.dispose(); this.stage.controls.dispose(); this.characterManager.dispose(); this.engine.dispose(); }
 }

@@ -24,7 +24,12 @@ class EvrakAnalysisService:
         self,
         document_info_dict: Dict[str, Any],
         ocr_dict: Dict[str, Any],
-        classification_result: Optional[Dict[str, Any]] = None
+        classification_result: Optional[Dict[str, Any]] = None,
+        *,
+        question: str | None = None,
+        evidence: str | None = None,
+        timeout_seconds: float | None = None,
+        expert_report: bool = False,
     ) -> MasterDocumentPipelineOutput:
         """
         تنفيذ مسار التحليل الدلالي بالكامل وإنتاج كائن JSON النهائي الموحد
@@ -32,7 +37,11 @@ class EvrakAnalysisService:
         # 1. تشغيل الوكيل واستخراج المعنى والكيانات
         analysis_result: EvrakAnalysisResult = self.agent.analyze(
             ocr_data=ocr_dict,
-            classification_result=classification_result
+            classification_result=classification_result,
+            question=question,
+            evidence=evidence,
+            timeout_seconds=timeout_seconds,
+            expert_report=expert_report,
         )
 
         # 2. التحقق من صحة وموثوقية التحليل

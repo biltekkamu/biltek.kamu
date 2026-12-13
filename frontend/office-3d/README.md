@@ -34,7 +34,22 @@ npm install
 npm run dev
 ```
 
-3. **Open the app:** Navigate to the local URL shown in your terminal (usually `http://localhost:3000/the-delegation`).
+3. **Open the app:** Navigate to `http://localhost:3000/`.
+
+Development serves `index.template.html` and the current `src` files. The root
+`index.html` is the built version embedded by the BILTEK frontend.
+
+After changing the source, update the embedded app with:
+
+```bash
+npm run build
+```
+
+This builds from `index.template.html`, produces `dist/index.html`, and copies the
+built assets and HTML into this directory. Older hashed bundles remain available
+for existing browser tabs. FastAPI and `python -m http.server 5500` run from the
+parent `frontend` directory both serve the updated app at `/office-3d/index.html`.
+Use `npm run preview` to inspect the `dist` build separately.
 
 ## Features
 

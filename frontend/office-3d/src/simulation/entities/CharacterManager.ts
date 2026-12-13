@@ -1,6 +1,7 @@
 
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import {
   atan,
   attribute, cos, float, Fn, If, instanceIndex, mat3,
@@ -15,6 +16,18 @@ import { AgentStateBuffer } from '../behavior/AgentStateBuffer';
 import { ExpressionBuffer } from '../behavior/ExpressionBuffer';
 import { DRACO_LIB_PATH } from '../constants';
 import { PoiManager } from '../world/PoiManager';
+
+interface CpuCharacter {
+  root: THREE.Group;
+  model: THREE.Object3D;
+  mixer: THREE.AnimationMixer;
+  actions: THREE.AnimationAction[];
+  animationIndex: number;
+  animationStart: number;
+  loop: boolean;
+  materials: THREE.MeshStandardNodeMaterial[];
+  expressionMaps: { texture: THREE.Texture; offset: number }[];
+}
 
 export class CharacterManager {
   private instanceCount = getAllAgents(getActiveAgentSet()).length + 1;
@@ -47,6 +60,11 @@ export class CharacterManager {
   // Assets & Objects
   private instancedMeshes: THREE.Mesh[] = [];
   private meshData: { name: string; geometry: THREE.BufferGeometry; material: THREE.MeshStandardMaterial }[] = [];
+  private useCpuRendering = false;
+  private characterModel: THREE.Object3D | null = null;
+  private animationClips: THREE.AnimationClip[] = [];
+  private cpuCharacters: CpuCharacter[] = [];
+  private isDisposed = false;
 
   // Animation Data
   private animationsMeta: { [key: string]: { offset: number; numFrames: number; duration: number; index: number } } = {};
@@ -66,7 +84,10 @@ export class CharacterManager {
     this.poiManager = poiManager;
   }
 
-  public async load() {
+  public async load(renderer?: THREE.WebGPURenderer) {
+    // WebGL2 has no indexed storage buffers for the custom GPU skinning shader.
+    // Use normal skinned meshes and CPU movement on that backend instead.
+    this.useCpuRendering = (renderer as any)?.backend?.isWebGLBackend === true;
     const loader = new GLTFLoader();
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath(DRACO_LIB_PATH);
@@ -74,6 +95,11 @@ export class CharacterManager {
     try {
       const gltf = await loader.loadAsync(`${import.meta.env.BASE_URL}models/character.glb`);
       const model = gltf.scene;
+      this.characterModel = model;
+      if (this.isDisposed) {
+        this.dispose();
+        return;
+      }
 
       const skinnedMeshes: THREE.SkinnedMesh[] = [];
       const allMeshes: THREE.Mesh[] = [];
@@ -87,8 +113,7 @@ export class CharacterManager {
       });
 
       if (allMeshes.length === 0) {
-        console.warn("CharacterManager: No meshes found.");
-        return;
+        throw new Error('Character model contains no meshes.');
       }
 
       this.meshData = allMeshes.map(m => ({
@@ -118,6 +143,18 @@ export class CharacterManager {
           else clip = animations.find(a => a.name === AnimationName.IDLE) || animations[0];
         }
 
+        if (!clip) throw new Error('Character model contains no animations.');
+        this.animationClips[i] = clip;
+        if (this.useCpuRendering) {
+          this.animationsMeta[name] = {
+            offset: 0,
+            numFrames: Math.ceil(clip.duration * 60),
+            duration: clip.duration,
+            index: i,
+          };
+          return;
+        }
+
         const baked = this.bakeAnimation(firstSkinnedMesh, clip!, model);
         bakedDataList.push(baked.data);
 
@@ -144,13 +181,18 @@ export class CharacterManager {
         seek += data.length;
       }
 
-      this.bakedAnimationsBuffer = new THREE.StorageBufferAttribute(combinedData, 16);
-      this.metaBuffer = new THREE.StorageBufferAttribute(metaArray, 4);
+      if (!this.useCpuRendering) {
+        this.bakedAnimationsBuffer = new THREE.StorageBufferAttribute(combinedData, 16);
+        this.metaBuffer = new THREE.StorageBufferAttribute(metaArray, 4);
+      }
 
       this.initInstances();
       this.isLoaded = true;
     } catch (err) {
       console.error("Failed to load character:", err);
+      throw err;
+    } finally {
+      dracoLoader.dispose();
     }
   }
 
@@ -170,6 +212,7 @@ export class CharacterManager {
    */
   public async syncFromGPU(renderer: any): Promise<Float32Array | null> {
     if (!this.posAttribute) return null;
+    if (this.useCpuRendering) return this.debugPosArray;
     try {
       const buffer = await renderer.getArrayBufferAsync(this.posAttribute);
       this.debugPosArray = new Float32Array(buffer);
@@ -188,6 +231,10 @@ export class CharacterManager {
     if (this.expressionBuffer) {
       this.expressionBuffer.update(delta);
     }
+    if (this.useCpuRendering) {
+      this.updateCpuCharacters(delta);
+      return;
+    }
     if (this.computeNode) {
       renderer.compute(this.computeNode);
     }
@@ -196,7 +243,22 @@ export class CharacterManager {
   private cleanupInstances() {
     for (const mesh of this.instancedMeshes) {
       this.scene.remove(mesh);
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
     }
+    for (const character of this.cpuCharacters) {
+      this.scene.remove(character.root);
+      character.mixer.stopAllAction();
+      character.mixer.uncacheRoot(character.model);
+      character.materials.forEach(material => material.dispose());
+      character.expressionMaps.forEach(({ texture }) => texture.dispose());
+      const skeletons = new Set<THREE.Skeleton>();
+      character.model.traverse(child => {
+        if ((child as THREE.SkinnedMesh).isSkinnedMesh) skeletons.add((child as THREE.SkinnedMesh).skeleton);
+      });
+      skeletons.forEach(skeleton => skeleton.dispose());
+    }
+    this.cpuCharacters = [];
     this.instancedMeshes = [];
     this.computeNode = null;
     this.expressionBuffer = null;
@@ -264,7 +326,7 @@ export class CharacterManager {
     }
 
 
-    this.debugPosArray = new Float32Array(posArray);
+    this.debugPosArray = this.useCpuRendering ? posArray : new Float32Array(posArray);
 
     this.posAttribute = new THREE.StorageInstancedBufferAttribute(posArray, 4);
     this.velAttribute = new THREE.StorageInstancedBufferAttribute(velArray, 4);
@@ -294,8 +356,140 @@ export class CharacterManager {
 
     this.expressionBuffer = new ExpressionBuffer(this.instanceCount);
 
-    this.initComputeNode();
-    this.createInstancedMesh();
+    if (this.useCpuRendering) {
+      this.createCpuCharacters();
+      this.updateCpuCharacters(0);
+    } else {
+      this.initComputeNode();
+      this.createInstancedMesh();
+    }
+  }
+
+  private createCpuCharacters() {
+    if (!this.characterModel) return;
+
+    for (let index = 0; index < this.instanceCount; index++) {
+      const model = cloneSkeleton(this.characterModel);
+      const root = new THREE.Group();
+      root.add(model);
+      const mixer = new THREE.AnimationMixer(model);
+      const character: CpuCharacter = {
+        root, model, mixer,
+        actions: this.animationClips.map(clip => mixer.clipAction(clip)),
+        animationIndex: -1, animationStart: NaN, loop: true,
+        materials: [], expressionMaps: [],
+      };
+      const color = new THREE.Color().fromArray(this.colorAttribute!.array, index * 3);
+      const accessoryType = this.accessoryAttribute!.array[index];
+      const accessories: THREE.Object3D[] = [];
+
+      model.traverse(child => {
+        if (!(child as THREE.Mesh).isMesh) return;
+        const mesh = child as THREE.Mesh;
+        const name = mesh.name.toLowerCase();
+        const isEyes = name.includes('eyes');
+        const isMouth = name.includes('mouth');
+        const isAccessory = name.includes('headphones') || name.includes('cap');
+        const source = mesh.material as THREE.MeshStandardMaterial;
+        const material = new THREE.MeshStandardNodeMaterial({
+          color: name.includes('body') || isAccessory ? color : 0xffffff,
+          map: source.map,
+          roughness: 1,
+          metalness: 0.25,
+          transparent: true,
+          depthWrite: !isEyes && !isMouth,
+        });
+        if (isEyes || isMouth) {
+          material.polygonOffset = true;
+          material.polygonOffsetFactor = -1;
+          material.polygonOffsetUnits = -1;
+          if (source.map) {
+            material.map = source.map.clone();
+            character.expressionMaps.push({ texture: material.map, offset: isEyes ? 0 : 2 });
+          }
+        }
+        mesh.material = material;
+        character.materials.push(material);
+        mesh.frustumCulled = false;
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.renderOrder = isEyes || isMouth ? 1 : 0;
+        if (isAccessory) {
+          mesh.visible = name.includes('headphones') ? accessoryType === 1 : accessoryType === 2;
+          if (!(mesh as THREE.SkinnedMesh).isSkinnedMesh) accessories.push(mesh);
+        }
+      });
+
+      // The accessories in this GLB are static meshes authored in the bind pose.
+      // Attaching them preserves that pose while following the animated head.
+      model.updateMatrixWorld(true);
+      const head = model.getObjectByName('head');
+      if (head) accessories.forEach(accessory => head.attach(accessory));
+      this.scene.add(root);
+      this.cpuCharacters.push(character);
+    }
+  }
+
+  private updateCpuCharacters(delta: number) {
+    if (!this.posAttribute || !this.velAttribute || !this.agentStateBuffer) return;
+    const positions = this.posAttribute.array as Float32Array;
+    const velocities = this.velAttribute.array as Float32Array;
+    const states = this.agentStateBuffer.array;
+    // Match the original 0.045 units/frame at 60 Hz, independently of frame rate.
+    const step = this.uSpeed.value * 3 * Math.min(delta, 0.1) * 60;
+
+    this.cpuCharacters.forEach((character, index) => {
+      const p = index * 4;
+      const s = index * 8;
+      velocities[p] = velocities[p + 1] = velocities[p + 2] = 0;
+      if (states[s + 3] === AgentBehavior.GOTO) {
+        const dx = states[s] - positions[p];
+        const dz = states[s + 2] - positions[p + 2];
+        const distance = Math.hypot(dx, dz);
+        if (distance > 0.2) {
+          const movement = Math.min(step, distance);
+          velocities[p] = dx / distance * movement;
+          velocities[p + 2] = dz / distance * movement;
+          positions[p] += velocities[p];
+          positions[p + 2] += velocities[p + 2];
+          character.root.rotation.y = Math.atan2(dx, dz);
+        } else {
+          positions[p] = states[s];
+          positions[p + 2] = states[s + 2];
+        }
+      } else if (Math.hypot(states[s], states[s + 2]) > 0) {
+        character.root.rotation.y = Math.atan2(states[s], states[s + 2]);
+      }
+      character.root.position.fromArray(positions, p);
+
+      const animationIndex = states[s + 1];
+      const startTime = states[s + 4];
+      const loop = states[s + 5] > 0.5;
+      const action = character.actions[animationIndex];
+      if (action) {
+        if (character.animationIndex !== animationIndex || character.animationStart !== startTime || character.loop !== loop) {
+          character.mixer.stopAllAction();
+          action.reset().setLoop(loop ? THREE.LoopRepeat : THREE.LoopOnce, loop ? Infinity : 1);
+          action.clampWhenFinished = true;
+          action.play();
+          character.animationIndex = animationIndex;
+          character.animationStart = startTime;
+          character.loop = loop;
+        }
+        // Use the same absolute animation clock as the WebGPU path.
+        action.paused = false;
+        action.enabled = true;
+        character.mixer.setTime(Math.max(0, this.currentTime - startTime));
+      }
+      const alpha = states[s + 6];
+      character.materials.forEach(material => { material.opacity = alpha; });
+      if (this.expressionBuffer) {
+        character.expressionMaps.forEach(({ texture, offset }) => {
+          texture.offset.set(this.expressionBuffer!.array[p + offset], this.expressionBuffer!.array[p + offset + 1]);
+        });
+      }
+    });
+    this.debugPosArray = positions;
   }
 
   private initComputeNode() {
@@ -494,7 +688,7 @@ export class CharacterManager {
         const loopMode = animParams.y;
 
         const animTime = this.uTime.sub(startTime).max(0);
-        const t = loopMode.greaterThan(0.5) ? animTime.div(duration).fract() : animTime.div(duration).clamp(0, 1);
+        const t = loopMode.greaterThan(0.5).select(animTime.div(duration).fract(), animTime.div(duration).clamp(0, 1));
 
         const currentFrame = t.mul(numFrames.toFloat()).toUint();
         const safeFrame = currentFrame.min(numFrames.sub(uint(1)));
@@ -658,5 +852,38 @@ export class CharacterManager {
       this.cleanupInstances();
       this.initInstances();
     }
+  }
+
+  public dispose() {
+    this.isDisposed = true;
+    this.cleanupInstances();
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    const textures = new Set<THREE.Texture>();
+    const skeletons = new Set<THREE.Skeleton>();
+    this.characterModel?.traverse(child => {
+      if (!(child as THREE.Mesh).isMesh) return;
+      const mesh = child as THREE.Mesh;
+      geometries.add(mesh.geometry);
+      const meshMaterials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      meshMaterials.forEach(material => {
+        materials.add(material);
+        const map = (material as THREE.MeshStandardMaterial).map;
+        if (map) textures.add(map);
+      });
+      if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) skeletons.add((mesh as THREE.SkinnedMesh).skeleton);
+    });
+    geometries.forEach(geometry => geometry.dispose());
+    materials.forEach(material => material.dispose());
+    textures.forEach(map => map.dispose());
+    skeletons.forEach(skeleton => skeleton.dispose());
+    this.characterModel = null;
+    this.meshData = [];
+    this.animationClips = [];
+    this.posAttribute = this.velAttribute = null;
+    this.agentStateBuffer = null;
+    this.bakedAnimationsBuffer = this.metaBuffer = null;
+    this.debugPosArray = null;
+    this.isLoaded = false;
   }
 }

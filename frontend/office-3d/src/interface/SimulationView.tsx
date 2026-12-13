@@ -14,9 +14,11 @@ interface SimulationViewProps {
   canvasRef: React.RefObject<HTMLDivElement>;
   isFullscreen: boolean;
   setIsFullscreen: (value: boolean) => void;
+  sceneStatus: 'loading' | 'ready' | 'error';
+  sceneError: string;
 }
 
-const SimulationView: React.FC<SimulationViewProps> = ({ canvasRef, isFullscreen, setIsFullscreen }) => {
+const SimulationView: React.FC<SimulationViewProps> = ({ canvasRef, isFullscreen, setIsFullscreen, sceneStatus, sceneError }) => {
   const { selectedNpcIndex, activeAuditTaskId, setActiveAuditTaskId } = useUiStore();
   const activeSet = useActiveTeam();
   const [isFlowModalOpen, setIsFlowModalOpen] = useState(false);
@@ -60,6 +62,17 @@ const SimulationView: React.FC<SimulationViewProps> = ({ canvasRef, isFullscreen
       </div>
 
       <div ref={canvasRef} className="flex-1 min-h-0 relative overflow-hidden bg-black/5">
+        {sceneStatus !== 'ready' && (
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-zinc-50/95 p-6" role={sceneStatus === 'error' ? 'alert' : 'status'}>
+            <div className="max-w-lg text-center text-zinc-700">
+              <p className="font-semibold">{sceneStatus === 'loading' ? '3D ofis ve ajanlar yükleniyor…' : '3D ofis yüklenemedi'}</p>
+              {sceneStatus === 'error' && <>
+                <p className="mt-2 text-sm break-words">{sceneError}</p>
+                <button className="mt-4 rounded-lg bg-zinc-800 px-4 py-2 text-white cursor-pointer" onClick={() => window.location.reload()}>Yeniden dene</button>
+              </>}
+            </div>
+          </div>
+        )}
         <UIOverlay />
         {isFullscreen && selectedNpcIndex !== null && (
           <div className="absolute top-4 right-4 bottom-4 w-96 z-50 pointer-events-none flex flex-col gap-4">
