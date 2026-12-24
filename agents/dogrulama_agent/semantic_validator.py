@@ -1,5 +1,6 @@
 from typing import List, Dict, Any
 from pydantic import BaseModel, Field
+from openai import APITimeoutError
 import json
 import re
 from models import ValidationIssue, IssueType, Severity
@@ -120,6 +121,13 @@ class SemanticValidator:
             structured_llm = self.llm_client.with_structured_output(SemanticCheckOutput)
             res: SemanticCheckOutput = structured_llm.invoke(messages)
             return _clean_issues(res.issues)
+        except APITimeoutError:
+            print("[Validation] timeout: semantic check incomplete, no retry", flush=True)
+            return [ValidationIssue(
+                field="validation.semantic", type=IssueType.LOW_CONFIDENCE,
+                severity=Severity.MEDIUM,
+                message="Anlamsal doğrulama zamanında tamamlanamadı.",
+            )]
         except Exception as primary_error:
             try:
                 raw_response = self.llm_client.invoke(messages)

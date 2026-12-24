@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 from langchain_openai import ChatOpenAI
+from openai import APITimeoutError
+from agents.evren_timeout import evren_generation_options, evren_timeout
 
 from agents.ocr.main_pipeline import MultiPageOCRPipeline
 from agents.evrak_analiz.service import EvrakAnalysisService
@@ -71,13 +73,15 @@ EVREN_URL = os.getenv("EVREN_BASE_URL", "https://evren-llmapi.ssyz.org.tr/v1/")
 if not EVREN_URL.endswith("/"):
     EVREN_URL += "/"
 
+EVREN_MODEL = os.getenv("EVREN_MODEL", "qwen3.8-flash-next")
 evrak_llm = ChatOpenAI(
-    model="llm-fast",
+    model=EVREN_MODEL,
+    **evren_generation_options(EVREN_MODEL),
     api_key=EVREN_KEY,
     base_url=EVREN_URL,
     temperature=0.0,
-    timeout=20.0,
-    max_retries=1,
+    timeout=evren_timeout(),
+    max_retries=0,
 )
 
 
@@ -1243,6 +1247,8 @@ def process_input_stream(
 
         prepare_start = time.perf_counter()
 
+        stage = "document_preparation"
+        stage_start = time.perf_counter()
         prepared = prepare_document_for_rag(
             text=text,
             file=file,
@@ -1297,6 +1303,8 @@ def process_input_stream(
 
         rag_start = time.perf_counter()
 
+        stage = "document_rag"
+        stage_start = rag_start
         rag_result = None
 
         for event in run_document_rag_stream(
@@ -1475,9 +1483,8 @@ def process_input_stream(
             "text": "Son kontroller yapılıyor...",
         }
 
-        validation_start = (
-            time.perf_counter()
-        )
+        stage = "validation"
+        stage_start = validation_start = time.perf_counter()
 
         validation_result = (
             validation_service.validate_document(
@@ -1610,6 +1617,19 @@ def process_input_stream(
             ),
 
             "result": final_json,
+        }
+
+    except APITimeoutError as error:
+        cause = error
+        for _ in range(4):
+            if cause.__cause__ is None:
+                break
+            cause = cause.__cause__
+        phase = type(cause).__name__
+        print(f"[STREAM TIMEOUT] stage={stage} elapsed={time.perf_counter() - stage_start:.1f}s phase={phase}")
+        yield {
+            "type": "error",
+            "detail": "Model hizmetinden zamanında yanıt alınamadı. Lütfen tekrar deneyin.",
         }
 
     except Exception as error:

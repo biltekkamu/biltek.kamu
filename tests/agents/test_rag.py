@@ -591,7 +591,7 @@ Soru:
 
 
     print(
-        "Model: llm-large"
+        f"Model: {os.getenv('EVREN_MODEL', 'qwen3.8-flash-next')}"
     )
 
     print(

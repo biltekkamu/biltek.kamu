@@ -1,4 +1,4 @@
-const API_BASE = "http://100.66.243.80:8000";
+const API_BASE = `${location.protocol === "https:" ? "https:" : "http:"}//${location.hostname || "127.0.0.1"}:8000`;
 const API_URL = `${API_BASE}/dashboard`;
 let currentLastProcess = null;
 

@@ -16,7 +16,7 @@ DEFAULT_EVREN_BASE_URL = os.getenv("EVREN_BASE_URL", "https://evren-llmapi.ssyz.
 
 
 def get_evren_llm_client(
-    model_name: str = "llm-large",
+    model_name: Optional[str] = None,
     api_key: str = DEFAULT_EVREN_API_KEY,
     base_url: str = DEFAULT_EVREN_BASE_URL,
     temperature: float = 0.0,
@@ -25,7 +25,7 @@ def get_evren_llm_client(
         from langchain_openai import ChatOpenAI
 
         return ChatOpenAI(
-            model=model_name,
+            model=model_name or os.getenv("EVREN_MODEL", "qwen3.8-flash-next"),
             api_key=api_key,
             base_url=base_url,
             temperature=temperature,

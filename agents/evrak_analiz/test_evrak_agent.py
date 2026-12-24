@@ -1,13 +1,15 @@
 import json
 import os
+from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from .service import EvrakAnalysisService
 
 def run_test():
-    print("🔄 Evrak Analiz için llm-fast servisine bağlanılıyor...")
+    load_dotenv()
+    print("🔄 Evrak Analiz için Evren servisine bağlanılıyor...")
     
     llm = ChatOpenAI(
-    model="llm-fast",
+    model=os.getenv("EVREN_MODEL", "qwen3.8-flash-next"),
     api_key=os.getenv("EVREN_API_KEY"),
     base_url="https://evren-llmapi.ssyz.org.tr/v1",
     temperature=0.0
@@ -43,7 +45,7 @@ def run_test():
         "confidence": 0.95
     }
 
-    print("🚀 Belge llm-fast modeline gonderiliyor...")
+    print("🚀 Belge Evren modeline gonderiliyor...")
     result = service.process_document(
         document_info_dict=mock_doc_info,
         ocr_dict=mock_ocr,

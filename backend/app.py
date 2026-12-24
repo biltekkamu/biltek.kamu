@@ -495,6 +495,7 @@ def chat_stream(
 
         except Exception as error:
 
+            print(f"[CHAT STREAM ERROR] {type(error).__name__}: {error}", flush=True)
             error_payload = {
                 "type": "error",
                 "text":

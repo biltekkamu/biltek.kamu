@@ -434,13 +434,13 @@ def main():
 
 
     print(
-        "Model: llm-fast"
+        f"Model: {os.getenv('EVREN_MODEL', 'qwen3.8-flash-next')}"
     )
 
 
     llm = ChatOpenAI(
 
-        model="llm-fast",
+        model=os.getenv("EVREN_MODEL", "qwen3.8-flash-next"),
 
         api_key=api_key,
 

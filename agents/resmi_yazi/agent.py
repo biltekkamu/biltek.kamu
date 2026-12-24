@@ -32,7 +32,7 @@ DEFAULT_EVREN_BASE_URL = os.getenv(
 def call_evren_api_direct(
     prompt: str,
     system_prompt: str = SYSTEM_PROMPT,
-    model: str = "llm-large",
+    model: Optional[str] = None,
     temperature: float = 0.0,
 ) -> str:
 
@@ -47,7 +47,7 @@ def call_evren_api_direct(
     }
 
     payload = {
-        "model": model,
+        "model": model or os.getenv("EVREN_MODEL", "qwen3.8-flash-next"),
         "temperature": temperature,
         "messages": [
             {

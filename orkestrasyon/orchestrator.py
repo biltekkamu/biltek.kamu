@@ -2,12 +2,16 @@ from pathlib import Path
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from queue import Empty, Queue
 import os
 
 from dotenv import load_dotenv
 load_dotenv()
 
 from langchain_openai import ChatOpenAI
+from openai import APITimeoutError
+from agents.evren_timeout import evren_generation_options, evren_timeout
 
 from agents.ocr.main_pipeline import MultiPageOCRPipeline
 from agents.evrak_analiz.service import EvrakAnalysisService
@@ -71,13 +75,15 @@ EVREN_URL = os.getenv("EVREN_BASE_URL", "https://evren-llmapi.ssyz.org.tr/v1/")
 if not EVREN_URL.endswith("/"):
     EVREN_URL += "/"
 
+EVREN_MODEL = os.getenv("EVREN_MODEL", "qwen3.8-flash-next")
 evrak_llm = ChatOpenAI(
-    model="llm-fast",
+    model=EVREN_MODEL,
+    **evren_generation_options(EVREN_MODEL),
     api_key=EVREN_KEY,
     base_url=EVREN_URL,
     temperature=0.0,
-    timeout=20.0,
-    max_retries=1,
+    timeout=evren_timeout(),
+    max_retries=0,
 )
 
 
@@ -482,6 +488,7 @@ Soru:
         documents,
         history=None,
         mode=mode,
+        plain_chat=True,
     ):
 
         yield {
@@ -750,6 +757,7 @@ def build_rag_question(
 def prepare_document_for_rag(
     text=None,
     file=None,
+    on_stage=None,
 ):
     """
     Runs document processing only until RAG.
@@ -835,6 +843,8 @@ def prepare_document_for_rag(
     # 2. CLASSIFICATION
     # =================================================
 
+    if on_stage:
+        on_stage(("classification", "Belge sınıflandırılıyor..."))
     classification_start = (
         time.perf_counter()
     )
@@ -941,6 +951,8 @@ def prepare_document_for_rag(
     # 3. EVRAK ANALYSIS
     # =================================================
 
+    if on_stage:
+        on_stage(("analysis", "Belge analiz ediliyor..."))
     evrak_start = (
         time.perf_counter()
     )
@@ -1243,10 +1255,29 @@ def process_input_stream(
 
         prepare_start = time.perf_counter()
 
-        prepared = prepare_document_for_rag(
-            text=text,
-            file=file,
-        )
+        stage = "document_preparation"
+        stage_start = time.perf_counter()
+        # Forward real stage transitions while keeping long analyses connected.
+        updates = Queue()
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            preparation = worker.submit(
+                prepare_document_for_rag, text=text, file=file, on_stage=updates.put
+            )
+            preparation.add_done_callback(lambda _: updates.put(None))
+            current_stage, label = "ocr", "Belge okunuyor..."
+            while True:
+                try:
+                    update = updates.get(timeout=15)
+                except Empty:
+                    elapsed = int(time.perf_counter() - prepare_start)
+                    yield {"type": "status", "stage": current_stage,
+                           "text": f"{label} ({elapsed} sn)"}
+                    continue
+                if update is None:
+                    break
+                current_stage, label = update
+                yield {"type": "status", "stage": current_stage, "text": label}
+            prepared = preparation.result()
 
         prepare_time = (
             time.perf_counter()
@@ -1297,6 +1328,8 @@ def process_input_stream(
 
         rag_start = time.perf_counter()
 
+        stage = "document_rag"
+        stage_start = rag_start
         rag_result = None
 
         for event in run_document_rag_stream(
@@ -1475,9 +1508,8 @@ def process_input_stream(
             "text": "Son kontroller yapılıyor...",
         }
 
-        validation_start = (
-            time.perf_counter()
-        )
+        stage = "validation"
+        stage_start = validation_start = time.perf_counter()
 
         validation_result = (
             validation_service.validate_document(
@@ -1610,6 +1642,19 @@ def process_input_stream(
             ),
 
             "result": final_json,
+        }
+
+    except APITimeoutError as error:
+        cause = error
+        for _ in range(4):
+            if cause.__cause__ is None:
+                break
+            cause = cause.__cause__
+        phase = type(cause).__name__
+        print(f"[STREAM TIMEOUT] stage={stage} elapsed={time.perf_counter() - stage_start:.1f}s phase={phase}")
+        yield {
+            "type": "error",
+            "detail": "Model hizmetinden zamanında yanıt alınamadı. Lütfen tekrar deneyin.",
         }
 
     except Exception as error:

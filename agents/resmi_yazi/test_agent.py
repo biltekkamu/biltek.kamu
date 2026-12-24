@@ -17,7 +17,7 @@ def main():
         mock = json.load(f)
 
     llm = ChatOpenAI(
-        model="llm-large",
+        model=os.getenv("EVREN_MODEL", "qwen3.8-flash-next"),
         api_key=os.getenv("EVREN_API_KEY", "sk-evren-team03-6409be56daaf89d55f82a4a9f12b10f1"),
         base_url=os.getenv("EVREN_BASE_URL", "https://evren-llmapi.ssyz.org.tr/v1"),
         temperature=0.0,

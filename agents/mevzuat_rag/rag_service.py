@@ -1,6 +1,6 @@
 """
 rag_service.py
-ChromaDB + BM25 + Query Transformation + RRF + Reranker + Evren LLM-Large
+ChromaDB + BM25 + Query Transformation + RRF + Reranker + Evren
 """
 
 import hashlib
@@ -11,7 +11,8 @@ from typing import Any, Generator
 
 import chromadb
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import APIError, OpenAI
+from agents.evren_timeout import evren_generation_options, evren_timeout
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
@@ -19,6 +20,7 @@ from .config import (
     CHROMA_COLLECTION,
     CHROMA_DB_DIR,
     EMBEDDING_MODEL,
+    LLM_MODEL,
     MAX_DISTANCE,
     TOP_K,
 )
@@ -28,10 +30,9 @@ load_dotenv()
 logger = logging.getLogger("rag-service")
 
 # =========================================================
-# Evren LLM-Large API Configuration
+# Evren API Configuration
 # =========================================================
 
-LLM_MODEL = "llm-large"
 EVREN_API_KEY = os.getenv("EVREN_API_KEY", "")
 EVREN_BASE_URL = "https://evren-llmapi.ssyz.org.tr/v1"
 
@@ -315,6 +316,18 @@ def normalize_question(
 # Query Transformation
 # =========================================================
 
+def _optional_completion_text(response, operation: str) -> str:
+    """Use only a finished assistant message for optional search and history steps."""
+    choices = getattr(response, "choices", None)
+    choice = choices[0] if choices else None
+    reason = getattr(choice, "finish_reason", None)
+    content = getattr(getattr(choice, "message", None), "content", None)
+    if reason in (None, "stop") and isinstance(content, str) and content.strip():
+        return content.strip()
+    logger.info("%s skipped: no usable text (finish_reason=%s)", operation, reason)
+    return ""
+
+
 def transform_query(
     question: str,
 ) -> str:
@@ -358,8 +371,9 @@ Arama sorgusu:
 
     try:
 
-        response = evren_client.chat.completions.create(
+        response = evren_client.with_options(timeout=20.0, max_retries=0).chat.completions.create(
             model=LLM_MODEL,
+            **evren_generation_options(LLM_MODEL),
             messages=[
                 {
                     "role": "user",
@@ -370,13 +384,7 @@ Arama sorgusu:
             max_tokens=150,
         )
 
-        transformed = (
-            response
-            .choices[0]
-            .message
-            .content
-            .strip()
-        )
+        transformed = _optional_completion_text(response, "Query Transformation")
 
         if not transformed:
             return question
@@ -393,7 +401,7 @@ Arama sorgusu:
 
         logger.warning(
             "Query Transformation başarısız: %s",
-            error,
+            type(error).__name__,
         )
 
         return question
@@ -426,9 +434,7 @@ def retrieve_documents(
         time.time() - t_start,
     )
 
-    search_query = (
-        f"{question} {legal_query}"
-    ).strip()
+    search_query = question if legal_query == question else f"{question} {legal_query}".strip()
 
     logger.info(
         "Search query: %s",
@@ -1057,7 +1063,9 @@ def compress_history(history: list[dict]) -> list[dict]:
             temperature=0.1,
             max_tokens=150,
         )
-        summary = response.choices[0].message.content.strip()
+        summary = _optional_completion_text(response, "History compression")
+        if not summary:
+            return history[-2:]
 
         compressed = [
             {"role": "user", "content": f"[Önceki konuşma özeti: {summary}]"},
@@ -1239,6 +1247,7 @@ ZORUNLU KURALLAR:
         messages=messages,
         temperature=0.0,
         max_tokens=900 if mode == "expert" else 600,
+        **evren_generation_options(LLM_MODEL),
     )
 
     elapsed = round(
@@ -1275,6 +1284,8 @@ def generate_answer_stream(
     documents: list[dict[str, Any]],
     history: list[dict] | None = None,
     mode: str = "citizen",
+    *,
+    plain_chat: bool = False,
 ) -> Generator[str, None, None]:
 
     context = build_context(documents)
@@ -1354,24 +1365,46 @@ ZORUNLU KURALLAR:
         mode=mode,
     )
 
-    stream = evren_client.chat.completions.create(
+    client = evren_client.with_options(timeout=evren_timeout(streaming=True), max_retries=0)
+    options = dict(
         model=LLM_MODEL,
         messages=messages,
-        stream=True,
         temperature=0.0,
         max_tokens=900 if mode == "expert" else 600,
     )
+    options.update(evren_generation_options(LLM_MODEL))
 
+    stream = client.chat.completions.create(stream=True, **options)
+    received_text = False
+    reason = None
     for chunk in stream:
 
         if not chunk.choices:
             continue
 
-        token = (
-            chunk.choices[0]
-            .delta
-            .content
-        )
-
+        choice = chunk.choices[0]
+        reason = getattr(choice, "finish_reason", None) or reason
+        token = getattr(choice.delta, "content", None)
         if token:
+            received_text = received_text or bool(token.strip())
             yield token
+
+    if received_text:
+        return
+
+    logger.warning("Empty answer stream: model=%s finish_reason=%s", LLM_MODEL, reason)
+    if reason in (None, "stop", "length"):
+        # Reuse the exact prompt and retrieved sources without repeating retrieval.
+        try:
+            result = client.chat.completions.create(stream=False, **options)
+        except APIError:
+            if plain_chat:
+                raise
+            logger.warning("Document answer retry failed; retaining document analysis")
+            return
+        answer = _optional_completion_text(result, "answer retry")
+        if answer:
+            yield answer
+            return
+    if plain_chat:
+        raise ValueError("Model kullanılabilir bir yanıt metni döndürmedi.")

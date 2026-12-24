@@ -1,4 +1,6 @@
-const API_BASE = "http://100.66.243.80:8000";const els = {
+const API_BASE = `${location.protocol === "https:" ? "https:" : "http:"}//${location.hostname || "127.0.0.1"}:8000`;
+
+const els = {
   messages: document.getElementById("messages"),
   welcome: document.getElementById("welcome"),
   messageInput: document.getElementById("messageInput"),
@@ -51,7 +53,7 @@ let selectedFile = null;
 
 let currentMode = "citizen";
 
-let isSending = false;
+let activeRequest = null;
 
 let conversations = JSON.parse(
   localStorage.getItem("biltek_conversations") || "[]"
@@ -264,6 +266,7 @@ function deleteConversation(
 }
 
 function loadConversation(id) {
+  setOffice3dOpen(false);
 
   currentConversationId = id;
 
@@ -326,6 +329,7 @@ function renderConversation(
 
 
 function newConversation() {
+  setOffice3dOpen(false);
 
   currentConversationId = null;
 
@@ -441,6 +445,98 @@ els.quickBtns.forEach(
    SIDEBAR BUTTONS
 ======================================== */
 
+// The embedded office accepts agent IDs, not the stream's stage names.
+const officeStages = {
+  ocr: ["ocr", "Belge okunuyor"],
+  classification: ["classification_agent", "Belge sınıflandırılıyor"],
+  analysis: ["evrak_analiz", "Belge analiz ediliyor"],
+  rag: ["mevzuat_rag", "Mevzuat araştırılıyor ve yanıt hazırlanıyor"],
+  routing: ["birim_yonlendirme", "İlgili birim belirleniyor"],
+  validation: ["dogrulama_agent", "Son kontroller yapılıyor"],
+  writing: ["resmi_yazi", "Resmi yazı hazırlanıyor"]
+};
+const officeFrame = document.getElementById("office-3d-frame");
+let officeReady = false;
+let officeObserver;
+const officePending = [];
+
+function sendOfficeEvent(payload) {
+  if (!officeReady) {
+    officePending.push(payload);
+    return;
+  }
+  officeFrame.contentWindow.postMessage(
+    { type: "BILTEK_AGENT_EVENT", payload }, location.origin
+  );
+}
+
+officeFrame.addEventListener("load", () => {
+  officeReady = false;
+  officeObserver?.disconnect();
+  const doc = officeFrame.contentDocument;
+  if (!doc || !doc.getElementById("root")) return;
+  // The scene loads its models asynchronously after the iframe loads.
+  function checkScene() {
+    if (!doc.querySelector("canvas") || doc.querySelector('#root [role="status"], #root [role="alert"]')) return;
+    officeObserver.disconnect();
+    officeReady = true;
+    officePending.splice(0).forEach(sendOfficeEvent);
+  }
+  officeObserver = new MutationObserver(checkScene);
+  officeObserver.observe(doc.body, { childList: true, subtree: true });
+  checkScene();
+});
+
+function startOfficeRun(request, stage) {
+  if (!officeReady && !activeRequest) officePending.length = 0;
+  request.pipelineId = uid();
+  sendOfficeEvent({ pipeline_id: request.pipelineId, agent: "orchestrator",
+    status: "delegating", task: "İşlem koordine ediliyor" });
+  updateOfficeStage(request, stage);
+}
+
+function updateOfficeStage(request, stage) {
+  if (!Object.hasOwn(officeStages, stage) || request.stage === stage) return;
+  const pipeline_id = request.pipelineId;
+  if (request.stage) {
+    sendOfficeEvent({ pipeline_id, agent: officeStages[request.stage][0],
+      status: "done", task: "Aşama tamamlandı" });
+  }
+  request.stage = stage;
+  const [agent, task] = officeStages[stage];
+  sendOfficeEvent({ pipeline_id, agent, task, status: "working" });
+}
+
+function finishOfficeRun(request, cancelled = false) {
+  if (!request.pipelineId) return;
+  const pipeline_id = request.pipelineId;
+  if (!cancelled) {
+    sendOfficeEvent({ pipeline_id, agent: officeStages[request.stage][0],
+      status: "done", task: "Aşama tamamlandı" });
+  }
+  sendOfficeEvent({ pipeline_id, agent: "orchestrator",
+    status: cancelled ? "cancelled" : "done",
+    task: cancelled ? "İşlem durduruldu" : "İşlem tamamlandı" });
+  request.pipelineId = null;
+}
+
+function setOffice3dOpen(open) {
+  const view = document.getElementById("office3dView");
+  const button = document.getElementById("office3dTabBtn");
+  const frame = document.getElementById("office-3d-frame");
+  document.querySelector(".chat-stage").classList.toggle("hidden", open);
+  document.querySelector(".composer-wrap").classList.toggle("hidden", open);
+  view.classList.toggle("hidden", !open);
+  button.setAttribute("aria-expanded", String(open));
+  button.textContent = open ? "💬 Sohbete Dön" : "🏢 3D Ajan Ofisi";
+  if (open && !frame.hasAttribute("src")) frame.src = frame.dataset.src;
+  els.sidebar.classList.remove("open");
+}
+
+document.getElementById("office3dTabBtn").onclick = () => {
+  setOffice3dOpen(document.getElementById("office3dView").classList.contains("hidden"));
+};
+
 els.newChatBtn.onclick =
   newConversation;
 
@@ -470,6 +566,8 @@ els.mobileMenuBtn.onclick =
 /* ========================================
    FILE UPLOAD
 ======================================== */
+
+document.getElementById("attachBtn").onclick = () => els.fileInput.click();
 
 els.fileInput.addEventListener(
   "change",
@@ -506,6 +604,8 @@ function updateAttachment() {
     return;
   }
 
+  els.attachmentPreview.querySelector(".file-icon").textContent =
+    selectedFile.name.split(".").pop().toUpperCase().slice(0, 4);
   els.fileName.textContent =
     selectedFile.name;
 
@@ -560,8 +660,40 @@ els.messageInput.addEventListener(
 );
 
 
-els.sendBtn.onclick =
-  sendMessage;
+function setActiveRequest(request) {
+  activeRequest = request;
+  const label = request ? "Yanıtı durdur" : "Gönder";
+  els.sendBtn.classList.toggle("is-stopping", Boolean(request));
+  els.sendBtn.textContent = request ? "" : "➜";
+  els.sendBtn.title = label;
+  els.sendBtn.setAttribute("aria-label", label);
+}
+
+function stopAnswer() {
+  const request = activeRequest;
+  if (!request) return;
+  finishOfficeRun(request, true);
+  setActiveRequest(null);
+  request.controller.abort();
+  request.row?.remove();
+
+  const message = request.message || {
+    id: uid(), role: "assistant", mode: request.mode, createdAt: Date.now()
+  };
+  const partial = message.text?.trim();
+  message.text = partial ? partial + "\n\nYanıt durduruldu." : "İşlem durduruldu.";
+  message.raw = {};
+  message.sources = [];
+  message.officialWriting = null;
+  request.conversation.messages.push(message);
+  if (currentConversation() === request.conversation) {
+    renderAssistantMessage(message);
+    els.messageInput.focus();
+  }
+  saveHistory();
+}
+
+els.sendBtn.onclick = () => activeRequest ? stopAnswer() : sendMessage();
 
 
 /* ========================================
@@ -582,21 +714,25 @@ function renderUserMessage(
   row.className =
     "message-row user";
 
-  row.innerHTML = `
-    <div class="bubble"></div>
-  `;
+  if (message.fileName) {
+    const file = document.createElement("div");
+    file.className = "sent-file";
+    const type = document.createElement("span");
+    type.className = "file-icon";
+    type.textContent = message.fileName.match(/\.(pdf|png|jpe?g)$/i)?.[1].toUpperCase() || "DOC";
+    const name = document.createElement("bdi");
+    name.textContent = message.fileName;
+    file.append(type, name);
+    row.append(file);
+  }
 
-  row
-    .querySelector(".bubble")
-    .textContent =
-
-      message.text ||
-
-      (
-        message.fileName
-          ? `📎 ${message.fileName}`
-          : "Belge gönderildi"
-      );
+  if (message.text || !message.fileName) {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.dir = "auto";
+    bubble.textContent = message.text || "Belge gönderildi";
+    row.append(bubble);
+  }
 
   els.messages.appendChild(
     row
@@ -608,10 +744,123 @@ function renderUserMessage(
    ASSISTANT MESSAGE
 ======================================== */
 
+function formatExpertAnswer(row, message) {
+  if (message.mode !== "expert" || !message.text) return;
+  const headings = new Map([
+    ["ÖZET", "Özet"], ["YASAL DAYANAK", "Yasal dayanak"],
+    ["HUKUKİ DAYANAK", "Hukuki dayanak"], ["DETAYLAR", "Detaylar"],
+    ["HUKUKİ ANALİZ", "Hukuki analiz"], ["SONUÇ", "Sonuç"],
+    ["SONUÇ VE KANAAT", "Sonuç ve kanaat"],
+    ["BELGE DEĞERLENDİRMESİ", "Belge değerlendirmesi"],
+    ["ÖNEMLİ NOKTALAR", "Önemli noktalar"],
+    ["İLGİLİ BİRİM", "İlgili birim"], ["SAYFA ÖZETLERİ", "Sayfa özetleri"],
+    ["KONU", "Konu"], ["AMAÇ", "Amaç"], ["MEVZUAT ANALİZİ", "Mevzuat analizi"]
+  ]);
+  const report = document.createElement("div");
+  report.className = "legal-report";
+  const analysisHeadings = new Set([
+    "ÖZET", "YASAL DAYANAK", "HUKUKİ DAYANAK", "DETAYLAR",
+    "HUKUKİ ANALİZ", "SONUÇ", "SONUÇ VE KANAAT"
+  ]);
+  let analysisGroup = null;
+  let subCount = 0;
+  let section = report;
+  let count = 0;
+  let list;
+  for (const raw of message.text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const key = line.replace(/^(?:#{1,6}\s*)?(?:\d+[.)]\s*)?/, "")
+      .replace(/\*\*/g, "").split(":")[0].trim().toLocaleUpperCase("tr-TR");
+    let body = line;
+    if (headings.has(key)) {
+      if (!analysisHeadings.has(key)) analysisGroup = null;
+      const parent = analysisGroup || report;
+      section = document.createElement("section");
+      if (key.startsWith("SONUÇ")) section.className = "legal-conclusion";
+      const title = document.createElement(analysisGroup ? "h4" : "h3");
+      title.dataset.number = analysisGroup
+        ? count + "." + (++subCount)
+        : String(++count).padStart(2, "0");
+      title.textContent = headings.get(key);
+      parent.append(section);
+      if (key === "SAYFA ÖZETLERİ") {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        details.open = true;
+        summary.dataset.number = title.dataset.number;
+        summary.textContent = title.textContent;
+        details.append(summary);
+        section.append(details);
+        section = details;
+      } else {
+        section.append(title);
+        if (key === "MEVZUAT ANALİZİ") {
+          section.className = "legal-analysis";
+          analysisGroup = section;
+          subCount = 0;
+        }
+      }
+      list = null;
+      body = line.includes(":") ? line.replace(/^[^:]+:(?:\*\*)?\s*/, "") : "";
+      if (!body) continue;
+    }
+    if (section.tagName === "DETAILS" && list && raw.startsWith("  • ")) {
+      const point = document.createElement("p");
+      point.textContent = line;
+      list.lastElementChild.append(point);
+      continue;
+    }
+    const bullet = /^[-•*]\s+/.test(body);
+    if (!bullet) list = null;
+    if (bullet && !list) {
+      list = document.createElement("ul");
+      section.append(list);
+    }
+    const item = document.createElement(bullet ? "li" : "p");
+    const note = body.startsWith("⚠");
+    const content = body.replace(/^[-•*]\s+/, "");
+    const label = bullet && !content.includes("**") && content.match(/^([^:]{1,45}:)\s+/);
+    const parts = label ? ["", label[1], content.slice(label[1].length)] : content.split(/\*\*(.+?)\*\*/g);
+    parts.forEach((part, index) => {
+      if (index % 2 === 0) item.append(part);
+      else {
+        const strong = document.createElement("strong");
+        strong.textContent = part;
+        item.append(strong);
+      }
+    });
+    if (note) {
+      item.className = "legal-note";
+      section = analysisGroup || report;
+      section.append(item);
+    } else (list || section).append(item);
+  }
+  if (!count) return;
+  const pageList = report.querySelector("details");
+  if (pageList) {
+    const total = pageList.querySelectorAll("li").length;
+    pageList.querySelector("summary").append(" (" + total + ")");
+  }
+  row.querySelector(".answer-text").replaceChildren(report);
+}
+
+function restoreExpertReport(message) {
+  const data = message.raw;
+  if (message.mode !== "expert" || !data?.evrak_analysis || data.route === "question") {
+    return message;
+  }
+  // Rebuild older document views without changing the stored response or re-uploading.
+  const sections = data.evrak_analysis.key_information?.page_summaries;
+  if (!Array.isArray(sections) || !sections.length) return message;
+  return { ...message, text: extractAnswer(data, message.mode) };
+}
+
 function renderAssistantMessage(
   message,
   live = false
 ) {
+  if (!live) message = restoreExpertReport(message);
 
   els.welcome.classList.add(
     "hidden"
@@ -687,10 +936,11 @@ function renderAssistantMessage(
     .textContent =
       message.text || "";
 
-      const ttsButton = row.querySelector(".tts-btn");
+  if (!live) formatExpertAnswer(row, message);
+  const ttsButton = row.querySelector(".tts-btn");
   if (ttsButton) {
     ttsButton.onclick = () => {
-      const textToRead = row.querySelector(".answer-text").textContent;
+      const textToRead = message.mode === "expert" ? message.text : row.querySelector(".answer-text").textContent;
       playEdgeTTS(ttsButton, textToRead);
     };
   }
@@ -738,43 +988,28 @@ function renderAssistantMessage(
    THINKING ANIMATION
 ======================================== */
 
-function renderThinking() {
-
-  const row =
-    document.createElement("div");
-
-  row.className =
-    "message-row assistant";
-
-  row.id =
-    "thinkingRow";
-
-  row.innerHTML = `
-    <div class="avatar">
-      BT
-    </div>
-
-    <div class="thinking-loading">
-      <span class="spinner"></span>
-      <span>Yanıt hazırlanıyor...</span>
-    </div>
-  `;
-
-  els.messages.appendChild(
-    row
-  );
-
-  scrollToBottom();
+function updatePendingStatus(answer, status) {
+  let label = answer.querySelector(".pending-label");
+  if (!label) {
+    answer.innerHTML = '<span class="thinking" role="status"><span class="pending-label"></span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+    label = answer.querySelector(".pending-label");
+  }
+  label.textContent = status.replace(/(?:\.{3}|…)\s*$/, "");
 }
 
-
-function removeThinking() {
-
-  document
-    .getElementById(
-      "thinkingRow"
-    )
-    ?.remove();
+function renderPendingAnswer(request, status) {
+  request.message = {
+    id: uid(),
+    role: "assistant",
+    text: "",
+    mode: request.mode,
+    sources: [],
+    raw: {},
+    createdAt: Date.now()
+  };
+  request.row = renderAssistantMessage(request.message, true);
+  updatePendingStatus(request.row.querySelector(".answer-text"), status);
+  scrollToBottom();
 }
 
 
@@ -808,7 +1043,7 @@ function scrollToBottom() {
    EXTRACT DATA FROM BACKEND
 ======================================== */
 
-function extractAnswer(data) {
+function extractAnswer(data, mode = currentMode) {
 
   if (!data) {
     return "Yanıt alınamadı.";
@@ -823,7 +1058,7 @@ function extractAnswer(data) {
   }
 
   // Expert mode
-  if (currentMode === "expert") {
+  if (mode === "expert") {
 
     const analysis =
       data.evrak_analysis || {};
@@ -836,6 +1071,11 @@ function extractAnswer(data) {
 
     const parts = [];
 
+
+    const pageCount = data.document_info?.page_count;
+    if (Number.isInteger(pageCount) && pageCount > 1) {
+      parts.push("İşlenen sayfa sayısı: " + pageCount);
+    }
 
     if (analysis.summary) {
 
@@ -875,13 +1115,33 @@ function extractAnswer(data) {
     }
 
 
-    if (rag.answer) {
+    const points = analysis.important_points;
+    if (Array.isArray(points) && points.length) {
+      parts.push("ÖNEMLİ NOKTALAR\n" + points.map(point => "- " + point).join("\n"));
+    }
+
+    if (rag.answer?.trim()) {
 
       parts.push(
         `MEVZUAT ANALİZİ\n${rag.answer}`
       );
+    } else if (data.rag && analysis.summary) {
+      parts.push("MEVZUAT ANALİZİ\nBu yanıt için ayrı bir mevzuat değerlendirmesi alınamadı.");
     }
 
+    const summaries = analysis.key_information?.page_summaries;
+    if (Array.isArray(summaries) && summaries.length) {
+      const pagePoints = analysis.key_information.page_points;
+      const sections = summaries.map((note, index) => {
+        const points = pagePoints?.[index];
+        const lines = ["- " + String(note).replace(/\s+/g, " ")];
+        if (Array.isArray(points)) {
+          for (const point of points) lines.push("  • " + String(point).replace(/\s+/g, " "));
+        }
+        return lines.join("\n");
+      });
+      parts.push("SAYFA ÖZETLERİ\n" + sections.join("\n"));
+    }
 
     if (
       routing.selected_department
@@ -1023,7 +1283,7 @@ function speakText(text) {
 
 async function sendMessage() {
 
-  if (isSending) {
+  if (activeRequest) {
     return;
   }
 
@@ -1093,17 +1353,13 @@ async function sendMessage() {
     els.messageInput.value = "";
 
     autoResize();
-    renderThinking();
 
 
     return;
   }
 
 
-  isSending = true;
 
-  els.sendBtn.disabled =
-    true;
 
 
   const conversation =
@@ -1116,6 +1372,9 @@ async function sendMessage() {
       "Belge Analizi"
     );
 
+
+  const request = { controller: new AbortController(), conversation, mode: currentMode };
+  const { signal } = request.controller;
 
   conversation.mode =
     currentMode;
@@ -1177,38 +1436,13 @@ async function sendMessage() {
 
   try {
 
-    /* ========================================
-       QUESTION ONLY
-       TRY STREAMING FIRST
-    ======================================== */
-
-    if (fileForRequest) {
-renderThinking()
-  const streamed =
-    await tryStreamingDocument(
-      fileForRequest,
-      text,
-      currentMode,
-      conversation
-    );
-
-  if (streamed) {
-    return;
-  }
-
-} else if (text) {
-
-  const streamed =
-    await tryStreamingQuestion(
-      text,
-      conversation
-    );
-
-  if (streamed) {
-    return;
-  }
-}
-
+    startOfficeRun(request, fileForRequest ? "ocr" : "rag");
+    setActiveRequest(request);
+    renderPendingAnswer(request, fileForRequest ? "Belge okunuyor..." : "Yanıt hazırlanıyor...");
+    const streamed = fileForRequest
+      ? await tryStreamingDocument(fileForRequest, text, request.mode, conversation, request)
+      : await tryStreamingQuestion(text, conversation, request);
+    if (streamed || signal.aborted) return;
 
     /* ========================================
        NORMAL /PROCESS
@@ -1243,6 +1477,7 @@ if (text) {
       await fetch(
         `${API_BASE}/process`,
         {
+          signal,
           method: "POST",
           body: form
         }
@@ -1267,16 +1502,16 @@ if (text) {
     const data =
       await response.json();
 
-
-    removeThinking();
+    if (signal.aborted) return;
+    request.row?.remove();
 
 
     let answer =
-      extractAnswer(data);
+      extractAnswer(data, request.mode);
 
 
     if (
-      currentMode ===
+      request.mode ===
       "citizen"
     ) {
 
@@ -1298,7 +1533,7 @@ if (text) {
         answer,
 
       mode:
-        currentMode,
+        request.mode,
 
       sources:
         extractSources(data),
@@ -1334,8 +1569,9 @@ if (text) {
   }
 
   catch (error) {
-
-    removeThinking();
+    if (signal.aborted) return;
+    finishOfficeRun(request, true);
+    request.row?.remove();
 
 
     const errorMessage = {
@@ -1376,15 +1612,11 @@ if (text) {
 
   finally {
 
-    isSending =
-      false;
-
-
-    els.sendBtn.disabled =
-      false;
-
-
-    scrollToBottom();
+    if (activeRequest === request) {
+      finishOfficeRun(request);
+      setActiveRequest(null);
+      scrollToBottom();
+    }
   }
 }
 
@@ -1407,52 +1639,14 @@ Endpoint henüz yoksa otomatik olarak
 
 async function tryStreamingQuestion(
   text,
-  conversation
+  conversation,
+  request
 ) {
+  const { signal } = request.controller;
 
-  // 1. أنشئ كرت BİLTEK فوراً
-  const assistantMessage = {
-    id: uid(),
-    role: "assistant",
-    text: "",
-    mode: currentMode,
-    sources: [],
-    raw: {},
-    createdAt: Date.now()
-  };
+  const { row, message: assistantMessage } = request;
+  const answerElement = row.querySelector(".answer-text");
 
-
-  const row =
-    renderAssistantMessage(
-      assistantMessage,
-      true
-    );
-
-
-  row.classList.add(
-    "loading-answer"
-  );
-
-
-  const answerElement =
-    row.querySelector(
-      ".answer-text"
-    );
-
-
-  // 2. اللودينغ يظهر فوراً داخل نفس الكرت
-  answerElement.innerHTML = `
-    <div class="inline-loading">
-      <span class="spinner"></span>
-      <span>Yanıt hazırlanıyor...</span>
-    </div>
-  `;
-
-
-  scrollToBottom();
-
-
-  // 3. بعدها ابعت الطلب للـBackend
   let response;
 
   try {
@@ -1462,6 +1656,7 @@ async function tryStreamingQuestion(
         `${API_BASE}/chat/stream`,
         {
           method: "POST",
+          signal,
 
           headers: {
             "Content-Type":
@@ -1476,19 +1671,18 @@ async function tryStreamingQuestion(
       );
 
   } catch (error) {
-
-    row.remove();
+    if (signal.aborted) return true;
 
     return false;
   }
 
 
+  if (signal.aborted) return true;
   if (
     !response.ok ||
     !response.body
   ) {
 
-    row.remove();
 
     return false;
   }
@@ -1506,181 +1700,46 @@ async function tryStreamingQuestion(
 
   let carry = "";
 
-  let firstToken = true;
-
-
   while (true) {
+    const { value, done } = await reader.read();
+    if (signal.aborted) return true;
+    carry += decoder.decode(value, { stream: !done });
+    const lines = carry.split("\n");
+    carry = done ? "" : lines.pop();
 
-    const {
-      value,
-      done
-    } =
-      await reader.read();
+    for (const line of lines) {
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (!payload || payload === "[DONE]") continue;
 
-
-    if (done) {
-      break;
-    }
-
-
-    const chunk =
-      decoder.decode(
-        value,
-        {
-          stream: true
-        }
-      );
-
-
-    carry += chunk;
-
-
-    if (
-      carry.includes(
-        "data:"
-      )
-    ) {
-
-      const lines =
-        carry.split("\n");
-
-
-      carry =
-        lines.pop() || "";
-
-
-      for (
-        const line
-        of lines
-      ) {
-
-        if (
-          !line.startsWith(
-            "data:"
-          )
-        ) {
-          continue;
-        }
-
-
-        const payload =
-          line
-            .slice(5)
-            .trim();
-
-
-        if (
-          !payload ||
-          payload === "[DONE]"
-        ) {
-          continue;
-        }
-
-
-        try {
-
-          const parsed =
-            JSON.parse(
-              payload
-            );
-
-
-          if (
-            parsed.type === "error"
-          ) {
-
-            throw new Error(
-              parsed.detail ||
-              parsed.text ||
-              "Streaming hatası"
-            );
-          }
-
-
-          const token =
-            parsed.token ??
-            parsed.content ??
-            parsed.text ??
-            "";
-
-
-          if (!token) {
-            continue;
-          }
-
-
-          // 4. أول token فقط:
-          // شيل loading وخلي الكرت يرجع طبيعي
-          if (firstToken) {
-
-            answerElement.innerHTML =
-              "";
-
-            row.classList.remove(
-              "loading-answer"
-            );
-
-            firstToken = false;
-          }
-
-
-          completeText += token;
-
-
-          if (parsed.sources) {
-
-            assistantMessage.sources =
-              parsed.sources;
-          }
-
-
-          // 5. حدث النص فقط لما فعلاً يوصل token
-          if (
-            currentMode ===
-            "citizen"
-          ) {
-
-            answerElement.textContent =
-              simpleCitizenText(
-                completeText
-              );
-
-          } else {
-
-            answerElement.textContent =
-              completeText;
-          }
-
-
-          assistantMessage.text =
-            completeText;
-
-
-          scrollToBottom();
-
-        } catch (error) {
-
-          console.warn(
-            "Streaming parse error:",
-            error
-          );
-        }
+      let event;
+      try {
+        event = JSON.parse(payload);
+      } catch {
+        throw new Error("Sunucudan geçersiz yanıt verisi geldi.");
       }
+      if (event.type === "error") {
+        throw new Error(event.detail || event.text || "Yanıt akışı kesildi.");
+      }
+      if (Array.isArray(event.sources)) assistantMessage.sources = event.sources;
+      if (event.type && event.type !== "token") continue;
+      const token = event.token ?? event.content ?? event.text;
+      if (typeof token !== "string" || !token) continue;
+
+      completeText += token;
+      if (!assistantMessage.text && !token.trim()) continue;
+      assistantMessage.text = completeText;
+      answerElement.textContent = request.mode === "citizen"
+        ? simpleCitizenText(completeText)
+        : completeText;
+      scrollToBottom();
     }
+    if (done) break;
   }
 
-
-  // ما وصل أي جواب
-  if (firstToken) {
-
-    row.classList.remove(
-      "loading-answer"
-    );
-
-    answerElement.textContent =
-      "Yanıt oluşturulamadı.";
+  if (!completeText.trim()) {
+    throw new Error("Sunucu yanıt metni göndermeden akışı sonlandırdı.");
   }
-
 
   assistantMessage.text =
     currentMode === "citizen"
@@ -1690,6 +1749,7 @@ async function tryStreamingQuestion(
       : completeText;
 
 
+  formatExpertAnswer(row, assistantMessage);
   conversation.messages.push(
     assistantMessage
   );
@@ -1726,8 +1786,10 @@ async function tryStreamingDocument(
   file,
   text,
   mode,
-  conversation
+  conversation,
+  request
 ) {
+  const { signal } = request.controller;
 
   let response;
 
@@ -1757,12 +1819,13 @@ async function tryStreamingDocument(
         `${API_BASE}/process/stream`,
         {
           method: "POST",
+          signal,
           body: formData
         }
       );
 
   } catch (error) {
-
+    if (signal.aborted) return true;
     console.error(
       "Document streaming connection error:",
       error
@@ -1772,6 +1835,7 @@ async function tryStreamingDocument(
   }
 
 
+  if (signal.aborted) return true;
   if (
     !response.ok ||
     !response.body
@@ -1786,41 +1850,8 @@ async function tryStreamingDocument(
   }
 
 
-  removeThinking();
-
-
-  const assistantMessage = {
-
-    id: uid(),
-
-    role: "assistant",
-
-    text: "",
-
-    mode:
-      mode || currentMode,
-
-    sources: [],
-
-    raw: {},
-
-    createdAt:
-      Date.now()
-  };
-
-
-  const row =
-    renderAssistantMessage(
-      assistantMessage,
-      true
-    );
-
-
-  const answerElement =
-    row.querySelector(
-      ".answer-text"
-    );
-
+  const { row, message: assistantMessage } = request;
+  const answerElement = row.querySelector(".answer-text");
 
   const reader =
     response.body.getReader();
@@ -1847,6 +1878,7 @@ async function tryStreamingDocument(
       done
     } =
       await reader.read();
+    if (signal.aborted) return true;
 
 
     if (done) {
@@ -1956,14 +1988,13 @@ async function tryStreamingDocument(
         if (
           parsed.type === "status"
         ) {
+          updateOfficeStage(request, parsed.stage);
 
           if (
             !completeText
           ) {
 
-            answerElement.textContent =
-              parsed.text ||
-              "Belge işleniyor...";
+            updatePendingStatus(answerElement, parsed.text || "Belge işleniyor...");
           }
 
           continue;
@@ -1985,6 +2016,7 @@ async function tryStreamingDocument(
             "";
 
 
+          if (!completeText.trim()) continue;
           assistantMessage.text =
             completeText;
 
@@ -2073,18 +2105,22 @@ async function tryStreamingDocument(
      FINAL RESULT
   ======================================== */
 
+  if (!finalResult) {
+    throw new Error("Belge analizi tamamlanmadan bağlantı kesildi.");
+  }
+
   if (
     finalResult
   ) {
 
     let finalAnswer =
       extractAnswer(
-        finalResult
+        finalResult, assistantMessage.mode
       );
 
 
     if (
-      currentMode === "citizen"
+      assistantMessage.mode === "citizen"
     ) {
 
       finalAnswer =
@@ -2118,7 +2154,7 @@ async function tryStreamingDocument(
 
   assistantMessage.text =
 
-    currentMode === "citizen"
+    assistantMessage.mode === "citizen"
 
       ? simpleCitizenText(
           assistantMessage.text ||
@@ -2131,6 +2167,7 @@ async function tryStreamingDocument(
         );
 
 
+  formatExpertAnswer(row, assistantMessage);
   conversation.messages.push(
     assistantMessage
   );
@@ -2926,6 +2963,8 @@ function openOfficialWriting(message) {
         null;
 
 
+      const writingRun = {};
+      startOfficeRun(writingRun, "writing");
       createButton.disabled = true;
 
       createButton.textContent =
@@ -3034,6 +3073,7 @@ function openOfficialWriting(message) {
         }
 
 
+        finishOfficeRun(writingRun);
         message.raw.official_writing =
           generated;
 
@@ -3054,6 +3094,7 @@ function openOfficialWriting(message) {
 
       catch (error) {
 
+        finishOfficeRun(writingRun, true);
         console.error(
           "Official writing error:",
           error
@@ -4080,19 +4121,33 @@ let audioChunks = [];
 const micBtn = document.getElementById("micBtn");
 const messageInput = document.getElementById("messageInput");
 
+function setMicState(state) {
+  const labels = {
+    idle: "Ses kaydını başlat",
+    requesting: "Mikrofon izni bekleniyor",
+    recording: "Kaydı durdur ve metne dönüştür",
+    processing: "Ses metne dönüştürülüyor"
+  };
+  micBtn.dataset.state = state;
+  micBtn.disabled = state === "requesting" || state === "processing";
+  micBtn.title = labels[state];
+  micBtn.setAttribute("aria-label", labels[state]);
+  micBtn.setAttribute("aria-busy", String(micBtn.disabled));
+}
+
 if (micBtn) {
   micBtn.onclick = async () => {
     
     if (mediaRecorder && mediaRecorder.state === "recording") {
       mediaRecorder.stop();
-      micBtn.textContent = "⏳...";
-      micBtn.style.transform = "scale(1)";
-      micBtn.disabled = true;
+      setMicState("processing");
       return;
     }
 
+    let stream;
+    setMicState("requesting");
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       mediaRecorder = new MediaRecorder(stream);
       audioChunks = [];
 
@@ -4111,7 +4166,7 @@ if (micBtn) {
         formData.append("file", audioBlob, "voice_input.webm");
 
         try {
-         const response = await fetch(`http://${window.location.hostname}:8000/audio/stt`, {
+         const response = await fetch(`${API_BASE}/audio/stt`, {
             method: "POST",
             body: formData,
           });
@@ -4134,15 +4189,15 @@ if (micBtn) {
           console.error("STT Hatası:", err);
           alert("Ses metne dönüştürülürken bir hata oluştu.");
         } finally {
-          micBtn.textContent = "🎙️";
-          micBtn.disabled = false;
+          setMicState("idle");
         }
       };
 
       mediaRecorder.start();
-      micBtn.textContent = "🔴";
-      micBtn.style.transform = "scale(1.2)";
+      setMicState("recording");
     } catch (err) {
+      stream?.getTracks().forEach(track => track.stop());
+      setMicState("idle");
       console.error("Mikrofon erişim hatası:", err);
       alert("Mikrofon erişim izni verilmedi veya mikrofon bulunamadı.");
     }

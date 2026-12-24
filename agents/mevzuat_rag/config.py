@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 
+load_dotenv(BASE_DIR.parents[1] / ".env")
 load_dotenv(BASE_DIR / ".env")
 
 
@@ -43,10 +44,7 @@ OLLAMA_SERVER_URL = (
     if LLM_SERVER_URL.endswith("/v1")
     else LLM_SERVER_URL
 )
-LLM_MODEL = os.getenv(
-    "LLM_MODEL",
-    "gemma3:4b",    
-)
+LLM_MODEL = os.getenv("EVREN_MODEL", "qwen3.8-flash-next")
 
 TOP_K = int(os.getenv("TOP_K", "5"))
 MAX_DISTANCE = float(os.getenv("MAX_DISTANCE", "0.75"))
